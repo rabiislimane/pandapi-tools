@@ -1008,3 +1008,68 @@ page(
     related=["see-competitors-google-ads"],
     free_tools=[],
 )
+
+# Visualping (strategy v3: FOCUS competitor price alerts, for Shopify owners who tried page watchers) -----------
+S = "visualping-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-11-29", updated_text="29 November 2026",
+    title="Visualping Free Alternative for Competitor Prices: Whole Stores",
+    h1="Visualping alternative for competitor prices: watch whole stores, not single pages",
+    description="Visualping watches the pages you pick and emails you when anything on them changes. To get only price cuts, sell-outs and new products across a competitor's whole Shopify store, pay about $0.30 a month. Honest comparison, real Black Friday sample.",
+    lede="Visualping is a good page watcher: pick a page, and it emails you when something on it changes. For competitor prices, that has two limits. You only see the pages you picked, so a new product or a sale on product 101 is missed, and 100 product pages is already a Business plan. If your competitors run on Shopify or WooCommerce, you can watch their whole store instead and get an email with only the price, stock and product changes.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>Your competitors sell on Shopify or WooCommerce</b> and you want a morning email with price cuts and increases, sold-out sizes and new products across their whole store: about <b>$0.30 a month</b> for 3 stores of 100 products. <a href="../competitor-price-monitoring/">See how it works</a>.</li>
+<li><b>You want to watch any kind of page</b> (a pricing page, a terms page, a job board, a site that isn't Shopify), with screenshots and AI summaries: Visualping is the better tool, and its free plan covers 5 pages.</li>
+</ul>
+
+<h2>Side by side, for watching competitor prices</h2>
+{table(["", "Visualping", "Pandapi competitor price alerts"], [
+    ["Price", "Free: 5 pages, 150 checks a month. Personal from $14 a month (10 pages). Business from $140 a month ($100 billed yearly) for 200 pages", "<b>$0.50 per 1,000 products</b> on the first run, then <b>$1 per 1,000 changes</b>. About $0.30 a month for 3 stores of 100 products checked daily"],
+    ["What it watches", "The pages you add, one by one", "Every product in each competitor's store"],
+    ["New products and removed products", "Only if you watch a listing page", "Yes, listed in the email"],
+    ["What the alert says", 'An email that the page changed, with a screenshot and an AI summary', "Old price, new price and % change; sold out and back in stock, size by size; new and removed products"],
+    ["Banners, reviews and layout changes", "Can trigger alerts (you can tune them)", "Ignored. Only price, stock and product changes"],
+    ["Works on", "Any website, including pages behind a login", "Shopify and WooCommerce stores only"],
+    ["Contract", "Monthly or yearly plan", "None. Apify's free plan includes $5 of credit every month, no card"],
+])}
+
+<h2>A real example: Black Friday 2026</h2>
+<p>We recorded six well-known stores on 25 November and checked them again on Black Friday morning, 27 November. Two results show what a page watcher would have missed:</p>
+{table(["Store", "What changed", "With page watching"], [
+    ["Tentree", "Prices cut on <b>135 products</b> overnight, median 12.5% off (Moray Sweater 148 to 118.40)", "You'd need 135+ watched pages to see it, a Business plan"],
+    ["ColourPop", "<b>6 new products</b> (for example the Bright Nights palette, $74) and 4 back in stock", "New products aren't on your list yet, so no alert"],
+    ["Kylie Cosmetics", "Prices cut on <b>16 products</b>, median 30% off (Skin Tint Blurring Elixir $35 to $23.80)", "Seen only if you picked those 16"],
+])}
+<p>Prices are in each store's own currency. That Black Friday email listed 977 changes across 6 stores (every size counts), so the day cost about $0.97. A normal day costs a few cents.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (dataset xpm1HG3aKSMeH8R3r) and eHxVRcjll7YmXybW7 (dataset zicTv8e2t4qHNXHKc), 27 Nov 2026, compared with the 25 Nov baseline. Nothing here is made up.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works).',
+    "Replace the example with your competitors' store links, one per line, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. The first run records today's prices.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, and add your task. From the next morning you get only the changes.",
+])}
+<p>The <a href="../competitor-price-monitoring/">step-by-step guide with screenshots</a> also shows the Slack option.</p>
+
+<h2>Want to see your own competitors first?</h2>
+<p>Send us a competitor's store link and we'll run a free sample report for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20price%20alerts&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>Where Visualping is the better choice</h2>
+<ul><li>Your competitors aren't on Shopify or WooCommerce, or you watch Amazon listings.</li><li>You watch other kinds of pages too: pricing pages, terms, job boards, news.</li><li>You want screenshots of what changed, or need to log in before each check.</li></ul>
+<p>The free way, for one competitor: watch their sale or "new arrivals" collection page on Visualping's free plan. You see when the list changes, but not which prices moved or by how much.</p>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Shopify Products Price Monitor')}), with webhooks, Google Sheets, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("Visualping pricing", "https://visualping.io/pricing"), ("Apify pricing", "https://apify.com/pricing"), checked="29 November 2026")}
+""",
+    faq=[
+        ("Is there a free alternative to Visualping for competitor prices?", "Yes. Visualping's free plan covers 5 pages. To watch whole Shopify or WooCommerce stores, a daily price alert costs about $0.30 a month for 3 stores of 100 products, which Apify's free $5 monthly credit covers."),
+        ("How much does Visualping cost?", "On its pricing page (checked 29 November 2026): free for 5 pages and 150 checks a month, Personal from $14 a month for 10 pages, Business from $140 a month ($100 billed yearly) for 200 pages."),
+        ("Will I get alerts when only a banner or a review changes?", "No. The price alert compares product data, not the page, so it only reports price, stock and product changes."),
+        ("Does it work on Amazon or non-Shopify stores?", "No, only Shopify and WooCommerce. For other sites, a page watcher like Visualping is the better fit."),
+    ],
+    related=["prisync-alternative", "price2spy-alternative"],
+    free_tools=[],
+)
