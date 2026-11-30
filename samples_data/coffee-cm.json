@@ -1,0 +1,237 @@
+{
+ "run": "g6yOpUGAHuAs1GJmK",
+ "dataset": "dtFWqPuNq50TKnfMm",
+ "date": "2026-11-30",
+ "stores": [
+  {
+   "store": "www.deathwishcoffee.com",
+   "name": "Death Wish Coffee",
+   "dropVariants": 7,
+   "dropProducts": 7,
+   "medianDrop": -50,
+   "topDrops": [
+    {
+     "title": "Yule Cat Mug",
+     "url": "https://www.deathwishcoffee.com/products/yule-cat-mug",
+     "old": 38,
+     "new": 19,
+     "pct": -50
+    },
+    {
+     "title": "Crossbones Klean Kanteen Mug",
+     "url": "https://www.deathwishcoffee.com/products/klean-kanteen-camp-mug",
+     "old": 25,
+     "new": 12.5,
+     "pct": -50
+    },
+    {
+     "title": "Call of the Wild Mug",
+     "url": "https://www.deathwishcoffee.com/products/call-of-the-wild-mug",
+     "old": 38,
+     "new": 19,
+     "pct": -50
+    },
+    {
+     "title": "Ride or Die Mug",
+     "url": "https://www.deathwishcoffee.com/products/ride-or-die-mug",
+     "old": 38,
+     "new": 19,
+     "pct": -50
+    },
+    {
+     "title": "Father Time Mug",
+     "url": "https://www.deathwishcoffee.com/products/father-time-mug",
+     "old": 38,
+     "new": 19,
+     "pct": -50
+    }
+   ],
+   "priceUps": [
+    {
+     "title": "Signature Boxy Tee",
+     "url": "https://www.deathwishcoffee.com/products/signature-boxy-tee",
+     "price": 20
+    }
+   ],
+   "soldOut": [
+    {
+     "title": "Gates of Valhalla Long Sleeve",
+     "url": "https://www.deathwishcoffee.com/products/gates-of-valhalla-long-sleeve",
+     "price": 32.5
+    },
+    {
+     "title": "Pumpkin To Talk About Tee",
+     "url": "https://www.deathwishcoffee.com/products/pumpkin-to-talk-about-tee",
+     "price": 27.86
+    },
+    {
+     "title": "Bury Your Blues Tee",
+     "url": "https://www.deathwishcoffee.com/products/bury-your-blues-tee",
+     "price": 25.71
+    },
+    {
+     "title": "High Voltage Tee",
+     "url": "https://www.deathwishcoffee.com/products/high-voltage-tee",
+     "price": 32.5
+    },
+    {
+     "title": "Signature Boxy Tee",
+     "url": "https://www.deathwishcoffee.com/products/signature-boxy-tee",
+     "price": 20
+    }
+   ],
+   "backInStock": [],
+   "new": [
+    {
+     "title": "Members Only Mug",
+     "url": "https://www.deathwishcoffee.com/products/members-only-mug",
+     "price": 38
+    }
+   ],
+   "removed": [
+    {
+     "title": "Knit Happens Holiday Sweater",
+     "url": "https://www.deathwishcoffee.com/products/knit-happens-holiday-sweater",
+     "price": null
+    },
+    {
+     "title": "Hell Hound Mug",
+     "url": "https://www.deathwishcoffee.com/products/hell-hound-mug",
+     "price": null
+    },
+    {
+     "title": "Pumpkin Chai Klean Kanteen (16oz)",
+     "url": "https://www.deathwishcoffee.com/products/pumpkin-chai-klean-kanteen-16oz",
+     "price": null
+    },
+    {
+     "title": "Lightning in a Shaker Bottle",
+     "url": "https://www.deathwishcoffee.com/products/lightning-in-a-shaker-bottle",
+     "price": null
+    },
+    {
+     "title": "Signature Standard Tee",
+     "url": "https://www.deathwishcoffee.com/products/signature-standard-tee",
+     "price": null
+    },
+    {
+     "title": "Signature Hoodie",
+     "url": "https://www.deathwishcoffee.com/products/signature-hoodie",
+     "price": null
+    }
+   ]
+  },
+  {
+   "store": "onyxcoffeelab.com",
+   "name": "Onyx Coffee Lab",
+   "dropVariants": 0,
+   "dropProducts": 0,
+   "medianDrop": null,
+   "topDrops": [],
+   "priceUps": [],
+   "soldOut": [
+    {
+     "title": "Costa Rica Las Lajas Anaerobic Honey",
+     "url": "https://onyxcoffeelab.com/products/costa-rica-las-lajas-honey",
+     "price": 10
+    },
+    {
+     "title": "Opus 2 Conical Burr Grinder",
+     "url": "https://onyxcoffeelab.com/products/opus-2-conical-burr-grinder",
+     "price": 199.95
+    },
+    {
+     "title": "Coffee, for Here: The Ultimate Handbook for At-Home Coffee Enthusiasts",
+     "url": "https://onyxcoffeelab.com/products/coffee-for-here-the-ultimate-handbook-for-at-home-coffee-enthusiasts",
+     "price": 30
+    }
+   ],
+   "backInStock": [
+    {
+     "title": "Lakeside Cafe Tee (Lakeside Only)",
+     "url": "https://onyxcoffeelab.com/products/lakeside-cafe-tee-lakeside-only",
+     "price": null
+    },
+    {
+     "title": "Providers Small Pastry Bag",
+     "url": "https://onyxcoffeelab.com/products/providers-small-pastry-bag",
+     "price": 26
+    },
+    {
+     "title": "Providers Large Pastry Bag",
+     "url": "https://onyxcoffeelab.com/products/providers-large-pastry-bag",
+     "price": 30
+    },
+    {
+     "title": "NotNeutral Clear Gibralter 12oz",
+     "url": "https://onyxcoffeelab.com/products/notneutral-clear-gibralter-12oz",
+     "price": 126
+    }
+   ],
+   "new": [
+    {
+     "title": "Brown Butter Pumpkin Pie",
+     "url": "https://onyxcoffeelab.com/products/brown-butter-pumpkin-pie",
+     "price": 32
+    },
+    {
+     "title": "Apple Cranberry Orange Crumble Pie",
+     "url": "https://onyxcoffeelab.com/products/apple-cranberry-orange-crumble-pie",
+     "price": 32
+    },
+    {
+     "title": "Chocolate Espresso Chess Pie",
+     "url": "https://onyxcoffeelab.com/products/chocolate-espresso-chess-pie",
+     "price": 32
+    }
+   ],
+   "removed": [
+    {
+     "title": "Pacific Pistachio Milk",
+     "url": "https://onyxcoffeelab.com/products/pacific-pistachio-milk",
+     "price": null
+    },
+    {
+     "title": "Kinto Cast Beer Glass 430ml",
+     "url": "https://onyxcoffeelab.com/products/kinto-cast-beer-glass-430ml",
+     "price": null
+    },
+    {
+     "title": "Kinto Hibi Tumbler 35ml Clear",
+     "url": "https://onyxcoffeelab.com/products/kinto-hibi-tumbler-35ml-clear",
+     "price": null
+    }
+   ]
+  },
+  {
+   "store": "www.stumptowncoffee.com",
+   "name": "Stumptown Coffee",
+   "dropVariants": 0,
+   "dropProducts": 0,
+   "medianDrop": null,
+   "topDrops": [],
+   "priceUps": [],
+   "soldOut": [
+    {
+     "title": "Camp Coffee Tumbler",
+     "url": "https://www.stumptowncoffee.com/products/camp-coffee-tumbler",
+     "price": 39
+    },
+    {
+     "title": "Hario Buono Kettle Electric, 800ml",
+     "url": "https://www.stumptowncoffee.com/products/hario-buono-electric-kettle",
+     "price": 95
+    }
+   ],
+   "backInStock": [],
+   "new": [
+    {
+     "title": "Ride High Diner Mug",
+     "url": "https://www.stumptowncoffee.com/products/ride-high-diner-mug",
+     "price": 16
+    }
+   ],
+   "removed": []
+  }
+ ]
+}

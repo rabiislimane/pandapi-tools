@@ -16,7 +16,7 @@ import os
 E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 APIFY = "https://apify.com/blueberry_rainstorm/"
-UPDATED = "2026-11-27"
+UPDATED = "2026-11-30"
 EXAMPLES_REPO = "https://github.com/rabroubx-coder/pandapi-examples"
 X_PROFILE = "https://x.com/PandapiDev"
 
@@ -83,34 +83,43 @@ def offer(r):
     return what, f"{EXAMPLES_REPO}/issues/new?title={title}&amp;body={body}&amp;labels=sample-report"
 
 
-def bf_update(r):
-    """Black Friday re-run (same monitorKey): real changes since the 25 Nov snapshot, from samples_data/<key>-bf.json."""
-    f = os.path.join(HERE, "samples_data", r["key"] + "-bf.json")
+UPDATES = [  # (file suffix, heading label, intro, compared with), newest first on the page
+    ("cm", "Cyber Monday update", "We ran the same watch again on Cyber Monday afternoon. Changes since Black Friday morning:", "Black Friday"),
+    ("bf", "Black Friday update", "We ran the same watch again on Black Friday morning. These are the only rows it returned: everything that changed since the 25 November snapshot.", "25 November"),
+]
+
+
+def update_section(r, suffix, label, intro):
+    """A re-run with the same monitorKey: real changes since the previous run, from samples_data/<key>-<suffix>.json."""
+    f = os.path.join(HERE, "samples_data", f"{r['key']}-{suffix}.json")
     if not os.path.exists(f):
         return ""
     with open(f) as fh:
         u = json.load(fh)
+    n = lambda xs: str(len(xs)) if xs else "none"
     rows = [[E(s["name"]), (f'{s["dropProducts"]} products' + (f' (median {abs(s["medianDrop"]):g}% off)' if s["medianDrop"] else "")) if s["dropProducts"] else "none",
-             str(len(s["soldOut"])) if s["soldOut"] else "none", str(len(s["new"])) if s["new"] else "none",
-             str(len(s["removed"])) if s["removed"] else "none"] for s in u["stores"]]
-    out = [f"<h2>Black Friday update ({u['date'][8:]} November 2026): what actually changed</h2>",
-           "<p>We ran the same watch again on Black Friday morning. These are the only rows it returned: everything that changed since the 25 November snapshot.</p>",
-           table(["Store", "Prices cut", "Sold out", "New products", "Removed"], rows)]
+             n(s.get("priceUps")), n(s["soldOut"]), n(s["new"]), n(s["removed"])] for s in u["stores"]]
+    out = [f"<h2>{label} ({u['date'][8:]} November 2026): what actually changed</h2>", f"<p>{intro}</p>",
+           table(["Store", "Prices cut", "Prices raised", "Sold out", "New products", "Removed"], rows)]
     for s in u["stores"]:
         bits = []
         if s["topDrops"]:
             bits.append(table(["Product", "Was", "Now", "Change"], [
                 [f'<a href="{E(x["url"])}" rel="nofollow">{E(x["title"])}</a>', f'${x["old"]:g}', f'${x["new"]:g}', f'{x["pct"]:g}%'] for x in s["topDrops"]]))
-        for key, label in (("soldOut", "Sold out"), ("new", "New"), ("backInStock", "Back in stock"), ("removed", "Removed")):
-            if s[key]:
-                names = [E(x["title"]) for x in s[key][:5]]
+        for key, lab in (("priceUps", "Price back up"), ("soldOut", "Sold out"), ("new", "New"), ("backInStock", "Back in stock"), ("removed", "Removed")):
+            if s.get(key):
+                names = [E(x["title"]) + (f' (now ${x["price"]:g})' if key == "priceUps" and x.get("price") else "") for x in s[key][:5]]
                 more = len(s[key]) - len(names)
-                bits.append(f"<p><b>{label}:</b> " + "; ".join(names) + (f"; and {more} more" if more > 0 else "") + ".</p>")
+                bits.append(f"<p><b>{lab}:</b> " + "; ".join(names) + (f"; and {more} more" if more > 0 else "") + ".</p>")
         if bits:
-            out.append(f'<h3>{E(s["name"])}: Black Friday changes</h3>' + "".join(bits))
+            out.append(f'<h3>{E(s["name"])}: {label.replace(" update", "")} changes</h3>' + "".join(bits))
     out.append('<p class="note">Product feeds show list prices, so discounts given only at checkout with a code don&#39;t appear here. '
-               f"Black Friday run {E(u['run'])} (dataset {E(u['dataset'])}). Next update after Cyber Monday.</p>")
+               f"Run {E(u['run'])} (dataset {E(u['dataset'])}).</p>")
     return "".join(out)
+
+
+def updates(r):
+    return "".join(update_section(r, suf, label, intro) for suf, label, intro, _ in UPDATES)
 
 
 def price_body(r, d):
@@ -165,7 +174,7 @@ def page_html(r, head, foot, site_url):
     if site_url:
         ld["url"] = f"{site_url}/{path}"
     extra = '<link rel="stylesheet" href="../../assets/guides.css">\n' + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-    body = (bf_update(r) + price_body(r, d)) if d["kind"] == "price" else tender_body(r, d)
+    body = (updates(r) + price_body(r, d)) if d["kind"] == "price" else tender_body(r, d)
     price = ("About $0.30 a month to watch 3 competitor stores every day, inside Apify's free $5 monthly credit." if d["kind"] == "price"
              else "About $0.30 a month for a daily alert on your keywords, inside Apify's free $5 monthly credit.")
     return "".join([head(r["h1"], r["meta"], path, f"api/{r['actor']}.png", extra), f"""<main><div class="wrap article outcome">

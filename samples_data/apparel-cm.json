@@ -1,0 +1,1316 @@
+{
+ "run": "goCVvfwYUXDNWNNd7",
+ "dataset": "bRx4O7RefTW26qqcn",
+ "date": "2026-11-30",
+ "stores": [
+  {
+   "store": "www.tentree.com",
+   "name": "Tentree",
+   "dropVariants": 0,
+   "dropProducts": 0,
+   "medianDrop": null,
+   "topDrops": [],
+   "priceUps": [],
+   "soldOut": [
+    {
+     "title": "Forest Flannel Shirt",
+     "url": "https://www.tentree.com/products/forest-flannel-shirt-deep-burgundy-creekside-plaid",
+     "price": 58.8
+    },
+    {
+     "title": "Monarch Cardigan",
+     "url": "https://www.tentree.com/products/monarch-cardigan-dark-grey-heather",
+     "price": 75.6
+    },
+    {
+     "title": "Juniper T-Shirt",
+     "url": "https://www.tentree.com/products/juniper-t-shirt-cider-heather-white",
+     "price": 31.5
+    },
+    {
+     "title": "Winter Mountain Tops T-Shirt",
+     "url": "https://www.tentree.com/products/winter-mountain-tops-t-shirt-pacific-teal-heather-pale-oak",
+     "price": 36
+    },
+    {
+     "title": "Mountainscape Hoodie",
+     "url": "https://www.tentree.com/products/mountainscape-hoodie-meteorite-black-pale-oak",
+     "price": 61.6
+    },
+    {
+     "title": "Spokane Sweater",
+     "url": "https://www.tentree.com/products/spokane-sweater-ashwood",
+     "price": 86.4
+    },
+    {
+     "title": "TreeFleece Bamone Sweatpant",
+     "url": "https://www.tentree.com/products/treefleece-bamone-sweatpant-shadow",
+     "price": 62.4
+    },
+    {
+     "title": "TreeBlend Baker Henley Longsleeve",
+     "url": "https://www.tentree.com/products/treeblend-baker-henley-longsleeve-midnight-blue-heather-shadow-heather",
+     "price": 40
+    },
+    {
+     "title": "TreeBlend Baker Henley Longsleeve",
+     "url": "https://www.tentree.com/products/treeblend-baker-henley-longsleeve-pacific-teal-heather",
+     "price": 40
+    },
+    {
+     "title": "TreeBlend Winslow T-Shirt",
+     "url": "https://www.tentree.com/products/treeblend-winslow-t-shirt-pacific-teal-heather",
+     "price": 31.5
+    },
+    {
+     "title": "Reynard Zip Hoodie",
+     "url": "https://www.tentree.com/products/reynard-zip-hoodie-cider",
+     "price": 68.6
+    },
+    {
+     "title": "Colorado Sweater",
+     "url": "https://www.tentree.com/products/colorado-sweater-light-grey-heather-plum-royale-blend",
+     "price": 89.6
+    },
+    {
+     "title": "Juniper Zip Hoodie",
+     "url": "https://www.tentree.com/products/w-juniper-zip-hoodie",
+     "price": 68.6
+    },
+    {
+     "title": "Howson Hoodie",
+     "url": "https://www.tentree.com/products/howson-hoodie-dark-forest-green-pine-green",
+     "price": 78.4
+    },
+    {
+     "title": "TreeBlend Baker Longsleeve",
+     "url": "https://www.tentree.com/products/treeblend-baker-longsleeve-dark-forest-green-heather",
+     "price": 40
+    },
+    {
+     "title": "Astir Longsleeve",
+     "url": "https://www.tentree.com/products/astir-longsleeve-blue-horizon-heather",
+     "price": 54.4
+    },
+    {
+     "title": "Begbie Full Zip",
+     "url": "https://www.tentree.com/products/begbie-full-zip-blue-horizon-heather",
+     "price": 81
+    },
+    {
+     "title": "TreeBlend Baker Henley",
+     "url": "https://www.tentree.com/products/treeblend-baker-henley-dark-forest-green",
+     "price": 33.75
+    },
+    {
+     "title": "Evergreen Jacket",
+     "url": "https://www.tentree.com/products/evergreen-jacket-ashwood",
+     "price": 159.6
+    },
+    {
+     "title": "Think Outside T-Shirt",
+     "url": "https://www.tentree.com/products/think-outside-t-shirt-dark-forest-green-vintage-white",
+     "price": 36
+    },
+    {
+     "title": "Carson Hoodie",
+     "url": "https://www.tentree.com/products/carson-hoodie-midnight-blue-ashwood",
+     "price": 75.6
+    },
+    {
+     "title": "Evans Full Zip",
+     "url": "https://www.tentree.com/products/evans-full-zip-red-chestnut-heather",
+     "price": 75.6
+    },
+    {
+     "title": "Fraser Fleck Sweater",
+     "url": "https://www.tentree.com/products/fraser-fleck-sweater-pale-oak-heather-fleck",
+     "price": 102.4
+    },
+    {
+     "title": "Conrad Fleck Sweater",
+     "url": "https://www.tentree.com/products/conrad-fleck-sweater-dark-forest-green-fleck",
+     "price": 82.6
+    },
+    {
+     "title": "Spokane Sweater",
+     "url": "https://www.tentree.com/products/spokane-sweater-pine-green",
+     "price": 86.4
+    },
+    {
+     "title": "Collins Vest",
+     "url": "https://www.tentree.com/products/collins-vest-dark-forest-green-dark-forest-green",
+     "price": 124.6
+    },
+    {
+     "title": "TreeFleece Bamone Sweatpant",
+     "url": "https://www.tentree.com/products/treefleece-bamone-sweatpant-dark-forest-green",
+     "price": 62.4
+    },
+    {
+     "title": "Autumn Flora Crew",
+     "url": "https://www.tentree.com/products/autumn-flora-crew-pine-green-meteorite-black",
+     "price": 62.4
+    },
+    {
+     "title": "Morrell Fleck Sweater",
+     "url": "https://www.tentree.com/products/morrell-fleck-sweater-dark-forest-green-fleck",
+     "price": 78.4
+    }
+   ],
+   "backInStock": [
+    {
+     "title": "Women's Mystery Box (5 Items)",
+     "url": "https://www.tentree.com/products/womens-mystery-bag",
+     "price": 150
+    }
+   ],
+   "new": [
+    {
+     "title": "Emerald Edge Elevation Hat",
+     "url": "https://www.tentree.com/products/emerald-edge-elevation-hat-agave-green-darkest-spruce",
+     "price": 36
+    },
+    {
+     "title": "Men's Mystery Box (5 Items)",
+     "url": "https://www.tentree.com/products/mens-mystery-bag",
+     "price": 150
+    },
+    {
+     "title": "Spokane Fleck Sweater",
+     "url": "https://www.tentree.com/products/spokane-fleck-sweater-plum-royale-fleck",
+     "price": 94.4
+    },
+    {
+     "title": "Spokane Fleck Sweater",
+     "url": "https://www.tentree.com/products/spokane-fleck-sweater-dark-forest-green-fleck",
+     "price": 82.6
+    },
+    {
+     "title": "Spokane Fleck Sweater",
+     "url": "https://www.tentree.com/products/spokane-fleck-sweater-pale-oak-heather-fleck",
+     "price": 82.6
+    },
+    {
+     "title": "Crescent Sweater",
+     "url": "https://www.tentree.com/products/crescent-sweater-grey-blend",
+     "price": 68.6
+    }
+   ],
+   "removed": []
+  },
+  {
+   "store": "www.allbirds.com",
+   "name": "Allbirds",
+   "dropVariants": 131,
+   "dropProducts": 11,
+   "medianDrop": -40,
+   "topDrops": [
+    {
+     "title": "Women's Wool Cruiser - Port (Port Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-port-port-sole",
+     "old": 120,
+     "new": 72,
+     "pct": -40
+    },
+    {
+     "title": "Women's Wool Cruiser - Soft Eucalyptus (Burnt Olive Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-soft-eucalyptus-burnt-olive-sole",
+     "old": 120,
+     "new": 72,
+     "pct": -40
+    },
+    {
+     "title": "Men's Wool Cruiser - Soft Eucalyptus (Burnt Olive Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-soft-eucalyptus-burnt-olive-sole",
+     "old": 120,
+     "new": 72,
+     "pct": -40
+    },
+    {
+     "title": "Women's Cruiser Slip On - Mist (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-cruiser-slip-on",
+     "old": 100,
+     "new": 60,
+     "pct": -40
+    },
+    {
+     "title": "Men's Dasher NZ - Light Burnt Olive (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-dasher-nz-light-burnt-olive",
+     "old": 140,
+     "new": 84,
+     "pct": -40
+    }
+   ],
+   "priceUps": [
+    {
+     "title": "Women's Canvas Cruiser Slip On - Blizzard (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-cruiser-slip-on-canvas-blizzard",
+     "price": 39
+    }
+   ],
+   "soldOut": [
+    {
+     "title": "Women's Tree Breezer - Warm Camel (Dark Anthracite Sole)",
+     "url": "https://www.allbirds.com/products/womens-tree-breezer-warm-camel-dark",
+     "price": 73.5
+    },
+    {
+     "title": "Women's Tree Glider - Warm White/Multi (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-tree-glider-warm-white-burnt-olive",
+     "price": 98
+    },
+    {
+     "title": "Anytime Crew Sock - Spice (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-heathered-spice",
+     "price": 9
+    },
+    {
+     "title": "Anytime Ankle Sock - Natural Grey Heather",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-natural-grey-heather",
+     "price": 8
+    },
+    {
+     "title": "Anytime No Show Heel Grip Sock - Ochre (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/anytime-no-show-heel-grip-heathered-ochre",
+     "price": 7
+    },
+    {
+     "title": "Anytime No Show Sock - Blizzard/Thunder Green",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-blizzard-thunder-green",
+     "price": 7
+    },
+    {
+     "title": "Anytime No Show Sock - Blizzard/Sienna",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-blizzard-sienna",
+     "price": 7
+    },
+    {
+     "title": "Anytime Ankle Sock - Blizzard/Sienna Blush",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-blizzard-sienna-blush",
+     "price": 8
+    },
+    {
+     "title": "Anytime No Show Sock - Natural Grey Heather/Light Grey",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-natural-grey-heather-light-grey",
+     "price": 7
+    },
+    {
+     "title": "Anytime Crew Sock - Medium Grey/Blizzard (Natural Black) - Sheep",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-sheep",
+     "price": 9
+    },
+    {
+     "title": "Anytime Crew Sock - Deep Navy/Rugged Beige (Medium Grey) - Cloudstripe",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-cloudstripe",
+     "price": 9
+    },
+    {
+     "title": "Anytime Crew Sock - Natural Grey Heather/Light Grey",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-natural-grey-heather-light-grey",
+     "price": 9
+    },
+    {
+     "title": "Anytime No Show Sock - Deep Navy",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock",
+     "price": 7
+    },
+    {
+     "title": "Anytime Ankle Sock - Deep Navy",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-deep-navy",
+     "price": 8
+    },
+    {
+     "title": "Anytime Ankle Sock - Rugged Beige",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-rugged-beige",
+     "price": 8
+    },
+    {
+     "title": "Anytime Crew Sock - Medium Grey",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-medium-grey",
+     "price": 9
+    },
+    {
+     "title": "Anytime No Show Sock - Rugged Beige",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-rugged-beige",
+     "price": 7
+    },
+    {
+     "title": "Anytime Ankle Sock - Medium Grey",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-medium-grey",
+     "price": 8
+    },
+    {
+     "title": "Anytime Ankle Sock - Calm Teal",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock-calm-teal",
+     "price": 8
+    },
+    {
+     "title": "Anytime Ankle Sock - Natural Black",
+     "url": "https://www.allbirds.com/products/anytime-ankle-sock",
+     "price": 8
+    },
+    {
+     "title": "Anytime Crew Sock - Natural Black",
+     "url": "https://www.allbirds.com/products/anytime-crew-sock-natural-black",
+     "price": 9
+    },
+    {
+     "title": "Anytime No Show Sock - Blizzard",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-blizzard",
+     "price": 7
+    },
+    {
+     "title": "Anytime No Show Sock - Natural Black",
+     "url": "https://www.allbirds.com/products/anytime-no-show-sock-natural-black",
+     "price": 7
+    },
+    {
+     "title": "Trino\u00ae Sprinters - Cushioned - Onyx - New Edition",
+     "url": "https://www.allbirds.com/products/trino-sprinters-cushioned-onyx-new-edition",
+     "price": 7.5
+    },
+    {
+     "title": "Trino\u00ae Sprinters - No Show - Summertime White",
+     "url": "https://www.allbirds.com/products/trino-sprinters-no-show-summertime-white",
+     "price": 6
+    },
+    {
+     "title": "Men's Wool Runner NZ - Shadow Blue (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz-shadow-blue-natural-white-sole",
+     "price": 120
+    },
+    {
+     "title": "Men's Tree Runner NZ - Shadow Blue (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-tree-runner-nz-shadow-blue-natural-white-sole",
+     "price": 120
+    },
+    {
+     "title": "Women's Cruiser Slip On - Mist (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-cruiser-slip-on",
+     "price": 60
+    },
+    {
+     "title": "Men's Allbirds Slide - Verdant Green",
+     "url": "https://www.allbirds.com/products/mens-allbirds-slide-verdant-green",
+     "price": 16.5
+    },
+    {
+     "title": "Men's Canvas Cruiser - Deep Navy Stripes (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-canvas-cruiser-deep-navy-stripes",
+     "price": 45
+    },
+    {
+     "title": "Men's Cruiser Slip On - Mist (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-slip-on-mist",
+     "price": 100
+    },
+    {
+     "title": "Men's Cruiser Slip On - Deep Navy (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-slip-on",
+     "price": 60
+    },
+    {
+     "title": "Men's Cruiser Canvas - Anthracite (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-canvas",
+     "price": 52.5
+    },
+    {
+     "title": "Women's Varsity - Syrah (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-varsity-syrah",
+     "price": 72
+    },
+    {
+     "title": "Men's Varsity - Parchment (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-varsity",
+     "price": 60
+    },
+    {
+     "title": "Men's Varsity Airy - Anthracite (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-varsity-airy",
+     "price": 84
+    },
+    {
+     "title": "Women's Varsity Airy - Auburn (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-varsity-airy",
+     "price": 72
+    },
+    {
+     "title": "Women's Tree Runner NZ - Dark Navy (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-tree-runner-nz-dark-navy",
+     "price": 100
+    },
+    {
+     "title": "Men's Tree Runner NZ - Natural Black (Natural Black Sole)",
+     "url": "https://www.allbirds.com/products/mens-tree-runner-nz-natural-black",
+     "price": 100
+    },
+    {
+     "title": "Men's Tree Runner NZ - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-tree-runner-nz-natural-black-blizzard",
+     "price": 100
+    },
+    {
+     "title": "Men's Cruiser Canvas - Warm White (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-canvas-warm-white",
+     "price": 45
+    },
+    {
+     "title": "Women's Varsity Airy - Blizzard (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-varsity-airy-blizzard",
+     "price": 36
+    },
+    {
+     "title": "Men's Wool Cruiser - Light Grey (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-light-grey",
+     "price": 63
+    },
+    {
+     "title": "Women's Wool Cruiser Waterproof - Natural Black (Natural Black Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-waterproof",
+     "price": 140
+    },
+    {
+     "title": "Men's Kiwi Clog - Dark Camel (Stony Cream Sole)",
+     "url": "https://www.allbirds.com/products/mens-kiwi-clog",
+     "price": 77
+    },
+    {
+     "title": "Women's Wool Runner NZ - Natural White (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-runner-nz-natural-white",
+     "price": 77
+    },
+    {
+     "title": "Women's Cruiser Terralux\u2122 - Light Grey (Light Gum Sole)",
+     "url": "https://www.allbirds.com/products/womens-cruiser-terralux-light-grey",
+     "price": 40.5
+    },
+    {
+     "title": "Men's Varsity Cruiser - Mushroom (Medium Gum Sole)",
+     "url": "https://www.allbirds.com/products/mens-varsity-cruiser-mushroom",
+     "price": 115
+    },
+    {
+     "title": "Men's Runner NZ Jersey - Light Grey/Syrah (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-runner-nz-jersey-light-grey-syrah",
+     "price": 66
+    },
+    {
+     "title": "Men's Runner NZ Jersey - Light Grey/Anthracite (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-runner-nz-jersey",
+     "price": 77
+    },
+    {
+     "title": "Women's Breezer Mary Jane - Dusty Pink (Dusty Pink Sole)",
+     "url": "https://www.allbirds.com/products/womens-breezer-mary-jane-dusty-pink",
+     "price": 80.5
+    },
+    {
+     "title": "Men's Canvas Cruiser - Port (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-canvas-port",
+     "price": 45
+    },
+    {
+     "title": "Men's Wool Runner NZ Mid Waterproof - Dark Grey (Light Grey Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz-mid-waterproof-dark-grey",
+     "price": 112
+    },
+    {
+     "title": "Women's Wool Runner NZ Waterproof - Natural Black (Natural Black Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-runner-nz-waterproof-natural-black",
+     "price": 75
+    },
+    {
+     "title": "Men's Wool Cruiser - Natural Black (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-natural-black-white",
+     "price": 73.5
+    },
+    {
+     "title": "Women's Wool Cruiser - Light Tan (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser",
+     "price": 105
+    },
+    {
+     "title": "Men's Dasher NZ - Medium Grey (Light Grey Sole)",
+     "url": "https://www.allbirds.com/products/mens-dasher-nz-medium-grey",
+     "price": 84
+    },
+    {
+     "title": "Men's Tree Runner NZ - Burnt Olive (Burnt Olive Sole)",
+     "url": "https://www.allbirds.com/products/mens-tree-runner-nz-burnt-olive",
+     "price": 100
+    },
+    {
+     "title": "Women's Varsity - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-varsity-natural-black",
+     "price": 72
+    },
+    {
+     "title": "Men's Varsity Cruiser - Light Burnt Olive (Light Gum Sole)",
+     "url": "https://www.allbirds.com/products/mens-varsity-cruiser",
+     "price": 115
+    },
+    {
+     "title": "Men's Canvas Cruiser Slip On - Anthracite (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-slip-on-canvas",
+     "price": 45
+    }
+   ],
+   "backInStock": [],
+   "new": [
+    {
+     "title": "Women's SuperLight Tree Runner - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-superlight-tree-runners-natural-black",
+     "price": 57
+    },
+    {
+     "title": "Women's Recycled Tee - Logo - Heathered Grey",
+     "url": "https://www.allbirds.com/products/womens-recycled-tee-logo",
+     "price": 12
+    },
+    {
+     "title": "Women's Recycled Tee - Logo - Natural Black",
+     "url": "https://www.allbirds.com/products/womens-recycled-tee-logo-natural-black",
+     "price": 12
+    },
+    {
+     "title": "Women's Recycled Tee - Logo - Natural White",
+     "url": "https://www.allbirds.com/products/womens-recycled-tee-logo-natural-white",
+     "price": 12
+    },
+    {
+     "title": "Women's Wool Runner Mizzles - Natural Black (Natural Black Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-runner-mizzles-natural-black-1",
+     "price": 99
+    },
+    {
+     "title": "Men's Cruiser Terralux\u2122 - Light Grey (Light Gum Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-terralux-light-grey",
+     "price": 81
+    },
+    {
+     "title": "Men's Varsity Airy - Mushroom (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-varsity-airy-mushroom-blizzard",
+     "price": 84
+    },
+    {
+     "title": "Women's Varsity Airy - Anthracite (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-varsity-airy-anthracite",
+     "price": 72
+    },
+    {
+     "title": "Men's Cruiser Terralux\u2122 - Toasted Coconut (Medium Gum Sole)",
+     "url": "https://www.allbirds.com/products/mens-cruiser-terralux",
+     "price": 81
+    },
+    {
+     "title": "Women's Kiwi Slipper - Medium Grey (Pebble Grey Sole)",
+     "url": "https://www.allbirds.com/products/womens-kiwi-slipper-medium-grey",
+     "price": 95
+    },
+    {
+     "title": "Women's Kiwi Clog - Medium Grey (Pebble Grey Sole)",
+     "url": "https://www.allbirds.com/products/womens-kiwi-clog-medium-grey",
+     "price": 77
+    },
+    {
+     "title": "Men's Golf Dasher - Blizzard/Burnt Olive (Medium Gum Sole)",
+     "url": "https://www.allbirds.com/products/mens-golf-dasher-blizzard-burnt-olive",
+     "price": 90
+    },
+    {
+     "title": "Women's Wool Cruiser Slip On - Dark Grey (Light Grey Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-slip-on",
+     "price": 100
+    },
+    {
+     "title": "Women's Wool Cruiser Slip On - Natural White (Natural White Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-slip-on-natural-white",
+     "price": 70
+    },
+    {
+     "title": "Women's Wool Cruiser Slip On - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-slip-on-natural-black-blizzard",
+     "price": 100
+    },
+    {
+     "title": "Women's Wool Cruiser Slip On - Medium Grey (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-wool-cruiser-slip-on-medium-grey",
+     "price": 100
+    },
+    {
+     "title": "Men's Wool Runner NZ - Natural Black (Natural Black Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz-natural-black",
+     "price": 110
+    },
+    {
+     "title": "Men's Wool Runner NZ - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz-natural-black-blizzard",
+     "price": 110
+    },
+    {
+     "title": "Men's Wool Runner NZ - Dark Navy (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz-dark-navy",
+     "price": 110
+    },
+    {
+     "title": "Men's Wool Runner NZ - Dark Grey (Light Grey Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-runner-nz",
+     "price": 110
+    },
+    {
+     "title": "Men's Wool Cruiser Slip On - Natural Black (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-slip-on-natural-black-blizzard",
+     "price": 100
+    },
+    {
+     "title": "Men's Wool Cruiser Slip On - Medium Grey (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-slip-on-medium-grey",
+     "price": 100
+    },
+    {
+     "title": "Men's Wool Cruiser Slip On - Dark Grey (Light Grey Sole)",
+     "url": "https://www.allbirds.com/products/mens-wool-cruiser-slip-on",
+     "price": 100
+    },
+    {
+     "title": "Men's Tree Runner NZ - Blizzard/Dark Navy (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/mens-tree-runner-nz-blizzard-dark-navy",
+     "price": 100
+    },
+    {
+     "title": "Women's Cruiser - Natural White, Taupe Blush (Blizzard Sole)",
+     "url": "https://www.allbirds.com/products/womens-cruiser-natural-white-taupe-blush",
+     "price": 73.5
+    }
+   ],
+   "removed": []
+  },
+  {
+   "store": "rothys.com",
+   "name": "Rothy's",
+   "dropVariants": 0,
+   "dropProducts": 0,
+   "medianDrop": null,
+   "topDrops": [],
+   "priceUps": [
+    {
+     "title": "The Cozy Clog - ReVelvet\u2122 Cream Herringbone",
+     "url": "https://rothys.com/products/womens-cozy-clog-revelvet-cream-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Cozy Clog - ReVelvet\u2122 Slate Herringbone",
+     "url": "https://rothys.com/products/womens-cozy-clog-revelvet-slate-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - Cinnamon",
+     "url": "https://rothys.com/products/womens-casual-clog-cinnamon",
+     "price": 109
+    },
+    {
+     "title": "The Casual Clog - Taupe",
+     "url": "https://rothys.com/products/womens-casual-clog-taupe",
+     "price": 109
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Dove",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-dove",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Pecan",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-pecan",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Slate Herringbone",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-slate-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Navy",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-navy",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Cream Herringbone",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-cream-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Cinnamon",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-cinnamon",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog",
+     "url": "https://rothys.com/products/the-apres-clog",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Syrah",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-syrah",
+     "price": 119
+    },
+    {
+     "title": "The Cozy Clog - Cookies and Cream Boucl\u00e9",
+     "url": "https://rothys.com/products/womens-cozy-clog-cookie-and-cream-boucle",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Khaki Cat",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-khaki-cat",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Pine",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-pine",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Russet",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-russet",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Portobello",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-portobello",
+     "price": 119
+    }
+   ],
+   "soldOut": [
+    {
+     "title": "The Cozy Clog - ReVelvet\u2122 Cream Herringbone",
+     "url": "https://rothys.com/products/womens-cozy-clog-revelvet-cream-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Cozy Clog - ReVelvet\u2122 Slate Herringbone",
+     "url": "https://rothys.com/products/womens-cozy-clog-revelvet-slate-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Teddy Kids Clog - ReVelvet\u2122 Cozy Pup",
+     "url": "https://rothys.com/products/kids-teddy-clog-revelvet-cozy-pup",
+     "price": 49
+    },
+    {
+     "title": "The Casual Clog - Cinnamon",
+     "url": "https://rothys.com/products/womens-casual-clog-cinnamon",
+     "price": 109
+    },
+    {
+     "title": "The Teddy Kids Clog - ReVelvet\u2122 Cozy Kitty",
+     "url": "https://rothys.com/products/kids-teddy-clog-revelvet-cozy-kitty",
+     "price": 49
+    },
+    {
+     "title": "The Casual Clog - Taupe",
+     "url": "https://rothys.com/products/womens-casual-clog-taupe",
+     "price": 109
+    },
+    {
+     "title": "The Teddy Kids Clog",
+     "url": "https://rothys.com/products/the-teddy-kids-clog",
+     "price": 49
+    },
+    {
+     "title": "The Almond Ballet - Bronzite Lattice",
+     "url": "https://rothys.com/products/womens-almond-toe-ballet-flat-bronzite-lattice",
+     "price": 129
+    },
+    {
+     "title": "The Point II - Tan Woven",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-tan-woven",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Marzipan Woven",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-marzipan-woven",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Chantilly Noir",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-chantilly-noir",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Deep Navy",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-deep-navy",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Portobello",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-portobello",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Lollipop Red",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-lollipop-red",
+     "price": 99
+    },
+    {
+     "title": "The Point II - Black",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-black",
+     "price": 99
+    },
+    {
+     "title": "The Men's Court Sneaker - ReVelvet\u2122 Deep Navy",
+     "url": "https://rothys.com/products/mens-court-sneaker-revelvet-deep-navy",
+     "price": 119
+    },
+    {
+     "title": "The Men's Court Sneaker - ReVelvet\u2122 Sparrow",
+     "url": "https://rothys.com/products/mens-court-sneaker-revelvet-sparrow",
+     "price": 119
+    },
+    {
+     "title": "The Point II - Black Boucl\u00e9",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-black-boucle",
+     "price": 99
+    },
+    {
+     "title": "The Bow Point II - Powder Blue",
+     "url": "https://rothys.com/products/womens-bow-pointed-toe-flat-powder-blue",
+     "price": 99
+    },
+    {
+     "title": "The Bow Point II - Conch",
+     "url": "https://rothys.com/products/womens-bow-pointed-toe-flat-conch",
+     "price": 99
+    },
+    {
+     "title": "The Bow Point II - Rouge",
+     "url": "https://rothys.com/products/womens-bow-pointed-toe-flat-rouge",
+     "price": 99
+    },
+    {
+     "title": "The Bow Point II - Cupid",
+     "url": "https://rothys.com/products/womens-bow-pointed-toe-flat-cupid",
+     "price": 99
+    },
+    {
+     "title": "The Knot Point II - Black",
+     "url": "https://rothys.com/products/womens-knot-pointed-toe-flat-black",
+     "price": 99
+    },
+    {
+     "title": "The Baby Moc - Blush Teddy",
+     "url": "https://rothys.com/products/baby-moccasin-blush-teddy",
+     "price": 39
+    },
+    {
+     "title": "The Jodhpur Boot - ReVelvet\u2122 Bistro",
+     "url": "https://rothys.com/products/womens-jodhpur-block-heel-boot-revelvet-bistro",
+     "price": 219
+    },
+    {
+     "title": "The Jodhpur Boot - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/womens-jodhpur-block-heel-boot-revelvet-black",
+     "price": 219
+    },
+    {
+     "title": "The Jodhpur Boot",
+     "url": "https://rothys.com/products/the-jodhpur-boot",
+     "price": 219
+    },
+    {
+     "title": "The Baby Moc",
+     "url": "https://rothys.com/products/the-baby-moc",
+     "price": 39
+    },
+    {
+     "title": "The Kids Mary Jane - ReVelvet\u2122 Metallic Twinkleberry",
+     "url": "https://rothys.com/products/kids-mary-jane-shoes-revelvet-metallic-twinkleberry",
+     "price": 39
+    },
+    {
+     "title": "The Teddy Kids Slipper - Oat Milk",
+     "url": "https://rothys.com/products/kids-teddy-slipper-oat-milk",
+     "price": 29
+    },
+    {
+     "title": "The Teddy Kids Slipper - Wren",
+     "url": "https://rothys.com/products/kids-teddy-slipper-wren",
+     "price": 29
+    },
+    {
+     "title": "The Teddy Men's Slipper - Cocoa Spice",
+     "url": "https://rothys.com/products/mens-teddy-slipper-cocoa-spice",
+     "price": 49
+    },
+    {
+     "title": "The Teddy Buckle Clog - ReVelvet\u2122 Russet",
+     "url": "https://rothys.com/products/womens-teddy-buckle-clog-revelvet-russet",
+     "price": 129
+    },
+    {
+     "title": "The Block Heel Loafer - ReVelvet\u2122 Dark Herringbone",
+     "url": "https://rothys.com/products/womens-block-heel-loafer-revelvet-dark-herringbone",
+     "price": 149
+    },
+    {
+     "title": "The Block Heel Loafer - ReVelvet\u2122 Caramel",
+     "url": "https://rothys.com/products/womens-block-heel-loafer-revelvet-caramel",
+     "price": 149
+    },
+    {
+     "title": "The Almond Mary Jane - ReVelvet\u2122 Caramel",
+     "url": "https://rothys.com/products/womens-almond-mary-jane-flat-revelvet-caramel",
+     "price": 129
+    },
+    {
+     "title": "The Block Heel Loafer",
+     "url": "https://rothys.com/products/the-block-heel-loafer",
+     "price": 149
+    },
+    {
+     "title": "The Almond Mary Jane",
+     "url": "https://rothys.com/products/the-almond-mary-jane",
+     "price": 129
+    },
+    {
+     "title": "The Almond Ballet",
+     "url": "https://rothys.com/products/the-almond-ballet",
+     "price": 129
+    },
+    {
+     "title": "The Teddy Kids Slipper",
+     "url": "https://rothys.com/products/the-teddy-kids-slipper",
+     "price": 29
+    },
+    {
+     "title": "The Teddy Men's Clog - Umber Herringbone",
+     "url": "https://rothys.com/products/mens-teddy-clog-umber-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Teddy Men's Clog - Ash Herringbone",
+     "url": "https://rothys.com/products/mens-teddy-clog-ash-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Slate Herringbone",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-slate-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Cream Herringbone",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-cream-herringbone",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Clog - ReVelvet\u2122 Cinnamon",
+     "url": "https://rothys.com/products/womens-apres-clog-revelvet-cinnamon",
+     "price": 119
+    },
+    {
+     "title": "The Teddy Slipper - Wren",
+     "url": "https://rothys.com/products/womens-teddy-slipper-wren",
+     "price": 49
+    },
+    {
+     "title": "The Teddy Slipper - Oat Milk",
+     "url": "https://rothys.com/products/womens-teddy-slipper-oat-milk",
+     "price": 49
+    },
+    {
+     "title": "The Teddy Slipper - Sugar Cookie",
+     "url": "https://rothys.com/products/womens-teddy-slipper-sugar-cookie",
+     "price": 49
+    },
+    {
+     "title": "The Teddy Men's Slipper",
+     "url": "https://rothys.com/products/the-teddy-mens-slipper",
+     "price": 49
+    },
+    {
+     "title": "The Teddy Slipper",
+     "url": "https://rothys.com/products/the-teddy-slipper",
+     "price": 49
+    },
+    {
+     "title": "The Apr\u00e8s Clog",
+     "url": "https://rothys.com/products/the-apres-clog",
+     "price": 119
+    },
+    {
+     "title": "The Kids Clog - ReVelvet\u2122 Butterscotch Burst",
+     "url": "https://rothys.com/products/kids-clog-u-topline-revelvet-butterscotch-burst",
+     "price": 49
+    },
+    {
+     "title": "The Point III - ReVelvet\u2122 Brown Python",
+     "url": "https://rothys.com/products/womens-point-flat-iii-revelvet-brown-python",
+     "price": 119
+    },
+    {
+     "title": "The Point III - ReVelvet\u2122 Russet",
+     "url": "https://rothys.com/products/womens-point-flat-iii-revelvet-russet",
+     "price": 119
+    },
+    {
+     "title": "The Point III",
+     "url": "https://rothys.com/products/the-point-iii",
+     "price": 119
+    },
+    {
+     "title": "The Braid Clog - ReVelvet\u2122 Bistro",
+     "url": "https://rothys.com/products/womens-braid-clog-revelvet-bistro",
+     "price": 99
+    },
+    {
+     "title": "The Cruiser Mary Jane - ReVelvet\u2122 Cherry Cat",
+     "url": "https://rothys.com/products/womens-cruiser-mary-jane-revelvet-cherry-cat",
+     "price": 99
+    },
+    {
+     "title": "The Cruiser Mary Jane - ReVelvet\u2122 Dark Herringbone",
+     "url": "https://rothys.com/products/womens-cruiser-mary-jane-revelvet-dark-herringbone",
+     "price": 99
+    },
+    {
+     "title": "The Penny Loafer - ReVelvet\u2122 Woodland",
+     "url": "https://rothys.com/products/womens-penny-loafer-revelvet-woodland",
+     "price": 109
+    },
+    {
+     "title": "The Penny Loafer - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/womens-penny-loafer-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Loafer Mule - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/womens-apres-loafer-mule-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Penny Loafer - ReVelvet\u2122 Ruby",
+     "url": "https://rothys.com/products/womens-penny-loafer-revelvet-ruby",
+     "price": 119
+    },
+    {
+     "title": "The Apr\u00e8s Loafer Mule",
+     "url": "https://rothys.com/products/the-apres-loafer-mule",
+     "price": 119
+    },
+    {
+     "title": "The Max Square Ballerina - ReVelvet\u2122 Navy",
+     "url": "https://rothys.com/products/womens-max-square-ballerina-revelvet-navy",
+     "price": 89
+    },
+    {
+     "title": "The Max Square Mary Jane - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/square-toe-mary-jane-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Max Square Mary Jane - ReVelvet\u2122 Syrah",
+     "url": "https://rothys.com/products/square-toe-mary-jane-revelvet-syrah",
+     "price": 119
+    },
+    {
+     "title": "The Double Buckle Mary Jane - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/double-buckle-mary-janes-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Penny Loafer - ReVelvet\u2122 Lilac",
+     "url": "https://rothys.com/products/womens-penny-loafer-revelvet-lilac",
+     "price": 119
+    },
+    {
+     "title": "The Ivy Sneaker - ReVelvet\u2122 Wren",
+     "url": "https://rothys.com/products/womens-ivy-sneaker-revelvet-wren",
+     "price": 119
+    },
+    {
+     "title": "The Teddy Buckle Clog - Porcini",
+     "url": "https://rothys.com/products/womens-teddy-buckle-clog-porcini",
+     "price": 129
+    },
+    {
+     "title": "The Ivy Sneaker",
+     "url": "https://rothys.com/products/the-ivy-sneaker",
+     "price": 119
+    },
+    {
+     "title": "The Max Square Ballerina - ReVelvet\u2122 Russet",
+     "url": "https://rothys.com/products/womens-max-square-ballerina-revelvet-russet",
+     "price": 89
+    },
+    {
+     "title": "The Kids Mary Jane - Tawny Twig",
+     "url": "https://rothys.com/products/kids-mary-jane-shoes-tawny-twig",
+     "price": 39
+    },
+    {
+     "title": "The Men's Clog - ReVelvet\u2122 Deep Navy",
+     "url": "https://rothys.com/products/mens-clog-revelvet-deep-navy",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Khaki Cat",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-khaki-cat",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Pine",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-pine",
+     "price": 119
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Russet",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-russet",
+     "price": 119
+    },
+    {
+     "title": "The Double Buckle Mary Jane - ReVelvet\u2122 Mulberry",
+     "url": "https://rothys.com/products/double-buckle-mary-janes-revelvet-mulberry",
+     "price": 119
+    },
+    {
+     "title": "The Penny Loafer Mule - ReVelvet\u2122 Navy",
+     "url": "https://rothys.com/products/womens-penny-loafer-mule-revelvet-navy",
+     "price": 109
+    },
+    {
+     "title": "The Casual Clog - ReVelvet\u2122 Portobello",
+     "url": "https://rothys.com/products/womens-casual-clog-revelvet-portobello",
+     "price": 119
+    }
+   ],
+   "backInStock": [
+    {
+     "title": "The Point II - Lollipop Red",
+     "url": "https://rothys.com/products/womens-pointed-toe-flat-lollipop-red",
+     "price": 99
+    },
+    {
+     "title": "The Penny Clog - Soft Black",
+     "url": "https://rothys.com/products/womens-penny-clog-soft-black",
+     "price": 149
+    },
+    {
+     "title": "The Jodhpur Boot - ReVelvet\u2122 Bistro",
+     "url": "https://rothys.com/products/womens-jodhpur-block-heel-boot-revelvet-bistro",
+     "price": 219
+    },
+    {
+     "title": "The D'Orsay Point - Daffodil Stripe",
+     "url": "https://rothys.com/products/womens-d-orsay-point-flat-daffodil-stripe",
+     "price": 99
+    },
+    {
+     "title": "The D'Orsay Point - Sea Stripe",
+     "url": "https://rothys.com/products/womens-d-orsay-point-flat-sea-stripe",
+     "price": 99
+    },
+    {
+     "title": "The D'Orsay Point - Conch Raffia-Knit",
+     "url": "https://rothys.com/products/womens-d-orsay-point-flat-conch-raffia-knit",
+     "price": 99
+    },
+    {
+     "title": "The Jodhpur Boot",
+     "url": "https://rothys.com/products/the-jodhpur-boot",
+     "price": 219
+    },
+    {
+     "title": "The Almond Mary Jane - ReVelvet\u2122 Toasted Torte",
+     "url": "https://rothys.com/products/womens-almond-mary-jane-flat-revelvet-toasted-torte",
+     "price": 129
+    },
+    {
+     "title": "The Almond Mary Jane",
+     "url": "https://rothys.com/products/the-almond-mary-jane",
+     "price": 129
+    },
+    {
+     "title": "The Driver Moc - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/womens-driving-moccasin-revelvet-black",
+     "price": 149
+    },
+    {
+     "title": "The Driver Moc",
+     "url": "https://rothys.com/products/the-driver-moc",
+     "price": 149
+    },
+    {
+     "title": "The Point III - Classic Torte",
+     "url": "https://rothys.com/products/womens-point-flat-iii-classic-torte",
+     "price": 119
+    },
+    {
+     "title": "The Point III",
+     "url": "https://rothys.com/products/the-point-iii",
+     "price": 119
+    },
+    {
+     "title": "The Mini Loafer (for Kids) - ReVelvet\u2122 Copycat",
+     "url": "https://rothys.com/products/kids-mini-loafer-revelvet-copycat",
+     "price": 29
+    },
+    {
+     "title": "The Cruiser Mary Jane - ReVelvet\u2122 Woodland",
+     "url": "https://rothys.com/products/womens-cruiser-mary-jane-revelvet-woodland",
+     "price": 99
+    },
+    {
+     "title": "The Apr\u00e8s Loafer Mule - ReVelvet\u2122 Pecan",
+     "url": "https://rothys.com/products/womens-apres-loafer-mule-revelvet-pecan",
+     "price": 119
+    },
+    {
+     "title": "The Daily Driver - Navy",
+     "url": "https://rothys.com/products/womens-daily-driver-navy",
+     "price": 150
+    },
+    {
+     "title": "The Daily Driver - Dark Morel",
+     "url": "https://rothys.com/products/womens-daily-driver-dark-morel",
+     "price": 150
+    },
+    {
+     "title": "The Apr\u00e8s Loafer Mule",
+     "url": "https://rothys.com/products/the-apres-loafer-mule",
+     "price": 119
+    },
+    {
+     "title": "The Daily Flat - Wild Berry",
+     "url": "https://rothys.com/products/womens-daily-flat-wild-berry",
+     "price": 100
+    },
+    {
+     "title": "The Daily Flat - Clear Blue",
+     "url": "https://rothys.com/products/womens-daily-flat-clear-blue",
+     "price": 100
+    },
+    {
+     "title": "The Max Square Mary Jane - ReVelvet\u2122 Everglade",
+     "url": "https://rothys.com/products/square-toe-mary-jane-revelvet-everglade",
+     "price": 119
+    },
+    {
+     "title": "The Double Buckle Mary Jane - ReVelvet\u2122 Black",
+     "url": "https://rothys.com/products/double-buckle-mary-janes-revelvet-black",
+     "price": 119
+    },
+    {
+     "title": "The Double Buckle Mary Jane - ReVelvet\u2122 Bistro",
+     "url": "https://rothys.com/products/double-buckle-mary-janes-revelvet-bistro",
+     "price": 119
+    }
+   ],
+   "new": [],
+   "removed": []
+  }
+ ]
+}
