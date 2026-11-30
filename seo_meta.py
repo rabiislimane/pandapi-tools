@@ -32,6 +32,7 @@ META = {
     "price2spy-alternative": "Price2Spy no longer lists its prices. For Shopify and WooCommerce competitors, daily price, stock and new-product alerts cost about $0.30 a month.",
     "spyfu-alternative": "SpyFu starts at $39 a month. To see every Google ad a competitor runs, with weekly new-ad alerts, pay a few cents a month. Honest comparison.",
     "visualping-alternative": "Visualping watches pages you pick. To get only price cuts, sell-outs and new products across a competitor's whole Shopify store, pay about $0.30 a month.",
+    "sam-gov-email-alerts": "SAM.gov emails you new federal opportunities for free: the Notify steps, where they stop, and one email for SAM.gov, EU, UK and Canada tenders.",
     "appfollow-alternative": "Need app reviews in a spreadsheet, not a review inbox? AppFollow vs pay-per-review APIs for App Store and Google Play.",
     "google-play-scraper-alternative": "google-play-scraper vs hosted Google Play review scrapers: maintenance, languages, monitoring, and Apify options by users and price.",
     "sam-gov-api-alternative": "SAM.gov's API allows 10 requests a day without a role. Alternatives for contract opportunities, including one feed with EU, UK and Canada.",

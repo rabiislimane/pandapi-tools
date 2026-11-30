@@ -1073,3 +1073,78 @@ page(
     related=["prisync-alternative", "price2spy-alternative"],
     free_tools=[],
 )
+
+# SAM.gov email alerts (strategy v3: FOCUS tender alerts, for small bid teams; free way first) -----------
+S = "sam-gov-email-alerts"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-11-30", updated_text="30 November 2026",
+    title="SAM.gov Email Alerts: Free Setup, Plus EU, UK and Canada Tenders",
+    h1="SAM.gov email alerts: how to set them up for free, and get other countries in the same email",
+    description="SAM.gov emails you new federal contract opportunities for free once you save a search and turn on Notify. Here are the steps, where they stop, and how to get SAM.gov, EU, UK and Canadian tenders in one morning email for about $0.60 a month.",
+    lede="You don't need to pay anyone to get SAM.gov opportunities by email. Save a search, turn on Notify, and SAM.gov emails you when new notices match. It only covers US federal notices, though, and each saved search sends its own email. If you also bid in Europe, the UK or Canada, a single daily email can cover all of them.",
+    body=f"""
+<h2>The free way: SAM.gov Notify, step by step</h2>
+{steps([
+    'Sign in to <a href="https://sam.gov/">SAM.gov</a> (a free Login.gov account). You can search without signing in, but you need an account to get emails.',
+    "Open <b>Contract Opportunities</b>, type your keywords, and add filters such as NAICS code, set-aside or place of performance.",
+    "Click <b>Save Search</b> and give it a name.",
+    "Go to <b>Saved Searches</b>, open the <b>Actions</b> menu next to your search, and choose <b>Notify</b>. To stop the emails later, choose <b>Stop Notify</b>.",
+])}
+<p>SAM.gov then emails you when new opportunities match that search. Make one saved search per product line, because each search has its own keywords and its own email.</p>
+
+<h2>Where it stops</h2>
+<ul>
+<li><b>US federal only.</b> State and local bids, and tenders from other countries, are not on SAM.gov.</li>
+<li><b>One email per saved search.</b> Three product lines means three emails, each in a different order.</li>
+<li><b>No single deadline order.</b> A notice closing in 5 days can sit under one closing in 6 weeks.</li>
+<li><b>Other countries need their own accounts:</b> TED for the EU, Contracts Finder and Find a Tender for the UK, CanadaBuys for Canada, each with its own search rules and email format.</li>
+</ul>
+<p>If you only bid on US federal work, SAM.gov Notify is all you need. Stop here.</p>
+
+<h2>One email for SAM.gov and other countries</h2>
+<p>Our tender alert checks SAM.gov, TED, Contracts Finder, Find a Tender, CanadaBuys and World Bank projects on your keywords and sends one email each morning, with only the tenders you haven't seen yet, soonest deadline first. EU tender titles are matched in every EU language, so "cleaning" also finds a Czech or French notice.</p>
+{table(["", "SAM.gov Notify", "US bid alert services", "Pandapi tender alerts"], [
+    ["Price", "Free", "About $49 to $199 a month (for example GovContractFinder, SamSearch)", "<b>about $0.60 a month</b> for a daily alert that finds about 10 new tenders a day"],
+    ["US federal (SAM.gov)", "Yes", "Yes", "Yes"],
+    ["US state and local bids", "No", "Some", "No"],
+    ["EU, UK, Canada, World Bank", "No", "No", "Yes, in the same email"],
+    ["One list sorted by deadline", "No (one email per saved search)", "Yes", "Yes"],
+    ["Contract history, AI bid help", "No", "Some", "No"],
+])}
+
+<h2>A real example</h2>
+<p>On 25 November 2026 we ran it for a cleaning company with the keywords cleaning, janitorial and custodial. The email's first line: <b>"43 new tenders on your keywords (US 15, GB 11, FR 5, DE 2, ES 2, CA 2, and 6 more countries), 4 closing within 7 days."</b></p>
+{table(["Tender", "Where", "Deadline"], [
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/110668-2026">Cleaning services at Swansea City Bus Station</a> (about $914,188)', "UK, Find a Tender", "1 Dec 2026"],
+    ['<a href="https://sam.gov/opp/4087c3ce712e4bfab1e3ec3ba2f7125a/view">Janitorial services (5 year)</a>', "US, SAM.gov", "1 Dec 2026"],
+    ['<a href="https://sam.gov/opp/678bdb6d86354b7da1a692f3e13ebabe/view">Restroom janitorial, Snake River Canyon National Cemetery</a>', "US, SAM.gov", "3 Dec 2026"],
+    ['<a href="https://sam.gov/opp/f6c1f22bd90845638e0aa3c1cac776a1/view">Janitorial services, Lincoln IL</a>', "US, SAM.gov", "7 Dec 2026"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/819902-2026">Cleaning services for the University of South Bohemia, 2027 to 2031</a> (title in Czech)', "Czech Republic, TED", "10 Dec 2026"],
+])}
+<p>15 of the 43 came from SAM.gov. The other 28 came from portals that SAM.gov Notify doesn't cover. See the <a href="../government-tender-alerts/">full setup guide</a>.</p>
+<p class="sources">Source: Apify run SKtyiep33tdIfBvfw, dataset VQnIXuPyecKwqeAed, 25 Nov 2026. Nothing here is made up.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works).',
+    "Type your keywords (for example <code>cleaning services, janitorial, custodial</code>) and your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. About a minute later the first report is in your inbox.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, and add your task. From then on you get only new notices.",
+])}
+
+<h2>Not sure your keywords will find anything?</h2>
+<p>Tell us your keywords and countries and we'll send you a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same feed is an API on Apify ({a('public-tenders-feed', S, 'Government Tenders API')}), with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("SAM.gov", "https://sam.gov/"), ("SAM.gov saved searches (GSA Schedule Services knowledge base)", "https://www.gsascheduleservices.com/kb/sam/how-do-i-save-my-contract-opportunities-search-in-sam-gov.md"), ("GovContractFinder alerts", "https://govcontractfinder.com/alerts"), ("Apify pricing", "https://apify.com/pricing"), checked="30 November 2026")}
+""",
+    faq=[
+        ("Are SAM.gov email alerts free?", "Yes. Saved searches and Notify emails are free with a SAM.gov account. You never need to pay a third party to see federal opportunities."),
+        ("How do I stop SAM.gov emails?", "Go to Saved Searches, open the Actions menu next to the search and choose Stop Notify. The saved search stays; only the emails stop."),
+        ("Does SAM.gov send state and local bids?", "No. SAM.gov covers US federal opportunities. State and local bids are on each state's own portal or in paid services."),
+        ("Can I get EU, UK and Canadian tenders in the same email?", "Yes, with a daily tender alert that checks SAM.gov, TED, Contracts Finder, Find a Tender, CanadaBuys and the World Bank. It costs about $0.60 a month for about 10 new tenders a day, within Apify's free $5 monthly credit."),
+    ],
+    related=["govwin-alternative", "sam-gov-api-alternative"],
+    free_tools=[],
+    cta_line="<b>Tender alerts</b>: a daily alert with about 10 new tenders costs about $0.60 a month. Tenders filtered out or already sent are free, and Apify's free plan gives you $5 of credit every month.",
+)
