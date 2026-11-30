@@ -114,7 +114,9 @@ export function normalize(n, serverKeyword) {
         buyerCity: pick(n['buyer-city']),
         country: iso3to2(country3) || null,
         countryCode3: country3 || null,
-        publishedAt: toIso(n['publication-date']),
+        // TED gives a date with an offset ("2026-11-27+01:00"); midnight there is the day before in UTC, which
+        // made the date filter drop every notice from the first day of the window. Noon keeps the same UTC date.
+        publishedAt: toIso(n['publication-date'], '12:00:00'),
         deadline: dates[0] || null,
         valueAmount: amount,
         valueCurrency: currency,
@@ -129,6 +131,8 @@ export function normalize(n, serverKeyword) {
         // ("Country – category – title") and descriptions in all languages: what strict keyword matching reads.
         // Most EU notices have no English description, so the English category name is often the only English
         // text: "software development" matches "IT services: consulting, software development, ...".
+        // Titles only (every EU language + the CPV category name), for "keyword in the title" checks.
+        _titleText: ['notice-title', 'title-proc', 'title-lot'].map((f) => allText(n[f])).join('\n'),
         _matchText: ['notice-title', 'title-proc', 'title-lot', 'description-proc', 'description-lot'].map((f) => allText(n[f])).join('\n'),
     };
 }

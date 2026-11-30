@@ -74,6 +74,8 @@ export function buildContext(input = {}, now = new Date()) {
         // SAM.gov's keyword search also matches attachments and clause boilerplate; strict mode re-checks the
         // keywords in the title, full description (clauses removed) and buyer after the detail call.
         strictKeywords: input.strictKeywordMatch !== false,
+        // Precision mode: a keyword must be in a title (TED: in any EU language or the CPV category name).
+        titleOnly: Boolean(input.keywordsInTitleOnly),
         onlyNew: Boolean(input.onlyNew),
         stateKey: String(input.stateKey || 'default').replace(/[^a-zA-Z0-9!\-_.'()]/g, '-').slice(0, 200),
         maxPerSource: Math.max(1, Number(input.maxResultsPerSource ?? 50)),
@@ -99,6 +101,7 @@ export function rejectReason(it, ctx) {
         if (ctx.strictKeywords && it._matchText != null) { if (!matchKeywords(ctx.matchers, it._matchText).length) return 'keyword'; }
         else if (!it._serverKeyword && !matchKeywords(ctx.matchers, text).length) return 'keyword';
     }
+    if (ctx.matchers.length && ctx.titleOnly && !matchKeywords(ctx.matchers, titleText(it)).length) return 'notInTitle';
     if (ctx.excludeMatchers.length && matchKeywords(ctx.excludeMatchers, `${it.title || ''}\n${it.description || ''}`).length) return 'excluded';
     const scheme = CODE_SCHEME[it.source];
     if (scheme === 'CPV' && ctx.cpv.length && !prefixMatch(it.cpvCodes, ctx.cpv)) return 'code';
@@ -122,7 +125,7 @@ export function finalize(it, ctx, fx) {
     if (!matched.length && ctx.strictKeywords && it._matchText) matched = matchKeywords(ctx.matchers, it._matchText);
     if (!matched.length && typeof it._serverKeyword === 'string' && !ctx.strictKeywords) matched = [it._serverKeyword];
     out.matchedKeywords = matched;
-    out.matchedInTitle = ctx.matchers.length ? matchKeywords(ctx.matchers, it.title || '').length > 0 : null;
+    out.matchedInTitle = ctx.matchers.length ? matchKeywords(ctx.matchers, titleText(it)).length > 0 : null;
     if (!ctx.includeDescription) out.description = null;
     else if (out.description && out.description.length > ctx.descriptionMaxLength) out.description = `${out.description.slice(0, ctx.descriptionMaxLength - 1).trimEnd()}…`;
     if (ctx.includeContacts && it._contact) Object.assign(out, { contactName: it._contact.name || null, contactEmail: it._contact.email || null, contactPhone: it._contact.phone || null });
@@ -132,6 +135,9 @@ export function finalize(it, ctx, fx) {
     ordered.fetchedAt = new Date(ctx.now).toISOString();
     return ordered;
 }
+
+/** The title in every language we have (TED translates titles; other portals have one). */
+export const titleText = (it) => `${it.title || ''}\n${it._titleText || ''}`;
 
 // SAM notices state what is being bought at the start of the description; mentions deep inside 10-25k
 // character descriptions are compliance prose ("applicable FRCS cybersecurity standards"), not the subject.

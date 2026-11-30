@@ -308,6 +308,7 @@ PAGES = [
         ]) + '<p>UptimeRobot is the better pick if you also need uptime checks every minute and an SMS the moment something breaks. If you want one weekly table of every client domain with expiry dates and email-security problems, this costs cents.</p><p class="sources">UptimeRobot: SSL and domain expiry alerts are listed for paid plans on uptimerobot.com/pricing (checked 26 November 2026). Apify prices from each actor\'s Store page, 24 November 2026.</p>',
         learn=[
             ("../bulk-spf-dmarc-checker/", "Bulk SPF and DMARC checker (the same check, set up for email security)"),
+            ("../domain-availability-alert/", "Get notified when a domain you want becomes available"),
             (APIFY + "domain-intelligence", "Full guide and all options on Apify (availability checks, DKIM selectors, change mode)"),
         ],
         faq=[
@@ -390,6 +391,74 @@ PAGES = [
             ("Does it send anything to the domains?", "No. It only reads public DNS records and the public MTA-STS file. Nothing is sent to the domains or their mail servers, and no login is needed."),
             ("Why is no DKIM key found for my domain?", "DKIM keys sit under a selector name the sender picks. The check tries 11 common ones (google, selector1, selector2, k1, s1...). Add your provider's selector in \"DKIM selectors to try\"."),
             ("Do I need to know how to code?", "No. You open the ready-made task, paste your domains, type your email and add a weekly schedule."),
+        ],
+    ),
+    dict(
+        slug="domain-availability-alert",
+        actor="domain-intelligence",
+        task_id="4tjJLDDKiPPyFkl8z",
+        task_name="domain-availability-alert",
+        updated=("2026-11-30", "30 November 2026"),
+        short="Domain availability alert",
+        title="Get notified when a domain becomes available",
+        meta="Watch the domains you want and get an email when one becomes available, or is about to: last 45 days, expired, pending delete. Any extension. Unchanged domains cost nothing.",
+        h1="Get notified when a domain becomes available",
+        lede="Someone already owns the name you want? Put it on a watch list. Every day we check it at its <b>official registry</b> and email you only when something changes: it enters its <b>last 45 days</b>, it <b>expires</b>, it goes into <b>redemption or pending delete</b>, or it's <b>available to register</b>. Watch one name or hundreds, on any extension.",
+        price_line="<b>Pennies a year.</b> Unchanged domains are free, so watching 10 names daily costs about $0.02 for the first check and $0.0015 each time one changes. Apify's free plan gives you $5 of credit every month.",
+        sample_title="A real sample report",
+        sample=lambda: (
+            "<p>Real rows from a run of the same code on 30 November 2026 on a small coffee shop's wish list: two names that are taken and three that are free.</p>"
+            + table(["Domain", "Status", "Registrar", "Expires", "What you'd be told"], [
+                ["roaster.com", "taken since 1995", "Cloudflare", "27 Dec 2027 (391 days)", "nothing until it's 45 days from expiry"],
+                ["coffee.io", "taken since 2012", "GoDaddy", "20 Aug 2027 (262 days)", "nothing until it's 45 days from expiry"],
+                ["slowpourcoffeeco.com", "<b>available</b>", "", "", "<b>slowpourcoffeeco.com is available to register</b>"],
+                ["bluemaplebakery.ca", "<b>available</b>", "", "", "<b>bluemaplebakery.ca is available to register</b>"],
+                ["dropwatchdemo-2026.com", "<b>available</b>", "", "", "<b>dropwatchdemo-2026.com is available to register</b>"],
+            ])
+            + "<p>The report's first line was: <b>\"All 2 registered domains are OK: nothing expires in the next 45 days; 3 domains are available to register\"</b>. We ran it again a minute later: 5 domains unchanged, <b>0 charged</b>, no email. The day coffee.io drops, the line becomes <b>\"coffee.io is now available to register\"</b> and the email goes out.</p>"
+            + '<p class="sources">Source: domain-intelligence (build 1.0.6 code), change mode, run twice on 30 Nov 2026. Dates come from each registry\'s official RDAP service.</p>'
+        ),
+        alert_title="What the alert tells you",
+        alert=[
+            "<b>Available</b>: the domain can be registered right now (the registry has no record of it).",
+            "<b>Getting close</b>: the domain enters its last 45 days before expiry (you can change the number), then its last week, then expires. Owners often renew late, so this is your early warning, not a promise.",
+            "<b>About to drop</b>: the registry status changes, for example to redemption period or pending delete, the last steps before a .com becomes free.",
+            "<b>New owner</b>: the registrar or expiry date changes, so you know it was renewed or sold.",
+            "Also works as a <b>bulk availability check</b> for brand ideas: paste 200 names and see which are free today, on any of 1,200+ extensions.",
+        ],
+        steps=[
+            "<b>Create a free Apify account (1 minute).</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made task attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Fill in two things.</b> Replace the example domains with the ones you want, one per line. Then type the email address you signed up with in <b>Email me the report at</b> (Apify only sends to your own account's address).",
+            "<b>Click Save &amp; Start.</b> About a minute later you have the first report: which names are free now, and when the taken ones expire.",
+            "<b>Make it run every day.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Daily</b>, click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide with pictures: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>. Days with no change send nothing and cost nothing.",
+            "<b>For a valuable name, also place a backorder.</b> This alert tells you; it doesn't register the name. Popular .com names are caught by drop-catching services within seconds of dropping, so if the name matters, place a backorder at one of them as well, and use this alert to know when to act.",
+        ],
+        costs=[
+            ["Each domain checked (first check, or when it changed)", "$1.50 per 1,000 ($0.0015 each)"],
+            ["Unchanged domain in change mode", "Free"],
+            ["Invalid input, registry didn't answer", "Free"],
+            ["Example: 10 wanted domains, daily, a few changes a year", "<b>about $0.03 a year</b>"],
+            ["Example: one-off check of 500 brand ideas", "about $0.75 once"],
+        ],
+        offer_what="the domains you want to watch",
+        compare=table(["", "Pandapi domain watch", "Backorder services", "Registrar watch lists", "Other Apify availability checkers"], [
+            ["Price", "<b>unchanged domains free</b>, $0.0015 per check otherwise", "free to place at some, pay when caught; others charge $10 to $70 upfront", "free with an account at that registrar", "per domain, some with a start fee on every run"],
+            ["Watch many names, any registrar", "✅", "one order per name", "that registrar's view", "✅ one-off"],
+            ["Email only when something changes", "✅", "when caught", "varies", "❌"],
+            ["Warns before the drop (last 45 days, expired, pending delete)", "✅", "❌", "partial", "expiry date only"],
+            ["Registers the name for you", "❌", "✅", "❌", "❌"],
+        ]) + '<p>Backorder services are the ones that actually catch a dropping name, so use one for a name you really want. This watch list is for knowing early and cheaply, across every registry, which of your names are moving.</p><p class="sources">Backorder fee range from tld-list.com\'s backorder guide (searched 30 November 2026). Apify checkers from the Store, 30 November 2026: the most used one charges a start fee of $0.035 per run.</p>',
+        learn=[
+            ("../domain-ssl-expiry-alerts/", "Domain and SSL expiry alerts (for the domains you own)"),
+            (APIFY + "domain-intelligence", "Full guide and all options on Apify (extensions to try, change mode, DNS and SSL checks)"),
+        ],
+        faq=[
+            ("How do I get notified when a domain becomes available?", "Put the domain in the watch list, type your email and add a daily schedule. Each day the registry is checked, and you get an email the day it changes: close to expiry, expired, pending delete, or available."),
+            ("Does it register the domain for me?", "No. It only tells you. For a valuable name, also place a backorder at a drop-catching service, because popular names are caught seconds after they drop."),
+            ("How much does it cost?", "$1.50 per 1,000 checks, and unchanged domains are free in change mode. Watching 10 names daily costs a few cents a year."),
+            ("How long before an expired domain becomes available?", "For .com and .net it's usually 30 to 45 days of grace, then 30 days of redemption, then 5 days pending delete, about 65 to 80 days in all. Other extensions differ, and the owner can renew at any point until the end."),
+            ("Which extensions work?", "Any extension whose registry publishes RDAP or WHOIS: .com, .net, .org, .io, .ai, .ca, .co.uk and 1,200+ more. A few registries (like .de) don't publish expiry dates, and the report says so."),
+            ("Do I need to know how to code?", "No. You open the ready-made task, paste your domains, type your email and add a daily schedule."),
         ],
     ),
     dict(
