@@ -712,6 +712,7 @@ page(
     description="How to use the TED (Tenders Electronic Daily) API: the free v3 search endpoint with a working Python example, its query syntax and eForms fields, and a simpler feed with keyword, country and CPV filters and daily alerts. $2 per 1,000 notices.",
     lede="TED publishes every EU tender above the EU thresholds, and its search API is free with no key. This page shows a working request, the parts that take time (query syntax, multilingual eForms fields, de-duplication), and how to get TED as a clean daily feed instead.",
     body=f"""
+<div class="card"><p><b>Don't want code?</b> Get new EU, UK, US and Canadian tenders on your keywords in one email every morning, about $0.60 a month: <a href="../government-tender-alerts/">tender alerts, set up in 3 minutes</a>. Already using SAM.gov? See <a href="../sam-gov-email-alerts/">SAM.gov email alerts</a>.</p></div>
 <h2>The free way: the TED v3 search API</h2>
 <p>Send a POST to <code>https://api.ted.europa.eu/v3/notices/search</code> with an expert query, the fields you want and a page size. Search needs no API key (we checked on 22 November 2026); a key is only needed to submit notices.</p>
 {code(TED_PY, 'python')}
@@ -781,6 +782,7 @@ page(
     description="How to use the free UK Contracts Finder API (OCDS search, no key) with a working Python example, how it differs from Find a Tender, and a simpler daily feed of both with keyword and CPV filters. $2 per 1,000 notices.",
     lede="The UK publishes public sector opportunities on two services: Contracts Finder for lower-value contracts and Find a Tender for contracts above the thresholds. Both have free APIs with no key. This page shows a working request, what to watch for, and how to get both as one daily feed.",
     body=f"""
+<div class="card"><p><b>Don't want code?</b> Get new Contracts Finder, Find a Tender, SAM.gov, EU and Canadian tenders on your keywords in one email every morning, about $0.60 a month: <a href="../government-tender-alerts/">tender alerts, set up in 3 minutes</a>.</p></div>
 <h2>The free way: the Contracts Finder OCDS search</h2>
 <p>Contracts Finder serves notices as <a href="https://standard.open-contracting.org/">Open Contracting (OCDS)</a> JSON at <code>/Published/Notices/OCDS/Search</code>. You filter by publication dates and stage, and page through the results with the <code>links.next</code> cursor. There is no keyword parameter on this endpoint, so the example filters titles and descriptions in Python. No API key is needed (we checked on 23 November 2026).</p>
 {code(CF_PY, 'python')}
