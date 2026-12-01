@@ -1148,3 +1148,74 @@ page(
     free_tools=[],
     cta_line="<b>Tender alerts</b>: a daily alert with about 10 new tenders costs about $0.60 a month. Tenders filtered out or already sent are free, and Apify's free plan gives you $5 of credit every month.",
 )
+
+# Export Google Ads Transparency Center (strategy v3: FOCUS competitor ad alerts, marketers who want a spreadsheet) -----------
+S = "export-google-ads-transparency-center"
+_TASK = "https://console.apify.com/create-task-from-example/6Xf915hfsjdfEU7BO"
+page(
+    slug=S, tool="google-ads-transparency-scraper", published="2026-12-01", updated_text="1 December 2026",
+    title="Export Google Ads Transparency Center Data to Excel or Google Sheets",
+    h1="Export a competitor's ads from Google Ads Transparency Center to a spreadsheet",
+    description="Google's Ads Transparency Center shows every ad a company runs, but has no export button. Here are the free ways (browser extensions) and a no-code export to Excel, CSV or Google Sheets with first and last shown dates, from $1.20 per 1,000 ads.",
+    lede="Google's Ads Transparency Center lists every ad an advertiser runs on Search, YouTube, Shopping, Maps and Play, with the dates each one was shown. What it doesn't have is a download button. To compare competitors, count their video ads or see which ads ran all year, you need the list in a spreadsheet.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>A few dozen ads, once</b>: a free browser extension can copy what's on the page into a CSV. Free plans cap how many ads you get a day.</li>
+<li><b>Every ad of several competitors, in Excel or Google Sheets, kept up to date</b>: a no-code export costs <b>$1.20 per 1,000 ads</b>, so about $0.40 for a first look at 3 competitors. <a href="../see-competitors-google-ads/">See how it works</a>.</li>
+</ul>
+
+<h2>The free ways</h2>
+{steps([
+    'By hand: open <a href="https://adstransparency.google.com/">adstransparency.google.com</a>, type the company name, and copy each ad into a sheet. It works for 10 ads, not for 300.',
+    "A browser extension: several add a CSV button to the Transparency Center (for example Ads Insight Pro, AdLens, and Google Ads Transparency Center Data Extractor). Their free plans have daily limits, roughly 20 to 100 ads a day according to their store listings, and you run them by hand each time.",
+])}
+
+<h2>Side by side</h2>
+{table(["", "Copy by hand", "Free browser extensions", "Pandapi ad export"], [
+    ["Price", "Free", "Free with daily limits, paid plans for more", "<b>$1.20 per 1,000 ads</b>, no subscription"],
+    ["Several competitors in one sheet", "Slow", "One page at a time", "Yes, one domain or name per line"],
+    ["First shown, last shown, days running", "Copy each date", "Varies by extension", "Yes, for every ad"],
+    ["Format (text, image, video) and a link to each ad", "Yes", "Usually", "Yes"],
+    ["Runs on a schedule, emails only new ads", "No", "No", "Yes, weekly or daily"],
+    ["Google Sheets", "Paste it in", "Download, then import", "Yes, through Apify's Google Sheets integration"],
+])}
+
+<h2>A real export</h2>
+<p>On 26 November 2026 we exported <b>allbirds.com</b>, limited to 8 ads for the demo (Google lists several hundred for Allbirds). Each row in the sheet:</p>
+{table(["Format", "First shown", "Last shown", "Days running"], [
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR01862186502583222273">Text: "Allbirds Comfortable Shoes, Shoes Made To Move"</a>', "12 Feb 2026", "26 Nov 2026", "263"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR15179610838743908353">Video (YouTube)</a>', "29 Jan 2026", "26 Nov 2026", "158"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR03339972392792358913">Text: "Allbirds Comfortable"</a>', "20 Jul 2026", "26 Nov 2026", "125"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR06883584947618054145">Image</a>', "17 Sep 2026", "26 Nov 2026", "68"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR06808320902795624449">Text: "Allbirds: Comfortable, Sustainable Shoes &amp; Apparel"</a>', "12 Nov 2026", "26 Nov 2026", "14"],
+])}
+<p>The 8 ads were 3 text, 2 image and 3 video ads, all still running. The text ad that ran for 263 days is a good hint at one of their best performers: advertisers rarely keep paying for an ad that doesn't work. Text ads also come with the headline and description read from the ad, so you can sort and search them.</p>
+<p class="sources">Source: Apify run Fj3NmqYWFuM7Mem0e, dataset 1SWv069UJqBwhTQ84, 26 Nov 2026. Nothing here is made up.</p>
+
+<h2>Export it in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works).',
+    "Type your competitors' websites (for example <code>competitor.com</code>), one per line. Click <b>Save &amp; Start</b>.",
+    "When the run finishes, click <b>Export</b> and choose Excel or CSV. For Google Sheets, add the Google Sheets integration on the task, and every run fills your sheet.",
+])}
+<p>To get told about new ads, add a weekly schedule and your email in <b>Email me the report at</b>: the <a href="../see-competitors-google-ads/">step-by-step guide</a> shows where to click.</p>
+
+<h2>Want to see your own competitors first?</h2>
+<p>Send us up to 3 competitor websites and we'll export their ads for you, free: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20Google%20ads&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>What the export can't show</h2>
+<p>Google's Transparency Center doesn't publish keywords, spend, clicks or impressions for commercial ads, so no export of it can either. For keyword and spend estimates, use a keyword tool like SpyFu (see our <a href="../spyfu-alternative/">SpyFu comparison</a>).</p>
+
+<div class="card"><p><b>For developers:</b> the same export is an API on Apify ({a('google-ads-transparency-scraper', S, 'Competitor Google Ads Tracker')}), with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("Google Ads Transparency Center", "https://adstransparency.google.com/"), ("Ads Insight Pro (Chrome Web Store)", "https://chromewebstore.google.com/detail/ads-insight-pro/dioeoalmcoaochdaapkaeoaaeghhkakd"), ("Google Ads Transparency Center Data Extractor (Chrome Web Store)", "https://chromewebstore.google.com/detail/google-ads-transparency-c/nejgahcmfhmjddljfeeaipgabfangcnb"), ("Apify pricing", "https://apify.com/pricing"), checked="1 December 2026")}
+""",
+    faq=[
+        ("Can you download data from Google Ads Transparency Center?", "Not from Google's site: it has no export button. A browser extension can copy a page to CSV, and a scheduled export can put every ad of several advertisers into Excel, CSV or Google Sheets."),
+        ("Is it free?", "The browser extensions have free daily limits. Our export costs $1.20 per 1,000 ads, and Apify's free plan includes $5 of credit every month, so a first look at a few competitors costs nothing out of pocket."),
+        ("Does the export include keywords or ad spend?", "No. Google doesn't publish them for commercial ads, so no Transparency Center export has them."),
+        ("Which ads does it include?", "Every ad Google lists for that advertiser: text, image and video ads on Search, YouTube, Shopping, Maps and Play, with first and last shown dates and a link to each ad."),
+    ],
+    related=["spyfu-alternative", "see-competitors-google-ads"],
+    free_tools=[],
+)
