@@ -16,7 +16,7 @@ import os
 E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 APIFY = "https://apify.com/blueberry_rainstorm/"
-UPDATED = "2026-11-30"
+UPDATED = "2026-12-01"
 EXAMPLES_REPO = "https://github.com/rabroubx-coder/pandapi-examples"
 X_PROFILE = "https://x.com/PandapiDev"
 
@@ -36,7 +36,7 @@ REPORTS = [
     dict(key="cleaning", slug="janitorial-cleaning-government-tenders", outcome="government-tender-alerts",
          actor="public-tenders-feed", niche="janitorial and cleaning contractors",
          h1="Janitorial and cleaning government tenders open this week",
-         meta="43 real janitorial, custodial and cleaning tenders published in one week on SAM.gov, UK Find a Tender, TED and CanadaBuys, with deadlines and values."),
+         meta="Real janitorial, custodial and cleaning tenders published this week on SAM.gov, UK Find a Tender, TED and CanadaBuys, with deadlines and values. Refreshed weekly."),
     dict(key="cyber", slug="cybersecurity-government-tenders", outcome="government-tender-alerts",
          actor="public-tenders-feed", niche="cybersecurity firms",
          h1="Cybersecurity government tenders published this week",
@@ -157,7 +157,8 @@ def tender_body(r, d):
         intro = (f'<p>Our run found {d["total"]} notices that mention these words anywhere in the notice. Below are the {len(rows)} that say it in the '
                  "<b>title</b>: the ones a cybersecurity firm would actually bid on. You can keep the broad match or switch to title-only.</p>")
     else:
-        intro = f'<p>{len(rows)} notices published between 19 and 25 November 2026, soonest deadline first. Every link opens the official notice.</p>'
+        intro = (f'<p>{len(rows)} new notices published between {d.get("since", "19 November")} and {d.get("until", "25 November 2026")}, soonest deadline first. '
+                 "Every link opens the official notice. We refresh this report every week; each refresh lists only tenders that weren't in the previous one.</p>")
     return (f"<h2>The report: {E(d['headline'])}</h2>" + intro +
             table(["Tender", "Country", "Buyer", "Deadline", "Value"], rows) +
             "<h2>What a daily alert looks like</h2><p>Scheduled every morning with \"Only new notices\" on, you get only the tenders you haven't seen yet, "
