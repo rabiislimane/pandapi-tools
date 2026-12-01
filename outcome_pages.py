@@ -97,6 +97,7 @@ PAGES = [
             ["Dashboard, repricing, MAP monitoring", "❌ (email, Slack, Google Drive)", "✅", "✅"],
         ]) + '<p>Prisync and Price2Spy are the better pick if you need Amazon or big retailers, repricing rules or a dashboard for a team. If your competitors are Shopify or WooCommerce stores and you want the changes in your inbox, this costs a few cents.</p><p class="sources">Prices: Prisync plans listed at $99, $199 and $399 a month; Price2Spy figures differ between sources, so check their pricing page. Checked 24 November 2026.</p>',
         learn=[
+            ("../track-competitor-prices-shopify-free/", "Tutorial: track competitor prices on Shopify for free"),
             (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (best sellers, collections, WooCommerce)"),
         ],
         faq=[
@@ -309,6 +310,7 @@ PAGES = [
             ["Keywords, estimated spend, rankings", "❌", "✅", "❌"],
         ]) + '<p>SpyFu is the better pick if you need the keywords a competitor bids on, estimated spend or years of history. If you want to see their actual ads and know when new ones launch, this costs cents.</p><p class="sources">SpyFu plans: $39 Basic, $89 to $119 Pro, $187 to $249 Team a month depending on the source and billing; check spyfu.com. Apify prices from each actor\'s Store page, 21 November 2026.</p>',
         learn=[
+            ("../competitor-google-ads-spend/", "Tutorial: how to see what a competitor spends on Google Ads"),
             (APIFY + "google-ads-transparency-scraper", "Full guide and all options on Apify (countries, formats, dates, OCR)"),
         ],
         faq=[
@@ -741,13 +743,22 @@ PAGES = [
         actor="shopify-app-store-reviews",
         task_id="NA2oUfvAr1tIuaFQ9",
         task_name="shopify-app-review-alerts",
-        updated=("2026-11-27", "27 November 2026"),
+        presets_title="Ready-made alerts for your app category",
+        presets_intro="The same alert with the main apps of a category already filled in. Open one, add your own app and your email, and remove any app you don't compete with.",
+        presets=[
+            ("Product review apps", "snWidDtvDTla9zyBf", "product-review-apps-review-alerts", "Judge.me, Loox, Yotpo and Okendo"),
+            ("Email marketing apps", "moQ9N2ja0ubjov2uB", "email-marketing-apps-review-alerts", "Klaviyo, Omnisend and Privy"),
+            ("Subscription apps", "KFdc0E7xCHh8jzFed", "subscription-apps-review-alerts", "Recharge, Seal, Loop, Appstle and Bold"),
+            ("Page builder apps", "7AkEp6fuzDnjfQCU6", "page-builder-apps-review-alerts", "PageFly, GemPages and Shogun"),
+            ("Loyalty apps", "tJ0Or0F1U0ARNC6Rz", "loyalty-apps-review-alerts", "Smile.io, LoyaltyLion and Growave"),
+        ],
+        updated=("2026-12-01", "1 December 2026"),
         short="Shopify app reviews",
         title="Shopify App Store review alerts for app makers, and fake-review checks",
         meta="Every new Shopify App Store review of your app and your competitors' apps, daily, in Slack or a sheet, with a free check for suspicious 5-star bursts. About $0.05 a month.",
         h1="Shopify App Store reviews: get every new review of your app and your competitors', daily",
         lede="Paste your Shopify app and the apps you compete with. Every morning you get <b>only the reviews posted since yesterday</b>: stars, text, the merchant's country, <b>how long they had used the app</b> and the developer's reply. A free summary per app adds the reply rate and a <b>suspicious-review check</b> (bursts of short 5-star reviews from stores that installed the app the same day). This is about merchant reviews on apps.shopify.com, not Shopify's app approval review.",
-        price_line="<b>About $0.05 a month</b> to watch your app and 4 competitors that get a few new reviews a day. No start fee. Apify's free plan gives you $5 of credit every month, so this runs free.",
+        price_line="<b>About $0.35 a month</b> to watch your app and 4 competitors daily, with their rating trend: $0.002 per app per run plus $0.0001 per new review. Reviews you already got are never charged again. No start fee, and Apify's free plan gives you $5 of credit every month.",
         sample_title="A real sample report",
         sample=lambda: (
             "<p>Real rows from our run on 21 November 2026 on <b>Judge.me Product Reviews</b>, the 20 newest reviews (5 shown). Merchant store names are not collected.</p>"
@@ -767,6 +778,7 @@ PAGES = [
             "<b>Stars, text, date, country</b>, how long the merchant had used the app, and <b>the developer's reply</b> with its date.",
             "A free <b>summary per app</b>: average rating next to the listing's, reply rate and median reply time, ratings by country and by how long merchants used the app, top complaint words.",
             "A free <b>suspicious-review check</b>: review bursts, 5-star reviews after less than a day of use, repeated wording, very short 5-star reviews, as a 0 to 100 score with plain reasons.",
+            "<b>Rating history</b> that builds up day by day: each app's exact rating (worked out from the star counts, so a drop from 4.966 to 4.954 shows even when the listing still says 4.9) and review count, the weekly change in the email (\"Loox: 4.88 stars from 10,235 reviews\" on day one, then \"+120 reviews this week, rating -0.01\"), and a warning when an app's rating falls.",
             "Filters: <b>only 1 and 2 star reviews</b> (a competitor's unhappy merchants are your best leads), a start date, or keywords like \"billing\" or \"support\".",
         ],
         steps=[
@@ -778,10 +790,11 @@ PAGES = [
         ],
         costs=[
             ["Each review", "$0.10 per 1,000 ($0.0001 each)"],
-            ["App details row (rating, histogram, pricing plans), optional", "$2 per 1,000"],
+            ["App row with rating, history and pricing plans (one per app per run)", "$2 per 1,000 ($0.002 each)"],
+            ["Reviews you already got, unchanged apps' reviews", "Free"],
             ["Summary and suspicious-review check, apps not found", "Free"],
-            ["Example: your app + 4 competitors, a few new reviews a day", "<b>about $0.05 a month</b>"],
-            ["Example: 20 apps with 10 new reviews a day each", "about $0.60 a month"],
+            ["Example: your app + 4 competitors, daily, a few new reviews a day", "<b>about $0.35 a month</b> (about $0.05 with app rows switched off)"],
+            ["Example: 20 apps with 10 new reviews a day each", "about $1.80 a month"],
         ],
         offer_what="your app's Shopify App Store link and up to 2 competitors",
         compare=table(["", "Pandapi review alerts", "Shopify Partner Dashboard", "AppNavigator", "Other Apify scrapers"], [
@@ -800,7 +813,8 @@ PAGES = [
         ],
         faq=[
             ("Which apps can I watch?", "Any public app on the Shopify App Store: yours or a competitor's. Paste the app's link or its handle, one per line."),
-            ("How much does it cost?", "$0.10 per 1,000 reviews, no start fee. Your app and 4 competitors with a few new reviews a day is about $0.05 a month, inside Apify's free $5 monthly credit."),
+            ("How much does it cost?", "$0.10 per 1,000 new reviews plus $0.002 per app per run for the rating row, no start fee. Your app and 4 competitors checked daily is about $0.35 a month, inside Apify's free $5 monthly credit. Reviews you already got are never charged again."),
+            ("Can I see a competitor's rating trend?", "Yes. With the alert on a daily schedule, each run saves every app's exact rating and review count. The email shows the change over the week and warns you when an app's rating falls. The history starts the day you set it up."),
             ("Will I get the same review twice?", "No. The alert remembers the reviews it returned under your alert name and returns only new ones next time."),
             ("Can it tell if a competitor's reviews are fake?", "It flags patterns worth a look, with reasons: bursts of reviews on one day, 5-star reviews from stores that had the app for less than a day, repeated wording. These are signals, not proof: some apps honestly ask for a review right after install."),
             ("Is this about Shopify's app approval review?", "No. This watches the reviews merchants leave on your app's App Store listing, not Shopify's review of your app submission."),
@@ -836,7 +850,9 @@ def presets_html(p):
         f'<li><a href="https://console.apify.com/create-task-from-example/{tid}" rel="nofollow"><b>{E(label)}</b></a>: {E(what)} '
         f'(<a href="{utm(APIFY + actor + "/examples/" + name, actor, slug)}">see the task</a>)</li>'
         for label, tid, name, what in p["presets"])
-    return f'<h2>Ready-made alerts for your trade</h2><p>Same alert, with the keywords for your trade already filled in. Open one, add your email, and change any keyword you like.</p><ul>{items}</ul>'
+    title = p.get("presets_title", "Ready-made alerts for your trade")
+    intro = p.get("presets_intro", "Same alert, with the keywords for your trade already filled in. Open one, add your email, and change any keyword you like.")
+    return f'<h2>{E(title)}</h2><p>{E(intro)}</p><ul>{items}</ul>'
 
 
 def page_html(p, head, foot, site_url):

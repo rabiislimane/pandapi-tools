@@ -1219,3 +1219,149 @@ page(
     related=["spyfu-alternative", "see-competitors-google-ads"],
     free_tools=[],
 )
+
+# Tutorial backfill (12-01 monthly review: Hashnode blocked, tutorials live on our site): competitor prices -----------
+S = "track-competitor-prices-shopify-free"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-01", updated_text="1 December 2026",
+    title="How to Track Competitor Prices on Shopify for Free (2026)",
+    h1="How to track competitor prices on Shopify for free",
+    description="Get an email when a competitor's Shopify store cuts prices, sells out or adds products. The free manual way, where it breaks, and a no-code daily alert, with real Black Friday numbers.",
+    lede="If your competitors run on Shopify or WooCommerce, which most direct-to-consumer brands do, you don't need a $99-a-month price tool. You can check a few product pages by hand for free, or set up a daily email that lists every price cut, sell-out and new product across their whole store. For three stores of about 100 products, that costs about $0.30 a month, and Apify's free monthly credit covers it.",
+    body=f"""
+<h2>The free manual way</h2>
+{steps([
+    "Make a list of 10 to 20 products you compete with directly, in a spreadsheet: product, competitor, link, price.",
+    'Once a week, open each link and update the price column. Add a column for "in stock".',
+    "For the products that matter most, use a page-change watcher. Tools like Visualping, Distill.io or a free Shopify app (GJ Price Tracker's free tier watches 5 products) email you when one page changes.",
+])}
+<p>A tip that saves time: every Shopify store publishes its catalog at <code>store-address.com/products.json</code>. Open it in your browser and you see the prices of up to 30 products at a time, without clicking through the shop.</p>
+
+<h2>Where it breaks</h2>
+<ul>
+<li><b>You only see the products you picked.</b> When a competitor launches a new product or a bundle, it isn't on your list.</li>
+<li><b>Sales move faster than a weekly check.</b> On Black Friday, one store below cut 135 products overnight.</li>
+<li><b>Variants hide the real story.</b> A product can stay in stock while every popular size sells out.</li>
+<li><b>Page watchers alert on everything.</b> A banner or a review count changing triggers an email too, so people stop reading them.</li>
+</ul>
+<p>For a handful of products and one competitor, the spreadsheet is enough. Stop here.</p>
+
+<h2>The free no-code way: one email a day, whole stores</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works). It\'s free, with $5 of credit every month and no card.',
+    "Paste your competitors' store links, one per line. Shopify or WooCommerce is detected for you.",
+    "Type your email in <b>Email me the report at</b> and click <b>Save &amp; Start</b>. The first run records today's prices.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, add your task, then <b>Save</b> and <b>Enable</b>. From the next morning you get only the changes.",
+])}
+<p>Slack works too: the <a href="../competitor-price-monitoring/">setup guide</a> shows the two extra clicks.</p>
+
+<h2>What it caught on Black Friday 2026</h2>
+<p>We set up alerts on six well-known Shopify brands on 25 November. The Black Friday morning email (27 November) said:</p>
+{table(["Store", "What changed", "Example"], [
+    ["Tentree", "Prices cut on <b>135 products</b>, median 12.5% off, up to 20%", "Moray Sweater 148 to 118.40"],
+    ["Kylie Cosmetics", "Prices cut on <b>16 products</b>, median 30% off", "Skin Tint Blurring Elixir $35 to $23.80"],
+    ["Rothy's", "<b>18 clogs</b> cut 16.8%, and sizes sold out on 47 products", "The Cozy Clog $119 to $99"],
+    ["SKIMS", "No price cuts, <b>33 items</b> sold out", "NikeSKIMS Waffle Racer sold out"],
+    ["Allbirds", "No new cuts (already on sale), sizes sold out on 29 products", ""],
+    ["ColourPop", "6 new products, 4 back in stock", ""],
+])}
+<p>Prices are in each store's own currency. Three coffee roasters we watched the same way didn't move their prices at all, which is also worth knowing.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (dataset xpm1HG3aKSMeH8R3r) and eHxVRcjll7YmXybW7 (dataset zicTv8e2t4qHNXHKc), 27 Nov 2026, compared with the 25 Nov baseline. Nothing here is made up.</p>
+
+<h2>What it costs</h2>
+<ul>
+<li><b>First run:</b> $0.50 per 1,000 products, to record today's prices.</li>
+<li><b>After that:</b> $1 per 1,000 changes. Products that didn't change are free.</li>
+<li><b>A normal month</b> for 3 stores of about 100 products checked daily: <b>about $0.30</b>.</li>
+<li><b>A big sale day costs more:</b> the Black Friday email for the three apparel stores listed 854 changes (every size counts), so that day cost about $0.85.</li>
+</ul>
+
+<h2>Get a free sample report first</h2>
+<p>Send us one competitor's store link and we'll run a free sample report for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20price%20alerts&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>How the options compare</h2>
+{table(["", "Spreadsheet + weekly check", "Page watchers and free Shopify apps", "Pandapi price alerts", "Prisync"], [
+    ["Price", "Free", "Free for a few pages, then paid", "About $0.30 a month (3 stores x 100 products)", "$99 a month for 100 products"],
+    ["Whole store, new products included", "No", "No", "Yes", "No (you add each product)"],
+    ["Sizes and stock", "By hand", "Some", "Yes, per variant", "Yes"],
+    ["Amazon and marketplaces", "By hand", "Some", "No", "Yes"],
+    ["Repricing, dashboard", "No", "No", "No", "Yes"],
+])}
+<p>If you compete on Amazon or need repricing rules, Prisync is the better tool (see our <a href="../prisync-alternative/">Prisync comparison</a>). If your competitors sell on Shopify or WooCommerce and you want a morning email, the alert above does it for cents.</p>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Shopify Products Price Monitor')}), with webhooks, Google Sheets, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("Prisync pricing", "https://prisync.com/pricing/"), ("Apify pricing", "https://apify.com/pricing"), checked="1 December 2026")}
+""",
+    faq=[
+        ("Is it allowed to track a competitor's prices?", "Yes. Prices on a public store are public. The alert reads the same public catalog every Shopify and WooCommerce store publishes for browsers and search engines, slowly, and without logging in."),
+        ("How do I know if a competitor uses Shopify?", "Add /products.json to their store address. If you see a page of product data, it's Shopify."),
+        ("Can I see the price history?", "Yes. Each change row carries the product's past prices and the lowest and highest price seen. Download any run as Excel or CSV."),
+        ("Does it work on Amazon?", "No. For Amazon, use a tool built for marketplaces."),
+    ],
+    related=["prisync-alternative", "visualping-alternative", "price2spy-alternative"],
+    free_tools=[],
+)
+
+# Tutorial (Fri 12-04 slot, run early at Rabii's request): competitor Google Ads spend, honest answer -----------
+S = "competitor-google-ads-spend"
+_TASK = "https://console.apify.com/create-task-from-example/6Xf915hfsjdfEU7BO"
+page(
+    slug=S, tool="google-ads-transparency-scraper", published="2026-12-01", updated_text="1 December 2026",
+    title="How to See What Competitors Spend on Google Ads (Free Ways, 2026)",
+    h1="How to see what a competitor spends on Google Ads, and what you can know for free",
+    description="Google doesn't publish what a business spends on ads, so every spend number is an estimate. Here is what you can see for free (every ad they run, how long each runs, the keyword cost), what paid tools estimate, and a weekly alert on new ads for cents.",
+    lede="Short answer: nobody can see a competitor's real Google Ads budget. Google publishes spend only for political ads. Every number you see elsewhere is an estimate. What you can see for free is often more useful: every ad they run, when each one started, how long they keep it, and what the keywords they likely bid on cost.",
+    body=f"""
+<h2>What you can see for free</h2>
+{steps([
+    'Every ad they run: open <a href="https://adstransparency.google.com/">Google\'s Ads Transparency Center</a>, type the company name, and you see their text, image and video ads on Search, YouTube, Shopping, Maps and Play, with the first and last date each was shown.',
+    "How hard they push: count the ads running now and check how long each has run. Ten ads running for months points to a steady budget; one ad that started last week points to a test. Advertisers rarely keep paying for an ad that doesn't work, so the longest-running ads are usually their best.",
+    "What the clicks cost: in Google Keyword Planner (free with a Google Ads account), type the keywords you think they target. It shows a low and high bid range per keyword and the monthly searches, so you can price their likely traffic.",
+])}
+
+<h2>Where the free way stops</h2>
+<ul>
+<li><b>No spend, no impressions, no keywords.</b> The Transparency Center doesn't publish them for commercial ads.</li>
+<li><b>No alerts and no export.</b> You see a competitor's new campaign only if you happen to look that week.</li>
+<li><b>Several competitors means a lot of scrolling.</b> Counting ads and dates by hand doesn't scale past one or two.</li>
+</ul>
+
+<h2>Paid estimates, and how to read them</h2>
+<p>Tools like SpyFu (from $39 a month, per third-party price trackers) and Semrush estimate a competitor's monthly budget from their own crawl of Google results: which keywords showed the ad, times an estimated cost per click. They're useful for direction and comparison ("they spend about twice what we do"), not as a real number. If the budget question decides real money, treat the estimate as a range.</p>
+
+<h2>The cheap way: a weekly email with their new ads</h2>
+<p>Our tracker reads the Transparency Center for you, puts every ad with its dates in a sheet, and emails you only the ads that started or stopped since last week.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works).',
+    "Type your competitors' websites, one per line, and your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Weekly</b>, and add your task.",
+])}
+
+<h2>A real example</h2>
+<p>On 26 November 2026 we ran it on <b>allbirds.com</b>, limited to 8 ads for the demo (Google lists several hundred for Allbirds). The first line of the email: <b>"8 ads from 1 competitor, 1 started in the last 30 days."</b></p>
+{table(["What we saw", "What it suggests"], [
+    ["A text ad running since 12 Feb 2026 (263 days)", "A proven ad they keep paying for"],
+    ["3 of 8 ads are YouTube videos, two running since September", "A steady video budget, not just search"],
+    ['One new text ad from 12 Nov 2026, "Comfortable, Sustainable Shoes &amp; Apparel"', "A new message tested before the holidays"],
+])}
+<p class="sources">Source: Apify run Fj3NmqYWFuM7Mem0e, dataset 1SWv069UJqBwhTQ84, 26 Nov 2026. Nothing here is made up.</p>
+
+<h2>What it costs</h2>
+<p>$1.20 per 1,000 ads. A first look at 3 competitors costs about $0.40, then a weekly alert costs a few cents a month. Apify's free plan includes $5 of credit every month.</p>
+
+<h2>Want to see your own competitors first?</h2>
+<p>Send us up to 3 competitor websites and we'll run a free sample report for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20Google%20ads&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same tracker is an API on Apify ({a('google-ads-transparency-scraper', S, 'Competitor Google Ads Tracker')}), with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("Google Ads Transparency Center", "https://adstransparency.google.com/"), ("Google Keyword Planner", "https://ads.google.com/home/tools/keyword-planner/"), ("SpyFu plans (CostBench, third party)", "https://costbench.com/software/seo-tools/spyfu/"), ("Apify pricing", "https://apify.com/pricing"), checked="1 December 2026")}
+""",
+    faq=[
+        ("Can I see exactly how much a competitor spends on Google Ads?", "No. Google publishes spend only for political ads. Every tool that shows a commercial advertiser's budget is estimating."),
+        ("What is the best free way to size up a competitor's Google Ads?", "Count their running ads and how long each has run in the Ads Transparency Center, then price their likely keywords in Keyword Planner."),
+        ("Are SpyFu's budget estimates accurate?", "They're estimates from SpyFu's own crawl of search results. Use them to compare competitors, not as a real budget."),
+        ("How do I know when a competitor launches a new Google ad?", "Google doesn't send alerts. A weekly tracker on the Transparency Center emails you the ads that started or stopped, for a few cents a month."),
+    ],
+    related=["spyfu-alternative", "export-google-ads-transparency-center", "see-competitors-google-ads"],
+    free_tools=[],
+)
