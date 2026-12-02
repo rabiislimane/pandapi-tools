@@ -39,6 +39,15 @@ def link(url, label):
     return f'<a href="{url}">{label}</a>'
 
 
+COMPARE_APP_ALERTS = table(["", "Pandapi app install alerts", "Koala Inspector", "BuiltWith"], [
+    ["Price", "<b>$1.50 per 1,000 stores</b>, no subscription", "free; Premium $22 a month", "lists from $295 a month"],
+    ["Which apps and theme a store uses", "✅ for your whole list at once", "✅ one store at a time (browser extension)", "✅ paid"],
+    ["Email when a store adds or removes an app you watch", "✅", "not stated (Premium tracks up to 50 shops)", "✅ paid"],
+    ["Names unknown apps from their Shopify app files", "✅", "not stated", "❌"],
+    ["Find every store that uses an app", "❌ (bring your list)", "❌", "✅"],
+]) + '<p>Koala Inspector is the better pick for looking at one store at a time in your browser, and BuiltWith if you need to find every store that runs an app. If you already have a list of stores and want an email when they add or drop an app, this costs cents.</p><p class="sources">Koala Inspector: koala-apps.io/pricing ("Free Forever + $22/mo Premium"), checked 2 December 2026. BuiltWith plans $295, $495 and $995 a month (builtwith.com/plans, checked 26 November 2026).</p>'
+
+
 # ---------------------------------------------------------------- pages
 
 PAGES = [
@@ -736,6 +745,66 @@ PAGES = [
             ("Can it find all websites using Shopify?", "No. You bring the list of websites (from your CRM, a directory or a search) and it tells you what each one runs."),
             ("Can I see when a prospect changes platform?", "Yes. Turn on monitoring and schedule it weekly: later runs return only the sites that changed, with what was added and removed."),
             ("Do I need to know how to code?", "No. You open the ready-made task, paste websites, type your email and click Start. Add a weekly schedule to hear when a site changes."),
+        ],
+    ),
+    dict(
+        slug="shopify-app-install-alerts",
+        actor="website-tech-stack-detector",
+        task_id="C4nNVbiPYXIUGErnG",
+        task_name="shopify-app-install-alerts",
+        updated=("2026-12-02", "2 December 2026"),
+        short="Shopify app install alerts",
+        title="Shopify app install alerts: know when a store adds or drops an app",
+        meta="For Shopify app makers: see which apps and theme a list of stores uses, and get an email when a store installs or removes an app you watch. $1.50 per 1,000 stores.",
+        h1="Know when a Shopify store installs or removes an app",
+        lede="You make a Shopify app, or sell to Shopify stores. Paste the stores you care about and the apps to watch: <b>yours and your competitors'</b>. The first report says <b>which store uses which app</b>, and its theme. Then a weekly run emails you only when a store <b>adds or drops one of those apps</b>. A store that just removed a competitor's app is the warmest lead you'll get.",
+        price_line="<b>$1.50 per 1,000 stores</b> that use one of your watched apps; stores using none of them and unchanged stores are free. Watching 200 stores every week costs <b>well under $1 a month</b>, inside Apify's free $5 monthly credit.",
+        sample_title="A real sample report",
+        sample=lambda: (
+            "<p>Real rows from our run on 2 December 2026: 3 Shopify stores, watching 6 product review apps (Judge.me, Loox, Yotpo Reviews, Okendo, Stamped, Junip).</p>"
+            + table(["Store", "Watched apps found", "Theme", "Other Shopify apps seen"], [
+                ["beardbrand.com", "Judge.me", "Split", "Growi, Sections.design"],
+                ["tentree.com", "Okendo, Yotpo Reviews", "Shopify Theme Lab", "PushOwl, a custom cart app"],
+                ["thesill.com", "Stamped", "Horizon", "Swym Wishlist Plus, Monk Free Gift With Purchase, Giftnote, Powerful Form Builder"],
+            ])
+            + "<p>The email for this run read: <i>\"3 of 3 websites use Judge.me, Loox, Yotpo Reviews, Okendo, Stamped, Junip; starting point saved, changes come from the next run.\"</i> From the next week on you only hear about changes, like <i>\"thesill.com: removed Stamped; added Judge.me\"</i>.</p>"
+            + '<p class="sources">Source: Apify run C0NCtZwaGetCvOBvt, dataset kXtGYUOgJxFSUZbfP, 2 Dec 2026. Nothing on this page is made up; the change line above shows the format, not a real change.</p>'
+        ),
+        alert_title="What each run tells you",
+        alert=[
+            "<b>Which of your watched apps each store uses</b>: name the apps (Judge.me, Klaviyo, Recharge...) or a whole category (Reviews, Shopify themes).",
+            "<b>Every Shopify app we can see</b> on the home page and one product page, where review, upsell and size-chart apps load. Apps built as Shopify app extensions are named from their own files, even small apps no list knows.",
+            "<b>The store's theme</b> (Dawn, Prestige, Horizon or a custom theme).",
+            "With monitoring on: <b>only the stores that added or removed a watched app</b>, with what changed. Quiet weeks send no email.",
+            "Also in each row, free: platform, analytics, ad pixels, email and chat tools, payments, and the store's social links.",
+        ],
+        steps=[
+            "<b>Create a free Apify account (1 minute).</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made task attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Fill in three things.</b> Paste the stores, one per line (a domain like beardbrand.com is enough). Under <b>Only these technologies</b>, list your app and your competitors' apps. Then type the email address you signed up with in <b>Email me the report at</b> (Apify only sends to your own account's address).",
+            "<b>Click Save &amp; Start.</b> A minute or two later the first report is in your inbox: which store uses which of your watched apps. That's saved as the starting point.",
+            "<b>Make it run every week.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Weekly</b> and a time, click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide with pictures: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>.",
+            "<b>Optional: Slack.</b> On your task's <b>Integrations</b> tab add <b>Slack</b> and use this message: <code>{{resource.statusMessage}}</code>. It posts the report's first line (\"1 of 200 websites added or removed one of your watched technologies: thesill.com\"). Apify's guide: <a href=\"https://docs.apify.com/platform/integrations/slack\">Slack integration</a>.",
+        ],
+        costs=[
+            ["Store that uses at least one watched app", "$1.50 per 1,000 ($0.0015 each)"],
+            ["Store using none of them, unchanged stores, blocked sites", "Free"],
+            ["Example: first check of 1,000 prospect stores", "<b>$1.50 at most</b>"],
+            ["Example: weekly watch on 200 stores, a few change", "<b>a few cents a month</b>"],
+        ],
+        offer_what="up to 20 Shopify stores and the apps you want to watch",
+        compare=COMPARE_APP_ALERTS,
+        learn=[
+            ("../shopify-app-review-alerts/", "Shopify App Store review alerts (your app and your competitors')"),
+            ("../website-technology-lookup/", "Website technology lookup for any website, not only Shopify"),
+            ("../shopify-store-analyzer/", "Free Shopify Store Analyzer: products, launches, sales and best sellers of any store"),
+            (APIFY + "website-tech-stack-detector", "Full guide and all options on Apify"),
+        ],
+        faq=[
+            ("Which apps can it see?", "Every app that loads on the store's home page or on one product page: review apps (Judge.me, Loox, Yotpo, Okendo, Stamped, Junip), upsell, wishlist, subscription, loyalty, email and chat apps. Apps that only run in the checkout or the admin, with nothing on the storefront, can't be seen by anyone from outside."),
+            ("Can it find every store that uses an app?", "No. You bring the list of stores (from your own customers, a directory, or the stores that reviewed a competitor's app) and it tells you what each one runs, and when that changes."),
+            ("How do I get told when a store removes a competitor's app?", "Put the competitor's app in Only these technologies, keep monitoring on and schedule the task weekly. Later runs email you only the stores that added or removed one of your watched apps."),
+            ("How much does it cost?", "$1.50 per 1,000 stores that use a watched app. Stores using none of them, unchanged stores and blocked sites are free, so a weekly watch on 200 stores costs a few cents a month."),
+            ("Do I need to know how to code?", "No. You open the ready-made task, paste stores and app names, type your email and click Start. Add a weekly schedule and you're done."),
         ],
     ),
     dict(
