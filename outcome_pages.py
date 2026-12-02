@@ -252,6 +252,7 @@ PAGES = [
             ["Bid management, contract history", "❌", "some", "✅"],
         ]) + '<p>GovSpend and GovWin are the better pick if you sell to US state and local government or need contract history and buyer intelligence. If you bid on federal, European, UK, Canadian or World Bank work and want a daily list on your keywords, this costs cents.</p><p class="sources">US alert services compared: GovContractFinder ($49 to $99 a month), SamSearch (from $199 a month), BidPrime (sources differ). Checked 13 and 24 November 2026.</p>',
         learn=[
+            ("https://rabroubx.hashnode.dev/how-to-get-government-tender-alerts-by-email-for-free-2026", "Tutorial on our blog: government tender alerts by email for free"),
             ("../government-tenders-api/", "Guide: government tenders from 6 portals in one feed"),
             ("../sam-gov-api-alternative/", "SAM.gov alternatives compared"),
             ("../ted-tenders-api/", "TED tenders: the free way and the daily feed"),
@@ -598,6 +599,7 @@ PAGES = [
             ["Reply to reviews, tags, ASO tools", "❌", "✅", "❌"],
         ]) + '<p>AppFollow is the better pick if your team replies to reviews from one inbox or needs ASO keyword tools. If you want new reviews of your apps and your competitors\' apps in Slack or a sheet, this costs cents.</p><p class="sources">AppFollow plans as listed by Toolradar from AppFollow\'s own pricing page (ASO $19, Essential $179, Team $599 a month), checked 30 November 2026; check appfollow.io for current plans.</p>',
         learn=[
+            ("https://rabroubx.hashnode.dev/how-to-get-notified-of-new-app-reviews-for-free-shopify-app-store-and-google-play-2026", "Tutorial on our blog: new app review alerts for free"),
             ("../export-app-store-reviews/", "Guide: export App Store reviews to CSV"),
             ("../export-google-play-reviews/", "Guide: export Google Play reviews to CSV"),
             ("../appfollow-alternative/", "AppFollow alternatives compared"),
@@ -876,6 +878,7 @@ PAGES = [
             ["Merchant store names", "off by default", "shown", "shown", "always collected"],
         ]) + '<p>For your own app only, the Partner Dashboard emails are free and enough. AppNavigator is good for browsing rankings and review history by hand. If you want your competitors\' new reviews too, in Slack or a sheet every morning, with a check for review bursts, this costs cents.</p><p class="sources">AppNavigator: appnavigator.io home page, checked 27 November 2026 (no paid plan found). Apify prices from each actor\'s Store page, 27 November 2026.</p>',
         learn=[
+            ("https://rabroubx.hashnode.dev/how-to-get-notified-of-new-app-reviews-for-free-shopify-app-store-and-google-play-2026", "Tutorial on our blog: new app review alerts for free"),
             ("../shopify-app-reviews-export/", "Guide: export Shopify App Store reviews and spot suspicious ones"),
             ("../app-review-alerts/", "Mobile apps: App Store and Google Play review alerts"),
             (APIFY + "shopify-app-store-reviews", "Full guide and all options on Apify (app details, pricing plans, filters)"),
