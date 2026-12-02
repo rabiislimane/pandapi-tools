@@ -93,3 +93,12 @@ test('money formats with the store currency', () => {
   assert.equal(S.money(null, 'USD'), '');
   assert.equal(S.money(5, 'XXX1'), '5 XXX1');
 });
+
+test('pickBestSellers prefers the plain best-sellers collection and skips test, sale and country copies', () => {
+  const h = (list) => (S.pickBestSellers(list.map((x) => (typeof x === 'string' ? { handle: x } : x))) || {}).handle;
+  assert.equal(h(['shoes', 'eu-best-sellers', 'best-sellers', 'best-selling-bras']), 'best-sellers');
+  assert.equal(h(['all-time-best-sellers-ca', 'all-time-best-sellers', 'activewear-best-sellers']), 'all-time-best-sellers');
+  assert.equal(h(['collection-data-anni-test-best-sellers', 'bestsellers-sale', 'mens-bestsellers']), 'mens-bestsellers');
+  assert.equal(h([{ handle: 'best-sellers', products_count: 0 }, 'top-sellers']), 'top-sellers');
+  assert.equal(h(['shoes', 'new-arrivals']), undefined);
+});

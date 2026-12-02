@@ -706,8 +706,8 @@ Grind just before you brew. A finer grind slows the flow; a coarser one speeds i
         "title": "Shopify Store Analyzer: See Any Store's Products, New Launches & Sales (free)",
         "h1": "Shopify store analyzer: see what any store sells, launches and discounts",
         "description": "Type any Shopify store and see every product with its price, what's on sale and by how much, what's sold out, new launches per month, top product types and vendors. Download it to Excel. Free, no sign-up, no extension.",
-        "lede": "Type a competitor's store, like <b>allbirds.com</b>. In a few seconds you see <b>every product and its price</b>, what's <b>on sale</b> and by how much, what's <b>sold out</b>, what they <b>launched this month</b>, their best-stocked product types and their price range. Download the whole catalogue to Excel or CSV.",
-        "badges": ["Any Shopify store", "New launches by month", "Sales and sold-out items", "Excel and CSV", "No extension, no sign-up"],
+        "lede": "Type a competitor's store, like <b>allbirds.com</b>. In a few seconds you see <b>every product and its price</b>, what's <b>on sale</b> and by how much, what's <b>sold out</b>, what they <b>launched this month</b>, their <b>best sellers</b> (when the store lists them) and their price range. Download the whole catalogue to Excel or CSV.",
+        "badges": ["Any Shopify store", "Best sellers", "New launches by month", "Sales and sold-out items", "Excel and CSV", "No extension, no sign-up"],
         "icon": "tool-shopify-store-analyzer.png",
         "connect": "https:",
         "scripts": ["../vendor/fflate.js", "../json-to-excel/convert.js", "../html-table-to-excel/convert.js", "inspect.js", "app.js"],
@@ -730,6 +730,8 @@ Grind just before you brew. A finer grind slows the flow; a coarser one speeds i
 .store-form{display:flex;gap:8px;flex-wrap:wrap}.store-form input{flex:1 1 240px;min-width:0;font-size:16px}
 img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--surface-2)}
 #store-title{margin:4px 0 0}.watch{margin-top:14px}
+.best-list{list-style:none;margin:6px 0 0;padding:0}.best-list li{display:grid;grid-template-columns:28px 40px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.best-list .rank{font-weight:700;color:var(--muted);text-align:right}.best-list a{min-width:0;overflow-wrap:anywhere}.best-list b{white-space:nowrap}
 </style>
 <div class="tool single">
   <div class="pane card">
@@ -748,6 +750,7 @@ img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:v
       <h3>New products per month</h3>
       <div class="chart" id="chart" role="img" aria-label="Products published per month, last 12 months"></div>
       <p class="meta" id="coverage"></p>
+      <div id="best" hidden><h3>Best sellers</h3><p class="meta" id="best-src"></p><ol class="best-list" id="best-list"></ol></div>
       <div class="split"><div><h3>Top product types</h3><ul class="toplist" id="types"></ul></div><div><h3>Top brands (vendors)</h3><ul class="toplist" id="vendors"></ul></div></div>
       <h3>Products</h3>
       <div class="opts" role="group" aria-label="Filter">
@@ -770,7 +773,7 @@ img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:v
         "faq": [
             ("Does it work on any Shopify store?", "On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page tells you when that happens."),
             ("Is this legal? Will the store know?", "It reads only the public product list the store itself publishes for apps and search engines, the same information any visitor sees. Your browser asks the store directly, like opening a page. Nothing is sent to us."),
-            ("Can it show a store's sales or best sellers?", "No tool can see another store's real sales. This page shows facts the store publishes: products, prices, discounts, stock and launch dates. Signs of what sells, like products that sell out or get restocked, show up when you track the store over time."),
+            ("Can it show a store's best sellers or sales?", "It shows the store's own Best sellers collection when the store has one (most bigger stores do), in the order the store shows it. No tool can see another store's real sales numbers; signs of what sells, like products that sell out or climb the best-seller list, show up when you track the store over time."),
             ("How do I find out when a competitor changes prices?", "Check it every day, or let our Competitor Price Monitor do it: it reads the store each morning and emails you only what changed (price cuts and rises, new products, sold out and back in stock). Unchanged products cost nothing."),
             ("Why is the product count different from the store's?", "The count at the top is what the store reports. A few products can be hidden from the public list, and very large stores are read up to the newest 5,000 products, which the page says when it happens."),
             ("Does it work for WooCommerce or other platforms?", "This page is for Shopify stores. Our Competitor Price Monitor reads both Shopify and WooCommerce stores."),
