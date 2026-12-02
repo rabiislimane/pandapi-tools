@@ -1303,7 +1303,7 @@ page(
     free_tools=[],
 )
 
-# Tutorial (Fri 12-04 slot, run early at Rabii's request): competitor Google Ads spend, honest answer -----------
+# Tutorial (Fri 12-04 slot, run early at the owner's request): competitor Google Ads spend, honest answer -----------
 S = "competitor-google-ads-spend"
 _TASK = "https://console.apify.com/create-task-from-example/6Xf915hfsjdfEU7BO"
 page(

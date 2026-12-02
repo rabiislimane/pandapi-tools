@@ -8,6 +8,10 @@ watch 3 public Shopify stores in one niche with monitoring on, so the Black Frid
 Rendered by build.py: samples/index.html (hub) and samples/<slug>/index.html, listed in sitemap.xml and
 linked from the matching outcome page (outcome_pages.page_html calls links_for()).
 Add a report: run the actor, save the compact JSON in samples_data/, append to REPORTS.
+APIFY RULE (owner, 2026-12-02): testing cap $2/month for all routines. Do NOT start Apify runs to make or
+refresh these samples unless truly needed; reuse existing run datasets or run the actor code locally.
+If a platform run is unavoidable: check usage first, 1 item, no proxies, low memory. The weekly cleaning
+tender refresh follows the same rule (run it locally, not on Apify).
 """
 import html
 import json

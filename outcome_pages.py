@@ -269,6 +269,77 @@ PAGES = [
         ],
     ),
     dict(
+        slug="nonprofit-grant-alerts",
+        actor="public-tenders-feed",
+        task_id="pYbii1VORmXCGlOk2",
+        task_name="nonprofit-grant-alerts",
+        updated=("2026-12-02", "2 December 2026"),
+        short="Grant alerts for nonprofits",
+        title="Grant alerts for nonprofits: new federal grants by email",
+        meta="Get an email when a new US federal grant your nonprofit can apply for is posted on Grants.gov: award size, due date, eligibility and forecasts. About $0.12 a month.",
+        h1="Grant alerts for nonprofits: new federal grants in your inbox every morning",
+        lede="Tell us the words your work is about once (<b>youth</b>, <b>housing</b>, <b>community health</b>...). Every morning you get the <b>new US federal grants</b> from <b>Grants.gov</b> that match <b>and that nonprofits may apply for</b>, with the <b>award size</b>, the <b>due date</b> and days left, and <b>forecasts</b> of grants that open soon, so you can start writing early. You never get the same grant twice.",
+        price_line="<b>About $0.12 a month</b> for a daily alert that finds about 2 new grants a day. Apify's free plan gives you $5 of credit every month, so this runs free.",
+        sample_title="A real sample report",
+        sample=lambda: (
+            "<p>Real rows from our run on 2 December 2026: grants posted on Grants.gov in the last 14 days that nonprofits may apply for, on the words \"health\", \"education\", \"community\" and \"research\". The run found 11; here are 6.</p>"
+            + table(["Grant", "Agency", "Due", "Award size"], [
+                ['<a href="https://www.grants.gov/search-results-detail/363419">FY 2027 Health Center Program Service Area Competition (SAC)</a>', "Health Resources and Services Administration", "30 Dec 2026", "up to $19.2M each, 84 awards"],
+                ['<a href="https://www.grants.gov/search-results-detail/364299">FY 2027 Service Area Competition (SAC), single service area</a>', "Health Resources and Services Administration", "30 Dec 2026", "$6.7M, 1 award"],
+                ['<a href="https://www.grants.gov/search-results-detail/364313">American Indian Alaska Native Head Start Grants in Multiple States</a> (forecast)', "Administration for Children and Families", "opens about 31 Dec 2026, due about 2 Mar 2027", "up to $2.7M each, 5 awards"],
+                ['<a href="https://www.grants.gov/search-results-detail/364314">Strengthening U.S. Public Health Infrastructure Through Tailored Support</a> (forecast)', "Centers for Disease Control and Prevention", "opens about 11 Jan 2027, due about 11 Mar 2027", "$140M in total, 3 awards"],
+                ['<a href="https://www.grants.gov/search-results-detail/361815">HIV/AIDS Clinical Trials Network Leadership and Operations Centers</a>', "National Institutes of Health", "9 Mar 2027", "$48M in total, 4 awards"],
+                ['<a href="https://www.grants.gov/search-results-detail/364294">Foundational Research in Robotics (FRR)</a>', "U.S. National Science Foundation", "accepted any time", "$20M in total, about 30 awards"],
+            ])
+            + "<p>Every row also has who may apply (for example \"Nonprofits having a 501(c)(3) status\", \"City or township governments\"), the funding category, cost sharing, the agency contact and the full synopsis.</p>"
+            + '<p class="sources">Source: a run of the same code as the Apify actor (public-tenders-feed 1.0.28, source Grants.gov, applicant type Nonprofits), 2 Dec 2026. Titles shortened.</p>'
+        ),
+        alert_title="What the daily alert tells you",
+        alert=[
+            "<b>Only new grants</b>: alert mode remembers every grant it sent you under your alert name.",
+            "<b>Only grants you can apply for</b>: pick <b>Nonprofits</b> (or small businesses, colleges, local governments, tribes...) and grants for other applicants are left out. Grants open to anyone are always kept.",
+            "<b>Award size</b> (largest and smallest award, number of awards, total funding) and the <b>due date with days left</b>.",
+            "<b>Forecasts</b>: grants an agency has announced but not opened yet, with the expected opening and due dates.",
+            "<b>Agency, funding category and contact</b>, with a link to the official Grants.gov page.",
+        ],
+        steps=[
+            "<b>Create a free Apify account (1 minute).</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made grant alert already attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Fill in two things.</b> Replace the example words in <b>Keywords</b> with the words your work is about (for example \"food security\", \"after school\" or \"substance use\"). Then type the email address you signed up with in <b>Email me the report at</b> (Apify only sends to your own account's address).",
+            "<b>Click Save &amp; Start.</b> About a minute later the first report is in your inbox: the matching grants, soonest due date first. From then on you only get grants you haven't seen.",
+            "<b>Make it run every morning.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Daily</b> and a time, click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide with pictures: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>.",
+            "<b>Optional: Google Sheets or Slack.</b> On your task's <b>Integrations</b> tab, add Google Drive to keep every grant in a sheet, or Slack with the message <code>{{resource.statusMessage}}</code> (\"2 new grants on your keywords (US 2)\").",
+        ],
+        costs=[
+            ["Each new grant returned", "$2 per 1,000 ($0.002 each)"],
+            ["Grants filtered out, or already sent", "Free"],
+            ["Example: daily alert, about 2 new grants a day", "<b>about $0.12 a month</b>"],
+            ["Example: broad alert, about 10 new grants a day", "about $0.60 a month"],
+        ],
+        offer_what="your keywords and the kind of organization you are",
+        compare=table(["", "Pandapi grant alerts", "Grants.gov email alerts", "GrantWatch", "Instrumentl"], [
+            ["Price", "<b>about $0.12 a month</b>", "free", "$49 a month or $249 a year", "$299 to $999 a month (yearly plans)"],
+            ["US federal grants", "✅", "✅", "✅", "✅"],
+            ["Foundation and corporate grants", "❌", "❌", "✅", "✅"],
+            ["Award size, days left and forecast dates in the email", "✅ in every line", "❌ a list of links", "some", "✅"],
+            ["Only grants your type of organization may apply for", "✅", "✅ (saved search)", "✅", "✅"],
+            ["Government tenders in the same alert (US, EU, UK, Canada)", "✅", "❌", "❌", "❌"],
+            ["Export to Google Sheets, CSV or an API", "✅", "❌", "❌", "some"],
+        ]) + '<p>If you also want <b>foundation and corporate grants</b>, a paid database like GrantWatch or Instrumentl covers far more funders. If federal grants are what you apply for, Grants.gov\'s own saved-search email is free but needs a Grants.gov account and sends every posted or changed grant as a list of links; this alert sends only new grants, with the award size and due date in each line, for cents a month.</p><p class="sources">Checked 2 December 2026: Grants.gov help "Subscribe to Saved Searches"; Instrumentl prices from GrantWatch\'s comparison page (reviewed October 2026) and Grantsights (June 2026); GrantWatch prices from Grantsights (April 2026) and an AI tools review (July 2026). Prices change, so check each site.</p>',
+        learn=[
+            ("../government-tender-alerts/", "Government tender alerts on your keywords (same engine)"),
+            ("../sam-gov-email-alerts/", "SAM.gov email alerts: the free way and the daily list"),
+            ("https://www.grants.gov/help/connect/subscribe-to-saved-searches", "Grants.gov's own saved-search emails (free, needs an account)"),
+        ],
+        faq=[
+            ("Which grants are covered?", "US federal grants and cooperative agreements published on Grants.gov, including forecasts of grants that are not open yet. Private foundation and corporate grants are not included."),
+            ("How much does it cost?", "$2 per 1,000 new grants returned and nothing for grants filtered out or already sent. A daily alert with about 2 new grants a day costs about $0.12 a month, inside Apify's free $5 monthly credit."),
+            ("Will I get the same grant twice?", "No. Alert mode remembers what it sent under your alert name and returns only new grants on the next run."),
+            ("Can I see only grants a nonprofit can apply for?", "Yes. The ready-made alert is set to Nonprofits. You can switch to small businesses, colleges and universities, local or state governments, tribes or individuals. Grants open to anyone are always kept."),
+            ("Do I need to know how to code?", "No. You open the ready-made task, type your keywords and your email, and add a daily schedule."),
+            ("Is it better than Grants.gov's own email alerts?", "Grants.gov's saved-search email is free and fine for many. This alert sends only new grants, shows the award size and days left in each line, keeps every grant in a spreadsheet if you want, and can include government tenders too."),
+        ],
+    ),
+    dict(
         slug="see-competitors-google-ads",
         actor="google-ads-transparency-scraper",
         task_id="6Xf915hfsjdfEU7BO",
