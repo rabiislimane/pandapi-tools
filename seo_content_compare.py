@@ -1432,3 +1432,89 @@ page(
     related=["visualping-alternative", "prisync-alternative", "track-competitor-prices-shopify-free"],
     free_tools=[],
 )
+
+# Domain / SSL expiry reminder tutorial (strategy v3: FOCUS domain-intelligence, for agencies, IT admins and site owners; free way first) -----------
+S = "domain-ssl-expiry-reminder-free"
+_TASK = "https://console.apify.com/create-task-from-example/HbeTglnLcJnVUOlc1"
+page(
+    slug=S, tool="domain-intelligence", published="2026-12-02", updated_text="2 December 2026",
+    title="How to Get a Domain or SSL Expiry Reminder for Free (2026)",
+    h1="How to get a reminder before a domain or SSL certificate expires, for free",
+    description="Your registrar must remind you before a domain expires, and Let's Encrypt stopped sending certificate expiry emails in 2025. Here are the free ways to get both reminders, where they fail, and one weekly report for all your domains for about $0.30 a month.",
+    lede="For one domain you own, the free reminders are enough: turn on auto-renew, keep your registrar email current, and add a free certificate monitor. They break when you look after many domains, for clients or across several registrars, because each reminder goes to whoever registered the domain. Below are the free steps, where they fail, and a weekly report that covers every domain and certificate in one email.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>Domain:</b> for .com, .net, .org and the other generic endings, ICANN requires your registrar to remind you about one month and one week before expiry, and again within 5 days after. Country endings (.ca, .co.uk, .fr) set their own rules. The reminder only helps if it reaches someone who still reads that inbox.</li>
+<li><b>SSL certificate:</b> most hosts renew it for you. Let's Encrypt stopped its expiry emails on 4 June 2025, so if a renewal fails, nobody warns you unless you add a monitor. Red Sift's free Certificates Lite emails you for up to 250 certificates.</li>
+<li><b>Many domains (an agency, an IT team):</b> one weekly report with every domain's expiry date, every certificate's expiry, and a plain list of problems costs about <b>$0.30 a month</b> for 50 domains. <a href="../domain-ssl-expiry-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>The free way, step by step</h2>
+{steps([
+    "At your registrar, turn on <b>auto-renew</b> for each domain and check that the card on file hasn't expired.",
+    "Check that the registrant email is an inbox someone reads (a shared address like domains@ is safer than one person's). That's where the one-month and one-week reminders go.",
+    'Look up the real expiry date on <a href="https://lookup.icann.org/">ICANN Lookup</a> (generic endings) or your country registry, and put a calendar reminder 30 days before it.',
+    'For certificates, add your sites to a free certificate monitor such as <a href="https://redsift.com/pulse-platform/certificates-lite">Red Sift Certificates Lite</a>, or click the padlock in your browser to see the expiry date and add it to your calendar.',
+])}
+
+<h2>Where the free way breaks</h2>
+<ul>
+<li><b>Reminders go to the wrong person.</b> A domain registered by a former employee, a freelancer or the client sends its reminders there.</li>
+<li><b>Many registrars, many logins.</b> Fifty client domains can sit at ten registrars, each with its own email format.</li>
+<li><b>Auto-renew fails quietly.</b> An expired card or a moved DNS record stops a renewal, and the first sign is a site that's down or email that bounces.</li>
+<li><b>Certificates renew more often every year.</b> The CA/Browser Forum is cutting the longest a certificate can last: 200 days from March 2026, 100 days from March 2027 and 47 days from March 2029. More renewals mean more chances for one to fail.</li>
+<li><b>Fake reminders.</b> "Domain expiry alert: action required" is a common phishing email. A check that reads the registry tells you the real date, so you know whether a reminder is genuine.</li>
+</ul>
+<p>If you own one or two domains at one registrar, the free steps above are enough. Stop here.</p>
+
+<h2>One weekly report for every domain and certificate</h2>
+<p>Paste all the domains you look after. Each week you get one row per domain with the domain expiry date, the certificate expiry date, the registrar and the email security setup, plus a plain list of problems such as "Domain expires in 47 days". With <b>Only changes since my last run</b> on, you hear about a domain when it enters its warning window, again in its last week, and on the day it expires, not every week.</p>
+
+<h3>A real report</h3>
+<p>Our run on 26 November 2026 on three well-known domains:</p>
+{table(["Domain", "Domain expires", "Certificate expires", "Problems found"], [
+    ["wikipedia.org", "13 Jan 2027 (<b>47 days</b>), MarkMonitor", "2 Jan 2027 (37 days), Let's Encrypt", "Domain expires in 47 days"],
+    ["github.com", "9 Oct 2028 (683 days), MarkMonitor", "27 Jan 2027 (62 days), Sectigo", "none"],
+    ["bbc.co.uk", "13 Dec 2034 (2,938 days)", "24 Jan 2027 (58 days), GlobalSign", "none"],
+])}
+<p>Nothing is wrong with Wikipedia: large sites renew each year, and its Let's Encrypt certificate renews about every two months. It shows how often these dates come round. Even with an 8-year domain, the BBC's certificate is under 60 days from expiry.</p>
+<p class="sources">Source: Apify run f6OUu9Yx2J7F7v97w (dataset vznclBf5HreYZvMjN), 26 Nov 2026. Domain dates come from each registry's official RDAP service, certificate dates from each site's live certificate. Nothing here is made up.</p>
+
+<h3>Set it up in 3 minutes, no code</h3>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Replace the example domains with yours, one per line, and type the email you signed up with in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. About a minute later you have the first report, soonest expiry first.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Weekly</b>, add your task, then <b>Save</b> and <b>Enable</b>. Quiet weeks send no email.",
+])}
+<p>For Slack, add Slack on the task's <b>Integrations</b> tab. The <a href="../domain-ssl-expiry-alerts/">setup guide</a> shows where to click.</p>
+
+<h3>What it costs</h3>
+<p>$1.50 per 1,000 domains checked, and unchanged domains are free in change mode. 50 client domains checked weekly come to <b>about $0.30 a month</b>, and 300 domains to about $1.95. Apify's free plan includes $5 of credit every month.</p>
+
+<h2>Want to see your own domains first?</h2>
+<p>Send us the domains you manage and we'll run the report once for free: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Domain%20and%20SSL%20expiry&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>How the options compare</h2>
+{table(["", "Registrar reminders", "Red Sift Certificates Lite", "UptimeRobot", "Pandapi expiry report"], [
+    ["Price", "free", "free, up to 250 certificates", "free plan checks uptime only; SSL and domain expiry need a paid plan", "about $0.30 a month for 50 domains weekly"],
+    ["Domain expiry", "yes, for domains at that registrar", "no", "yes (paid)", "yes, any registrar, 1,200+ endings"],
+    ["Certificate expiry", "no", "yes", "yes (paid)", "yes, in the same row"],
+    ["SPF, DMARC, DKIM", "no", "no", "no", "yes"],
+    ["Uptime checks every few minutes", "no", "no", "yes", "no"],
+    ["Who gets the alert", "the registrant on file", "you", "you", "you, by email or Slack"],
+])}
+<p>If you also want to know within minutes when a site goes down, UptimeRobot is the better tool. If you want one weekly list of every renewal date and email-security problem across all your domains, the report above does it for cents.</p>
+
+<div class="card"><p><b>For developers:</b> the same check is an API on Apify ({a('domain-intelligence', S, 'Domain Intelligence')}), with webhooks, Google Sheets, n8n and Make integrations and an MCP server for AI agents. It also tells you when a domain you want becomes available: <a href="../domain-availability-alert/">domain availability alerts</a>.</p></div>
+{sources(("ICANN: Expired Registration Recovery Policy", "https://www.icann.org/resources/pages/registrant-about-errp-2018-12-07-en"), ("Let's Encrypt: expiration emails ended", "https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended/"), ("UptimeRobot: SSL monitoring", "https://help.uptimerobot.com/en/articles/11358746-monitor-ssl-certificate-expiration-errors-with-uptimerobot"), ("Apify pricing", "https://apify.com/pricing"), checked="2 December 2026")}
+""",
+    faq=[
+        ("Will my registrar remind me before my domain expires?", "For generic endings like .com, .net and .org, yes: ICANN requires reminders about one month and one week before expiry, and within 5 days after. They go to the registrant email on file. Country endings follow their own registry's rules."),
+        ("Does Let's Encrypt still email me before my certificate expires?", "No. Let's Encrypt ended its expiry emails on 4 June 2025 and recommends a third-party monitor, such as Red Sift Certificates Lite, which is free for up to 250 certificates."),
+        ("Is a 'domain expiry alert, action required' email real?", "Often it's phishing. Check the real expiry date on ICANN Lookup or with a registry-based report, and renew only through your registrar's own site."),
+        ("How much does a weekly expiry report cost?", "About $0.30 a month for 50 domains checked weekly ($1.50 per 1,000 checks, unchanged domains free in change mode), which Apify's free $5 monthly credit covers."),
+    ],
+    related=[],
+    free_tools=[],
+)

@@ -458,6 +458,7 @@ PAGES = [
             ["Uptime checks every minute, SMS alerts", "❌", "✅", "❌"],
         ]) + '<p>UptimeRobot is the better pick if you also need uptime checks every minute and an SMS the moment something breaks. If you want one weekly table of every client domain with expiry dates and email-security problems, this costs cents.</p><p class="sources">UptimeRobot: SSL and domain expiry alerts are listed for paid plans on uptimerobot.com/pricing (checked 26 November 2026). Apify prices from each actor\'s Store page, 24 November 2026.</p>',
         learn=[
+            ("../domain-ssl-expiry-reminder-free/", "Tutorial: how to get a domain or SSL expiry reminder for free"),
             ("../bulk-spf-dmarc-checker/", "Bulk SPF and DMARC checker (the same check, set up for email security)"),
             ("../domain-availability-alert/", "Get notified when a domain you want becomes available"),
             (APIFY + "domain-intelligence", "Full guide and all options on Apify (availability checks, DKIM selectors, change mode)"),
