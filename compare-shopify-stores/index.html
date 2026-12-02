@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Shopify Stores Side by Side: Prices, Sales, New Products (free)</title>
+<meta name="description" content="Put 2 to 4 Shopify stores side by side: product count, new launches, how much is on sale and how deep, sold-out share, typical price, and who is cheaper for the same kind of product. Download it all to Excel. Free, no sign-up.">
+<link rel="canonical" href="https://rabiislimane.github.io/pandapi-tools/compare-shopify-stores/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compare Shopify Stores Side by Side: Prices, Sales, New Products (free)">
+<meta property="og:description" content="Put 2 to 4 Shopify stores side by side: product count, new launches, how much is on sale and how deep, sold-out share, typical price, and who is cheaper for the same kind of product. Download it all to Excel. Free, no sign-up.">
+<meta property="og:image" content="https://rabiislimane.github.io/pandapi-tools/assets/icons/tool-compare-shopify-stores.png">
+<meta name="theme-color" content="#4d7c0f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Compare Shopify stores side by side", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Put 2 to 4 Shopify stores side by side: product count, new launches, how much is on sale and how deep, sold-out share, typical price, and who is cheaper for the same kind of product. Download it all to Excel. Free, no sign-up.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pandapi"}, "url": "https://rabiislimane.github.io/pandapi-tools/compare-shopify-stores/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work on any Shopify store?", "acceptedAnswer": {"@type": "Answer", "text": "On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page skips those and tells you why."}}, {"@type": "Question", "name": "Is my list of competitors sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser asks each store directly, like opening its page. Nothing is sent to us and nothing is stored."}}, {"@type": "Question", "name": "How is the typical price worked out?", "acceptedAnswer": {"@type": "Answer", "text": "For each product we take its cheapest variant, then the median across the store's products: half cost less, half cost more. The median isn't pulled up by a few very expensive items, so it's fairer than an average."}}, {"@type": "Question", "name": "Why is \"price by product type\" empty for some stores?", "acceptedAnswer": {"@type": "Answer", "text": "It compares the product types the stores set themselves (like Shoes or Coffee). If two stores name their types differently, or one doesn't set types at all, there is nothing to line up."}}, {"@type": "Question", "name": "Can it compare big stores?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For stores with more than 2,000 products it reads the newest 2,000, and says so. For one store in full detail, use the Shopify Store Analyzer."}}, {"@type": "Question", "name": "How do I find out when one of them changes prices?", "acceptedAnswer": {"@type": "Answer", "text": "Run this again whenever you like, or let our Competitor Price Monitor read the stores every morning and email you only what changed: price cuts and rises, new products, sold out and back in stock. Unchanged products cost nothing."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/mark.png" alt="" width="32" height="32"><span>Pandapi <b>Tools</b></span></a>
+  <nav class="site-nav" aria-label="Tools"><a href="../html-to-markdown/">HTML to Markdown</a><a href="../pdf-to-markdown/">PDF to Markdown</a><a href="../json-to-excel/">JSON to Excel</a><a href="../html-table-to-excel/">HTML Table to Excel</a><a href="../link-extractor/">Link Extractor</a><a href="../email-extractor/">Email Extractor</a><a href="../word-to-markdown/">Word to Markdown</a><a href="../csv-to-json/">CSV &amp; Excel to JSON</a><a href="../markdown-to-pdf/">Markdown to PDF</a><a href="../shopify-store-analyzer/">Shopify Store Analyzer</a><a href="../compare-shopify-stores/" aria-current="page">Compare Shopify Stores</a><a href="../guides/">API guides</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="hero"><img src="../assets/icons/tool-compare-shopify-stores.png" alt="" width="64" height="64"><h1>Compare Shopify stores side by side</h1></div>
+<p class="lede">Type your store and up to three competitors. In under a minute you see them <b>side by side</b>: how many products each sells, who <b>launches more</b>, who <b>discounts more and deeper</b>, who <b>sells out</b>, their <b>typical price</b>, and <b>who is cheaper for the same kind of product</b>. Download everything to Excel, with every product of every store.</p>
+<ul class="badges"><li>2 to 4 stores</li><li>Price by product type</li><li>Sales and discounts</li><li>New launches</li><li>Excel with every product</li><li>No sign-up</li></ul>
+
+<style>
+.cmp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.cmp-form input{min-width:0;font-size:16px}.cmp-form button{grid-column:1/-1;justify-self:start}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+table.cmp th,table.cmp td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.cmp thead th,table.cmp tr:first-child th{background:var(--surface-2)}
+table.cmp td.num{font-variant-numeric:tabular-nums}
+table.cmp td.lead{font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.crown{color:var(--accent)}
+.hbar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;max-width:70%}
+.watch{margin-top:14px}
+</style>
+<div class="tool single">
+  <div class="pane card">
+    <form class="cmp-form" id="cmp-form" autocomplete="off">
+      <label class="sr-only" for="s1">Store 1</label><input class="cmp-in" type="text" id="s1" inputmode="url" placeholder="Your store, e.g. allbirds.com" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s2">Store 2</label><input class="cmp-in" type="text" id="s2" inputmode="url" placeholder="Competitor, e.g. rothys.com" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s3">Store 3</label><input class="cmp-in" type="text" id="s3" inputmode="url" placeholder="Competitor (optional)" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s4">Store 4</label><input class="cmp-in" type="text" id="s4" inputmode="url" placeholder="Competitor (optional)" spellcheck="false" autocapitalize="off">
+      <button type="submit">Compare stores</button>
+    </form>
+    <p class="meta">Try: <button type="button" class="linklike" data-stores="allbirds.com,rothys.com">allbirds.com vs rothys.com</button> · <button type="button" class="linklike" data-stores="www.tentree.com,www.kotn.com">tentree.com vs kotn.com</button></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="results" hidden>
+      <h2>Side by side</h2>
+      <div class="table-wrap"><table class="cmp" id="cmp-table" aria-label="Store comparison"></table></div>
+      <p class="meta" id="cmp-note"></p>
+      <div id="types-box"><h3>Who is cheaper for the same kind of product</h3>
+      <p class="meta">Typical (median) price per product type, for types that at least two of the stores sell. The cheapest store on each line is bold.</p>
+      <div class="table-wrap"><table class="cmp" id="type-table" aria-label="Median price by product type"></table></div></div>
+      <h3>New products per month</h3>
+      <div class="table-wrap"><table class="cmp" id="launch-table" aria-label="Products published per month, last 6 months"></table></div>
+      <div class="row"><button type="button" id="btn-xlsx" disabled>Download Excel (.xlsx)</button></div>
+      <p class="watch"><b>Want an email when <span id="watch-stores"></span> change a price or launch something?</b> <a href="../competitor-price-monitoring/">Get a daily email of the changes</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card upsell"><img src="../assets/icons/shopify-products-price-monitor.png" alt="" width="56" height="56"><p>This comparison is a snapshot of <b>today</b>. To hear when one of these stores <b>cuts a price</b>, <b>launches a product</b> or <b>sells out</b>, let our monitor read them every morning and email you only what changed. Unchanged products are free, so watching 3 stores daily costs about $0.30 a month.</p><a class="btn" href="../competitor-price-monitoring/">Get competitor price alerts</a></div>
+<section class="content">
+<h2>How to use it</h2>
+<ol><li>Type 2 to 4 store addresses: yours and your competitors' (allbirds.com, a product link from the store, or name.myshopify.com). Press Compare stores.</li><li>Read the side-by-side table. A star marks the leader on each line: most products, most new launches, most on sale, deepest discount, most sold out, and the cheapest typical price.</li><li>Check "Who is cheaper for the same kind of product" to see each store's typical price for the product types they share, then download the Excel file: one comparison sheet, price by type, launches by month and every product of every store.</li></ol>
+<h2>Questions</h2>
+<details><summary>Does it work on any Shopify store?</summary><p>On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page skips those and tells you why.</p></details><details><summary>Is my list of competitors sent anywhere?</summary><p>No. Your browser asks each store directly, like opening its page. Nothing is sent to us and nothing is stored.</p></details><details><summary>How is the typical price worked out?</summary><p>For each product we take its cheapest variant, then the median across the store&#x27;s products: half cost less, half cost more. The median isn&#x27;t pulled up by a few very expensive items, so it&#x27;s fairer than an average.</p></details><details><summary>Why is &quot;price by product type&quot; empty for some stores?</summary><p>It compares the product types the stores set themselves (like Shoes or Coffee). If two stores name their types differently, or one doesn&#x27;t set types at all, there is nothing to line up.</p></details><details><summary>Can it compare big stores?</summary><p>Yes. For stores with more than 2,000 products it reads the newest 2,000, and says so. For one store in full detail, use the Shopify Store Analyzer.</p></details><details><summary>How do I find out when one of them changes prices?</summary><p>Run this again whenever you like, or let our Competitor Price Monitor read the stores every morning and email you only what changed: price cuts and rises, new products, sold out and back in stock. Unchanged products cost nothing.</p></details>
+<h2>More free tools</h2>
+<div class="grid"><a class="card tile" href="../shopify-store-analyzer/"><img src="../assets/icons/tool-shopify-store-analyzer.png" alt="" width="56" height="56"><div><h3>Shopify Store Analyzer</h3><p>Type any Shopify store and see every product with its price, what&#x27;s on sale and by how much, what&#x27;s sold out, new launches per month, top product types and vendors.</p></div></a><a class="card tile" href="../html-table-to-excel/"><img src="../assets/icons/tool-html-table-to-excel.png" alt="" width="56" height="56"><div><h3>HTML Table to Excel</h3><p>Copy a table from any web page and get a clean Excel .xlsx or CSV.</p></div></a></div>
+</section>
+</div></main>
+<script src="../assets/site.js"></script>
+<script src="../vendor/fflate.js"></script><script src="../json-to-excel/convert.js"></script><script src="../html-table-to-excel/convert.js"></script><script src="../shopify-store-analyzer/inspect.js"></script><script src="compare.js"></script><script src="app.js"></script>
+<footer class="site-footer"><div class="wrap">
+  <span>🐼 Pandapi Tools: free tools that run in your browser. Nothing you use here is uploaded or stored.</span>
+  <span><a href="../guides/">Guides</a> · <a href="https://apify.com/blueberry_rainstorm">Pandapi data APIs</a></span>
+  <nav class="footer-policies" aria-label="Policies"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Billing and refunds</a> · <a href="../cookies/">Cookies</a> · <a href="../report-emails/">Report emails</a> · <a href="../contact/">Contact</a></nav>
+</div></footer>
+</body>
+</html>

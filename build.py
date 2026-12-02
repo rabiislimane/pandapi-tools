@@ -778,7 +778,76 @@ img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:v
             ("Why is the product count different from the store's?", "The count at the top is what the store reports. A few products can be hidden from the public list, and very large stores are read up to the newest 5,000 products, which the page says when it happens."),
             ("Does it work for WooCommerce or other platforms?", "This page is for Shopify stores. Our Competitor Price Monitor reads both Shopify and WooCommerce stores."),
         ],
-        "related": ["html-table-to-excel", "json-to-excel"],
+        "related": ["compare-shopify-stores", "html-table-to-excel"],
+    },
+    {
+        "slug": "compare-shopify-stores",
+        "name": "Compare Shopify Stores",
+        "title": "Compare Shopify Stores Side by Side: Prices, Sales, New Products (free)",
+        "h1": "Compare Shopify stores side by side",
+        "description": "Put 2 to 4 Shopify stores side by side: product count, new launches, how much is on sale and how deep, sold-out share, typical price, and who is cheaper for the same kind of product. Download it all to Excel. Free, no sign-up.",
+        "lede": "Type your store and up to three competitors. In under a minute you see them <b>side by side</b>: how many products each sells, who <b>launches more</b>, who <b>discounts more and deeper</b>, who <b>sells out</b>, their <b>typical price</b>, and <b>who is cheaper for the same kind of product</b>. Download everything to Excel, with every product of every store.",
+        "badges": ["2 to 4 stores", "Price by product type", "Sales and discounts", "New launches", "Excel with every product", "No sign-up"],
+        "icon": "tool-compare-shopify-stores.png",
+        "connect": "https:",
+        "scripts": ["../vendor/fflate.js", "../json-to-excel/convert.js", "../html-table-to-excel/convert.js", "../shopify-store-analyzer/inspect.js", "compare.js", "app.js"],
+        "upsell_icon": "shopify-products-price-monitor.png",
+        "upsell": "This comparison is a snapshot of <b>today</b>. To hear when one of these stores <b>cuts a price</b>, <b>launches a product</b> or <b>sells out</b>, let our monitor read them every morning and email you only what changed. Unchanged products are free, so watching 3 stores daily costs about $0.30 a month.",
+        "upsell_url": "../competitor-price-monitoring/",
+        "upsell_cta": "Get competitor price alerts",
+        "tool": """
+<style>
+.cmp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.cmp-form input{min-width:0;font-size:16px}.cmp-form button{grid-column:1/-1;justify-self:start}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+table.cmp th,table.cmp td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.cmp thead th,table.cmp tr:first-child th{background:var(--surface-2)}
+table.cmp td.num{font-variant-numeric:tabular-nums}
+table.cmp td.lead{font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.crown{color:var(--accent)}
+.hbar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;max-width:70%}
+.watch{margin-top:14px}
+</style>
+<div class="tool single">
+  <div class="pane card">
+    <form class="cmp-form" id="cmp-form" autocomplete="off">
+      <label class="sr-only" for="s1">Store 1</label><input class="cmp-in" type="text" id="s1" inputmode="url" placeholder="Your store, e.g. allbirds.com" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s2">Store 2</label><input class="cmp-in" type="text" id="s2" inputmode="url" placeholder="Competitor, e.g. rothys.com" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s3">Store 3</label><input class="cmp-in" type="text" id="s3" inputmode="url" placeholder="Competitor (optional)" spellcheck="false" autocapitalize="off">
+      <label class="sr-only" for="s4">Store 4</label><input class="cmp-in" type="text" id="s4" inputmode="url" placeholder="Competitor (optional)" spellcheck="false" autocapitalize="off">
+      <button type="submit">Compare stores</button>
+    </form>
+    <p class="meta">Try: <button type="button" class="linklike" data-stores="allbirds.com,rothys.com">allbirds.com vs rothys.com</button> · <button type="button" class="linklike" data-stores="www.tentree.com,www.kotn.com">tentree.com vs kotn.com</button></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="results" hidden>
+      <h2>Side by side</h2>
+      <div class="table-wrap"><table class="cmp" id="cmp-table" aria-label="Store comparison"></table></div>
+      <p class="meta" id="cmp-note"></p>
+      <div id="types-box"><h3>Who is cheaper for the same kind of product</h3>
+      <p class="meta">Typical (median) price per product type, for types that at least two of the stores sell. The cheapest store on each line is bold.</p>
+      <div class="table-wrap"><table class="cmp" id="type-table" aria-label="Median price by product type"></table></div></div>
+      <h3>New products per month</h3>
+      <div class="table-wrap"><table class="cmp" id="launch-table" aria-label="Products published per month, last 6 months"></table></div>
+      <div class="row"><button type="button" id="btn-xlsx" disabled>Download Excel (.xlsx)</button></div>
+      <p class="watch"><b>Want an email when <span id="watch-stores"></span> change a price or launch something?</b> <a href="../competitor-price-monitoring/">Get a daily email of the changes</a>.</p>
+    </div>
+  </div>
+</div>
+""",
+        "howto": [
+            "Type 2 to 4 store addresses: yours and your competitors' (allbirds.com, a product link from the store, or name.myshopify.com). Press Compare stores.",
+            "Read the side-by-side table. A star marks the leader on each line: most products, most new launches, most on sale, deepest discount, most sold out, and the cheapest typical price.",
+            "Check \"Who is cheaper for the same kind of product\" to see each store's typical price for the product types they share, then download the Excel file: one comparison sheet, price by type, launches by month and every product of every store.",
+        ],
+        "faq": [
+            ("Does it work on any Shopify store?", "On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page skips those and tells you why."),
+            ("Is my list of competitors sent anywhere?", "No. Your browser asks each store directly, like opening its page. Nothing is sent to us and nothing is stored."),
+            ("How is the typical price worked out?", "For each product we take its cheapest variant, then the median across the store's products: half cost less, half cost more. The median isn't pulled up by a few very expensive items, so it's fairer than an average."),
+            ("Why is \"price by product type\" empty for some stores?", "It compares the product types the stores set themselves (like Shoes or Coffee). If two stores name their types differently, or one doesn't set types at all, there is nothing to line up."),
+            ("Can it compare big stores?", "Yes. For stores with more than 2,000 products it reads the newest 2,000, and says so. For one store in full detail, use the Shopify Store Analyzer."),
+            ("How do I find out when one of them changes prices?", "Run this again whenever you like, or let our Competitor Price Monitor read the stores every morning and email you only what changed: price cuts and rises, new products, sold out and back in stock. Unchanged products cost nothing."),
+        ],
+        "related": ["shopify-store-analyzer", "html-table-to-excel"],
     },
 ]
 
