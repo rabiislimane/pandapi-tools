@@ -36,6 +36,7 @@ META = {
     "export-google-ads-transparency-center": "Google's Ads Transparency Center has no export button. The free ways, and a no-code export of every competitor ad to Excel or Google Sheets.",
     "track-competitor-prices-shopify-free": "Get an email when a competitor's Shopify store cuts prices, sells out or adds products: the free manual way, and a daily alert for cents.",
     "competitor-google-ads-spend": "Nobody can see a competitor's real Google Ads budget. What you can see for free, what paid tools estimate, and weekly new-ad alerts for cents.",
+    "distill-io-alternative": "Distill.io watches pages you pick, free in your browser or $15+ a month. Get every price cut and new product across whole Shopify stores for $0.30 a month.",
     "appfollow-alternative": "Need app reviews in a spreadsheet, not a review inbox? AppFollow vs pay-per-review APIs for App Store and Google Play.",
     "google-play-scraper-alternative": "google-play-scraper vs hosted Google Play review scrapers: maintenance, languages, monitoring, and Apify options by users and price.",
     "sam-gov-api-alternative": "SAM.gov's API allows 10 requests a day without a role. Alternatives for contract opportunities, including one feed with EU, UK and Canada.",
