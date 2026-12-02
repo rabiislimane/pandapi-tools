@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Store Analyzer: See Any Store&#x27;s Products, New Launches &amp; Sales (free)</title>
+<meta name="description" content="Type any Shopify store and see every product with its price, what&#x27;s on sale and by how much, what&#x27;s sold out, new launches per month, top product types and vendors. Download it to Excel. Free, no sign-up, no extension.">
+<link rel="canonical" href="https://rabiislimane.github.io/pandapi-tools/shopify-store-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shopify Store Analyzer: See Any Store&#x27;s Products, New Launches &amp; Sales (free)">
+<meta property="og:description" content="Type any Shopify store and see every product with its price, what&#x27;s on sale and by how much, what&#x27;s sold out, new launches per month, top product types and vendors. Download it to Excel. Free, no sign-up, no extension.">
+<meta property="og:image" content="https://rabiislimane.github.io/pandapi-tools/assets/icons/tool-shopify-store-analyzer.png">
+<meta name="theme-color" content="#4d7c0f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shopify store analyzer: see what any store sells, launches and discounts", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Type any Shopify store and see every product with its price, what's on sale and by how much, what's sold out, new launches per month, top product types and vendors. Download it to Excel. Free, no sign-up, no extension.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pandapi"}, "url": "https://rabiislimane.github.io/pandapi-tools/shopify-store-analyzer/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work on any Shopify store?", "acceptedAnswer": {"@type": "Answer", "text": "On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page tells you when that happens."}}, {"@type": "Question", "name": "Is this legal? Will the store know?", "acceptedAnswer": {"@type": "Answer", "text": "It reads only the public product list the store itself publishes for apps and search engines, the same information any visitor sees. Your browser asks the store directly, like opening a page. Nothing is sent to us."}}, {"@type": "Question", "name": "Can it show a store's sales or best sellers?", "acceptedAnswer": {"@type": "Answer", "text": "No tool can see another store's real sales. This page shows facts the store publishes: products, prices, discounts, stock and launch dates. Signs of what sells, like products that sell out or get restocked, show up when you track the store over time."}}, {"@type": "Question", "name": "How do I find out when a competitor changes prices?", "acceptedAnswer": {"@type": "Answer", "text": "Check it every day, or let our Competitor Price Monitor do it: it reads the store each morning and emails you only what changed (price cuts and rises, new products, sold out and back in stock). Unchanged products cost nothing."}}, {"@type": "Question", "name": "Why is the product count different from the store's?", "acceptedAnswer": {"@type": "Answer", "text": "The count at the top is what the store reports. A few products can be hidden from the public list, and very large stores are read up to the newest 5,000 products, which the page says when it happens."}}, {"@type": "Question", "name": "Does it work for WooCommerce or other platforms?", "acceptedAnswer": {"@type": "Answer", "text": "This page is for Shopify stores. Our Competitor Price Monitor reads both Shopify and WooCommerce stores."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/mark.png" alt="" width="32" height="32"><span>Pandapi <b>Tools</b></span></a>
+  <nav class="site-nav" aria-label="Tools"><a href="../html-to-markdown/">HTML to Markdown</a><a href="../pdf-to-markdown/">PDF to Markdown</a><a href="../json-to-excel/">JSON to Excel</a><a href="../html-table-to-excel/">HTML Table to Excel</a><a href="../link-extractor/">Link Extractor</a><a href="../email-extractor/">Email Extractor</a><a href="../word-to-markdown/">Word to Markdown</a><a href="../csv-to-json/">CSV &amp; Excel to JSON</a><a href="../markdown-to-pdf/">Markdown to PDF</a><a href="../shopify-store-analyzer/" aria-current="page">Shopify Store Analyzer</a><a href="../guides/">API guides</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="hero"><img src="../assets/icons/tool-shopify-store-analyzer.png" alt="" width="64" height="64"><h1>Shopify store analyzer: see what any store sells, launches and discounts</h1></div>
+<p class="lede">Type a competitor's store, like <b>allbirds.com</b>. In a few seconds you see <b>every product and its price</b>, what's <b>on sale</b> and by how much, what's <b>sold out</b>, what they <b>launched this month</b>, their best-stocked product types and their price range. Download the whole catalogue to Excel or CSV.</p>
+<ul class="badges"><li>Any Shopify store</li><li>New launches by month</li><li>Sales and sold-out items</li><li>Excel and CSV</li><li>No extension, no sign-up</li></ul>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-size:22px;line-height:1.2;overflow-wrap:anywhere}.stat-label,.stat-sub{color:var(--muted);font-size:13px}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:150px;margin:8px 0 4px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar-fill{width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}.bar-n{font-size:12px;color:var(--muted)}
+.bar-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:620px){.split{grid-template-columns:1fr}}
+.toplist{list-style:none;margin:6px 0 0;padding:0}.toplist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--border)}
+.toplist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.store-form{display:flex;gap:8px;flex-wrap:wrap}.store-form input{flex:1 1 240px;min-width:0;font-size:16px}
+img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--surface-2)}
+#store-title{margin:4px 0 0}.watch{margin-top:14px}
+</style>
+<div class="tool single">
+  <div class="pane card">
+    <form class="store-form" id="store-form" autocomplete="off">
+      <label class="sr-only" for="store-in">Store address</label>
+      <input type="text" id="store-in" inputmode="url" placeholder="Store address, e.g. allbirds.com" spellcheck="false" autocapitalize="off">
+      <button type="submit">Analyze store</button>
+    </form>
+    <p class="meta">Try: <button type="button" class="linklike" data-store="allbirds.com">allbirds.com</button> · <button type="button" class="linklike" data-store="www.deathwishcoffee.com">deathwishcoffee.com</button> · <button type="button" class="linklike" data-store="www.beardbrand.com">beardbrand.com</button></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="results" hidden>
+      <h2 id="store-title"></h2>
+      <p class="meta" id="store-sub"></p>
+      <p class="meta" id="store-desc"></p>
+      <div class="stats" id="stats"></div>
+      <h3>New products per month</h3>
+      <div class="chart" id="chart" role="img" aria-label="Products published per month, last 12 months"></div>
+      <p class="meta" id="coverage"></p>
+      <div class="split"><div><h3>Top product types</h3><ul class="toplist" id="types"></ul></div><div><h3>Top brands (vendors)</h3><ul class="toplist" id="vendors"></ul></div></div>
+      <h3>Products</h3>
+      <div class="opts" role="group" aria-label="Filter">
+        <label>Show <select id="f-view"><option value="newest">Newest first</option><option value="sale">On sale (biggest discount first)</option><option value="soldout">Sold out</option><option value="cheap">Cheapest first</option><option value="pricey">Most expensive first</option></select></label>
+        <label class="wide">Search <input type="search" id="f-q" placeholder="product, type, brand or tag"></label>
+      </div>
+      <p class="meta" id="preview-note"></p>
+      <div class="table-wrap"><table class="preview" id="preview" aria-label="Products"></table></div>
+      <div class="row"><button type="button" id="btn-xlsx" disabled>Download Excel (.xlsx)</button><button type="button" class="secondary" id="btn-csv" disabled>Download CSV</button></div>
+      <p class="watch"><b>Want to know when <span id="watch-store"></span> changes a price or launches something?</b> <a href="../competitor-price-monitoring/">Get a daily email of the changes</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card upsell"><img src="../assets/icons/shopify-products-price-monitor.png" alt="" width="56" height="56"><p>This page shows a store <b>today</b>. To know when it <b>changes</b>, let our monitor check it every morning: you get a short email when they <b>cut or raise a price</b>, <b>launch a product</b>, or <b>sell out</b>. Unchanged products are free, so watching 3 stores daily costs about $0.30 a month.</p><a class="btn" href="../competitor-price-monitoring/">Get competitor price alerts</a></div>
+<section class="content">
+<h2>How to use it</h2>
+<ol><li>Type the store's address (allbirds.com, a product link from the store, or name.myshopify.com) and press Analyze store.</li><li>Read the summary: how many products they sell, what they launched in the last 30 days, how much is on sale and how deep the discounts go, what's sold out, and their price range. The chart shows how many new products they published each month.</li><li>Sort the product list by newest, biggest discount, sold out or price, search it, and download it to Excel (with a summary sheet) or CSV.</li></ol>
+<h2>Questions</h2>
+<details><summary>Does it work on any Shopify store?</summary><p>On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page tells you when that happens.</p></details><details><summary>Is this legal? Will the store know?</summary><p>It reads only the public product list the store itself publishes for apps and search engines, the same information any visitor sees. Your browser asks the store directly, like opening a page. Nothing is sent to us.</p></details><details><summary>Can it show a store&#x27;s sales or best sellers?</summary><p>No tool can see another store&#x27;s real sales. This page shows facts the store publishes: products, prices, discounts, stock and launch dates. Signs of what sells, like products that sell out or get restocked, show up when you track the store over time.</p></details><details><summary>How do I find out when a competitor changes prices?</summary><p>Check it every day, or let our Competitor Price Monitor do it: it reads the store each morning and emails you only what changed (price cuts and rises, new products, sold out and back in stock). Unchanged products cost nothing.</p></details><details><summary>Why is the product count different from the store&#x27;s?</summary><p>The count at the top is what the store reports. A few products can be hidden from the public list, and very large stores are read up to the newest 5,000 products, which the page says when it happens.</p></details><details><summary>Does it work for WooCommerce or other platforms?</summary><p>This page is for Shopify stores. Our Competitor Price Monitor reads both Shopify and WooCommerce stores.</p></details>
+<h2>More free tools</h2>
+<div class="grid"><a class="card tile" href="../html-table-to-excel/"><img src="../assets/icons/tool-html-table-to-excel.png" alt="" width="56" height="56"><div><h3>HTML Table to Excel</h3><p>Copy a table from any web page and get a clean Excel .xlsx or CSV.</p></div></a><a class="card tile" href="../json-to-excel/"><img src="../assets/icons/tool-json-to-excel.png" alt="" width="56" height="56"><div><h3>JSON to Excel</h3><p>Convert JSON to a real Excel .xlsx or CSV in your browser.</p></div></a></div>
+</section>
+</div></main>
+<script src="../assets/site.js"></script>
+<script src="../vendor/fflate.js"></script><script src="../json-to-excel/convert.js"></script><script src="../html-table-to-excel/convert.js"></script><script src="inspect.js"></script><script src="app.js"></script>
+<footer class="site-footer"><div class="wrap">
+  <span>🐼 Pandapi Tools: free tools that run in your browser. Nothing you use here is uploaded or stored.</span>
+  <span><a href="../guides/">Guides</a> · <a href="https://apify.com/blueberry_rainstorm">Pandapi data APIs</a></span>
+  <nav class="footer-policies" aria-label="Policies"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Billing and refunds</a> · <a href="../cookies/">Cookies</a> · <a href="../report-emails/">Report emails</a> · <a href="../contact/">Contact</a></nav>
+</div></footer>
+</body>
+</html>

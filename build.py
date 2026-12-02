@@ -700,6 +700,83 @@ Grind just before you brew. A finer grind slows the flow; a coarser one speeds i
         ],
         "related": ["html-to-markdown", "pdf-to-markdown"],
     },
+    {
+        "slug": "shopify-store-analyzer",
+        "name": "Shopify Store Analyzer",
+        "title": "Shopify Store Analyzer: See Any Store's Products, New Launches & Sales (free)",
+        "h1": "Shopify store analyzer: see what any store sells, launches and discounts",
+        "description": "Type any Shopify store and see every product with its price, what's on sale and by how much, what's sold out, new launches per month, top product types and vendors. Download it to Excel. Free, no sign-up, no extension.",
+        "lede": "Type a competitor's store, like <b>allbirds.com</b>. In a few seconds you see <b>every product and its price</b>, what's <b>on sale</b> and by how much, what's <b>sold out</b>, what they <b>launched this month</b>, their best-stocked product types and their price range. Download the whole catalogue to Excel or CSV.",
+        "badges": ["Any Shopify store", "New launches by month", "Sales and sold-out items", "Excel and CSV", "No extension, no sign-up"],
+        "icon": "tool-shopify-store-analyzer.png",
+        "connect": "https:",
+        "scripts": ["../vendor/fflate.js", "../json-to-excel/convert.js", "../html-table-to-excel/convert.js", "inspect.js", "app.js"],
+        "upsell_icon": "shopify-products-price-monitor.png",
+        "upsell": "This page shows a store <b>today</b>. To know when it <b>changes</b>, let our monitor check it every morning: you get a short email when they <b>cut or raise a price</b>, <b>launch a product</b>, or <b>sell out</b>. Unchanged products are free, so watching 3 stores daily costs about $0.30 a month.",
+        "upsell_url": "../competitor-price-monitoring/",
+        "upsell_cta": "Get competitor price alerts",
+        "tool": """
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-size:22px;line-height:1.2;overflow-wrap:anywhere}.stat-label,.stat-sub{color:var(--muted);font-size:13px}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:150px;margin:8px 0 4px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar-fill{width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}.bar-n{font-size:12px;color:var(--muted)}
+.bar-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:620px){.split{grid-template-columns:1fr}}
+.toplist{list-style:none;margin:6px 0 0;padding:0}.toplist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--border)}
+.toplist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.store-form{display:flex;gap:8px;flex-wrap:wrap}.store-form input{flex:1 1 240px;min-width:0;font-size:16px}
+img.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--surface-2)}
+#store-title{margin:4px 0 0}.watch{margin-top:14px}
+</style>
+<div class="tool single">
+  <div class="pane card">
+    <form class="store-form" id="store-form" autocomplete="off">
+      <label class="sr-only" for="store-in">Store address</label>
+      <input type="text" id="store-in" inputmode="url" placeholder="Store address, e.g. allbirds.com" spellcheck="false" autocapitalize="off">
+      <button type="submit">Analyze store</button>
+    </form>
+    <p class="meta">Try: <button type="button" class="linklike" data-store="allbirds.com">allbirds.com</button> · <button type="button" class="linklike" data-store="www.deathwishcoffee.com">deathwishcoffee.com</button> · <button type="button" class="linklike" data-store="www.beardbrand.com">beardbrand.com</button></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="results" hidden>
+      <h2 id="store-title"></h2>
+      <p class="meta" id="store-sub"></p>
+      <p class="meta" id="store-desc"></p>
+      <div class="stats" id="stats"></div>
+      <h3>New products per month</h3>
+      <div class="chart" id="chart" role="img" aria-label="Products published per month, last 12 months"></div>
+      <p class="meta" id="coverage"></p>
+      <div class="split"><div><h3>Top product types</h3><ul class="toplist" id="types"></ul></div><div><h3>Top brands (vendors)</h3><ul class="toplist" id="vendors"></ul></div></div>
+      <h3>Products</h3>
+      <div class="opts" role="group" aria-label="Filter">
+        <label>Show <select id="f-view"><option value="newest">Newest first</option><option value="sale">On sale (biggest discount first)</option><option value="soldout">Sold out</option><option value="cheap">Cheapest first</option><option value="pricey">Most expensive first</option></select></label>
+        <label class="wide">Search <input type="search" id="f-q" placeholder="product, type, brand or tag"></label>
+      </div>
+      <p class="meta" id="preview-note"></p>
+      <div class="table-wrap"><table class="preview" id="preview" aria-label="Products"></table></div>
+      <div class="row"><button type="button" id="btn-xlsx" disabled>Download Excel (.xlsx)</button><button type="button" class="secondary" id="btn-csv" disabled>Download CSV</button></div>
+      <p class="watch"><b>Want to know when <span id="watch-store"></span> changes a price or launches something?</b> <a href="../competitor-price-monitoring/">Get a daily email of the changes</a>.</p>
+    </div>
+  </div>
+</div>
+""",
+        "howto": [
+            "Type the store's address (allbirds.com, a product link from the store, or name.myshopify.com) and press Analyze store.",
+            "Read the summary: how many products they sell, what they launched in the last 30 days, how much is on sale and how deep the discounts go, what's sold out, and their price range. The chart shows how many new products they published each month.",
+            "Sort the product list by newest, biggest discount, sold out or price, search it, and download it to Excel (with a summary sheet) or CSV.",
+        ],
+        "faq": [
+            ("Does it work on any Shopify store?", "On most. Every Shopify store publishes its product list at a standard public address, and this page reads it straight from your browser. A few stores switch it off, protect the shop with a password or block requests from other websites; the page tells you when that happens."),
+            ("Is this legal? Will the store know?", "It reads only the public product list the store itself publishes for apps and search engines, the same information any visitor sees. Your browser asks the store directly, like opening a page. Nothing is sent to us."),
+            ("Can it show a store's sales or best sellers?", "No tool can see another store's real sales. This page shows facts the store publishes: products, prices, discounts, stock and launch dates. Signs of what sells, like products that sell out or get restocked, show up when you track the store over time."),
+            ("How do I find out when a competitor changes prices?", "Check it every day, or let our Competitor Price Monitor do it: it reads the store each morning and emails you only what changed (price cuts and rises, new products, sold out and back in stock). Unchanged products cost nothing."),
+            ("Why is the product count different from the store's?", "The count at the top is what the store reports. A few products can be hidden from the public list, and very large stores are read up to the newest 5,000 products, which the page says when it happens."),
+            ("Does it work for WooCommerce or other platforms?", "This page is for Shopify stores. Our Competitor Price Monitor reads both Shopify and WooCommerce stores."),
+        ],
+        "related": ["html-table-to-excel", "json-to-excel"],
+    },
 ]
 
 BY_SLUG = {t["slug"]: t for t in TOOLS}
@@ -720,7 +797,7 @@ assert not set(outcome_pages.BY_SLUG) & ({p["slug"] for p in SEO_PAGES} | set(BY
 assert not set(policy_pages.BY_SLUG) & ({p["slug"] for p in SEO_PAGES} | set(BY_SLUG) | set(outcome_pages.BY_SLUG) | {"guides"}), "policy page slug clashes"
 
 
-def head(title, description, path, icon, extra=""):
+def head(title, description, path, icon, extra="", connect=""):
     canon = f'<link rel="canonical" href="{SITE_URL}/{path}">' if SITE_URL else ""
     og_img = f'<meta property="og:image" content="{SITE_URL}/assets/icons/{icon}">' if SITE_URL else ""
     depth = "../" * path.strip("/").count("/") + "../" if path else ""  # samples/<slug>/ is two levels deep
@@ -737,7 +814,7 @@ def head(title, description, path, icon, extra=""):
 <meta property="og:description" content="{E(description)}">
 {og_img}
 <meta name="theme-color" content="#4d7c0f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data:{(' ' + connect) if connect else ''}; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="{depth}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{depth}assets/apple-touch-icon.png">
@@ -766,7 +843,7 @@ def foot(depth):
 def upsell_href(t):
     """Paid-API link with the tracking tags every Tools-site upsell carries."""
     url = t["upsell_url"]
-    if "utm_source=" in url:
+    if "utm_source=" in url or url.startswith("../"):  # internal pages (outcome pages) carry no utm tags
         return url
     return url + ("&" if "?" in url else "?") + f"utm_source=pandapi-tools&utm_medium=tool&utm_campaign={t['slug']}"
 
@@ -784,7 +861,7 @@ def tool_page(t):
         ld[0]["url"] = f"{SITE_URL}/{path}"
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     extra += "".join(f'\n<link rel="stylesheet" href="{c}">' for c in t.get("styles", []))
-    out = [head(t["title"], t["description"], path, t["icon"], extra)]
+    out = [head(t["title"], t["description"], path, t["icon"], extra, t.get("connect", ""))]
     out.append(f"""<main><div class="wrap">
 <div class="hero"><img src="../assets/icons/{t['icon']}" alt="" width="64" height="64"><h1>{E(t['h1'])}</h1></div>
 <p class="lede">{t['lede']}</p>
