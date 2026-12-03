@@ -80,6 +80,7 @@ PAGES = [
             "<b>Removed product</b>: a product that's no longer in the store.",
             "<b>Out of stock</b> and <b>back in stock</b>, per variant (size, colour).",
             "<b>New variant</b>: a new size or colour on an existing product.",
+            "<b>Your prices next to theirs</b> (optional): add your own store and the email starts with the products a competitor sells for less than you. Products are matched by SKU, or by brand and name, with no matching by hand (<a href=\"../pricefy-alternative/\">real example</a>).",
             "A free <b>summary</b> per store: number of each change and the biggest price drops, so the email reads like \"3 prices dropped, 1 product out of stock\".",
         ],
         steps=[
@@ -107,6 +108,7 @@ PAGES = [
         ]) + '<p>Prisync and Price2Spy are the better pick if you need Amazon or big retailers, repricing rules or a dashboard for a team. If your competitors are Shopify or WooCommerce stores and you want the changes in your inbox, this costs a few cents.</p><p class="sources">Prices: Prisync plans listed at $99, $199 and $399 a month; Price2Spy figures differ between sources, so check their pricing page. Checked 24 November 2026.</p>',
         learn=[
             ("../track-competitor-prices-shopify-free/", "Tutorial: track competitor prices on Shopify for free"),
+            ("../pricefy-alternative/", "Compare your prices with competitors on the products you both sell (Pricefy alternative)"),
             (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (best sellers, collections, WooCommerce)"),
         ],
         faq=[
@@ -895,7 +897,7 @@ PAGES = [
             ("Page builder apps", "7AkEp6fuzDnjfQCU6", "page-builder-apps-review-alerts", "PageFly, GemPages and Shogun"),
             ("Loyalty apps", "tJ0Or0F1U0ARNC6Rz", "loyalty-apps-review-alerts", "Smile.io, LoyaltyLion and Growave"),
         ],
-        updated=("2026-12-01", "1 December 2026"),
+        updated=("2026-12-03", "3 December 2026"),
         short="Shopify app reviews",
         title="Shopify App Store review alerts for app makers, and fake-review checks",
         meta="Every new Shopify App Store review of your app and your competitors' apps, daily, in Slack or a sheet, with a free check for suspicious 5-star bursts. About $0.05 a month.",
@@ -922,6 +924,7 @@ PAGES = [
             "A free <b>summary per app</b>: average rating next to the listing's, reply rate and median reply time, ratings by country and by how long merchants used the app, top complaint words.",
             "A free <b>suspicious-review check</b>: review bursts, 5-star reviews after less than a day of use, repeated wording, very short 5-star reviews, as a 0 to 100 score with plain reasons.",
             "<b>Rating history</b> that builds up day by day: each app's exact rating (worked out from the star counts, so a drop from 4.966 to 4.954 shows even when the listing still says 4.9) and review count, the weekly change in the email (\"Loox: 4.88 stars from 10,235 reviews\" on day one, then \"+120 reviews this week, rating -0.01\"), and a warning when an app's rating falls.",
+            "<b>Competitor listing changes</b> in the same email: a watched app changes a plan or its price, gains or loses the <b>Built for Shopify</b> badge, wins an award or moves category (\"Loox: plan 'Beginner' price $9.99/month to Free; new plan 'Unlimited' at $299.99/month\"). A listing change sends the email even on a day with no new reviews.",
             "Filters: <b>only 1 and 2 star reviews</b> (a competitor's unhappy merchants are your best leads), a start date, or keywords like \"billing\" or \"support\".",
         ],
         steps=[
@@ -947,6 +950,7 @@ PAGES = [
             ["Only new since last time", "✅", "✅", "❌", "one actor, with a start fee each run"],
             ["Suspicious-review score with reasons", "✅ free", "❌", "❌", "❌"],
             ["Reply rate, by country and by usage time", "✅ free", "❌", "partly", "❌"],
+            ["Competitor price plan and badge changes", "✅ in the same email", "❌", "❌", "❌"],
             ["Merchant store names", "off by default", "shown", "shown", "always collected"],
         ]) + '<p>For your own app only, the Partner Dashboard emails are free and enough. AppNavigator is good for browsing rankings and review history by hand. If you want your competitors\' new reviews too, in Slack or a sheet every morning, with a check for review bursts, this costs cents.</p><p class="sources">AppNavigator: appnavigator.io home page, checked 27 November 2026 (no paid plan found). Apify prices from each actor\'s Store page, 27 November 2026.</p>',
         learn=[
@@ -959,6 +963,7 @@ PAGES = [
             ("Which apps can I watch?", "Any public app on the Shopify App Store: yours or a competitor's. Paste the app's link or its handle, one per line."),
             ("How much does it cost?", "$0.10 per 1,000 new reviews plus $0.002 per app per run for the rating row, no start fee. Your app and 4 competitors checked daily is about $0.35 a month, inside Apify's free $5 monthly credit. Reviews you already got are never charged again."),
             ("Can I see a competitor's rating trend?", "Yes. With the alert on a daily schedule, each run saves every app's exact rating and review count. The email shows the change over the week and warns you when an app's rating falls. The history starts the day you set it up."),
+            ("Will I know when a competitor changes its pricing?", "Yes. Each daily run saves every watched app's listing: plans and prices, the Built for Shopify badge, awards and categories. When one changes, the email says what changed, old and new, even on a day with no new reviews."),
             ("Will I get the same review twice?", "No. The alert remembers the reviews it returned under your alert name and returns only new ones next time."),
             ("Can it tell if a competitor's reviews are fake?", "It flags patterns worth a look, with reasons: bursts of reviews on one day, 5-star reviews from stores that had the app for less than a day, repeated wording. These are signals, not proof: some apps honestly ask for a review right after install."),
             ("Is this about Shopify's app approval review?", "No. This watches the reviews merchants leave on your app's App Store listing, not Shopify's review of your app submission."),

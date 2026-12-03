@@ -1518,3 +1518,70 @@ page(
     related=[],
     free_tools=[],
 )
+
+# Pricefy (Daily app factory 2026-12-03; Shopify Community thread 385312 asks for one; engine: price monitor 1.0.10 "your own store") ---
+S = "pricefy-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/LiKeMLatNumtQPcO5"
+_TASK_ALERTS = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-03", updated_text="3 December 2026",
+    title="Pricefy Alternative for Shopify: Compare Prices Without Matching",
+    h1="Pricefy alternative: see who sells your products for less, no manual matching",
+    description="Pricefy's free plan has no price alerts and paid plans start at $49 a month. For Shopify and WooCommerce competitors, compare your prices on the products you both sell, matched by SKU, for cents a month.",
+    lede="Pricefy is a popular price-monitoring tool for online stores: it matches your products to competitors' with AI, sends alerts and reprices, from $49 a month (its free plan covers 50 products but sends no change alerts). One complaint we found is about matching: a Shopify merchant wrote that Pricefy's Google-based matches were often wrong and that fixing 2,000 products across 5 competitors by hand was not worth it. If your competitors also run on Shopify or WooCommerce, there is a simpler way: products with the same SKU, or the same brand and name, are matched exactly, and you get the list of everything a competitor sells for less than you.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>Your competitors sell on Shopify or WooCommerce and stock the same brands as you</b>: add your store and theirs, and get a daily list of the products they sell for less, with both prices and the link, for <b>about $0.30 a month</b>. Nothing to match by hand.</li>
+<li><b>You compete on Amazon, eBay or Google Shopping, need products matched to similar (not identical) ones, or want automatic repricing</b>: Pricefy (or Prisync) is the better tool.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "Pricefy", "Pandapi price alerts"], [
+    ["Price", "Free for 50 products and 5 competitors, without change alerts. Alerts from Starter at $49 a month (100 products), Pro $99 (2,000), Business $189 (15,000)", "<b>about $0.30 a month</b> for 3 stores of 100 products checked daily; your own store is read free; unchanged products free"],
+    ["Matching your products to theirs", "AI automatch, then you fix wrong matches", "Exact: same SKU (also when one store adds the size), or same brand and name. Unsure ones are skipped, never guessed"],
+    ["A competitor launches a new product", "Not seen until it is matched", "In your next daily alert"],
+    ["Price drops, stock, new and removed products", "Price change alerts on paid plans", "Yes, by email, Slack or Google Drive"],
+    ["How often", "Once a day (Free), twice a day (paid)", "As often as you schedule it (daily is typical)"],
+    ["Which sites", "Any website, Amazon, eBay, Google Shopping", "Shopify and WooCommerce stores only"],
+    ["Repricing, MAP, dashboard", "Repricing from Pro, MAP from Business, dashboard", "MAP alerts yes (<a href='../map-price-monitoring/'>see how</a>); no repricing or dashboard"],
+])}
+
+<h2>A real example: who sells the same sneakers for less</h2>
+<p>On 3 December 2026 we used the Pittsburgh shop Social Status as "your store" and compared it with Bodega and Extra Butter (1,000 products from each). <b>80 products</b> were the same in both stores, all matched by SKU with nothing done by hand. <b>15 were cheaper at a competitor</b>:</p>
+{table(["Product", "Competitor", "Their price", "Your price", "Cheaper by"], [
+    ["Nike Air Force 1 '07", "Bodega", "$57.50", "$115.00", "50%"],
+    ["Air Jordan 4 Retro &quot;Birds of Paradise&quot; (women's)", "Bodega", "$132.00", "$220.00", "40%"],
+    ["Air Jordan 1 Low OG &quot;Phantom and Pine Green&quot;", "Bodega", "$90.00", "$150.00", "40%"],
+    ["Nike Air Max 95 Big Bubble Premium", "Bodega", "$108.00", "$180.00", "40%"],
+    ["Air Jordan 13 Retro &quot;Flint&quot;", "Bodega", "$150.50", "$215.00", "30%"],
+])}
+<p>The other 60 matched products had the same price in both stores, and 5 were cheaper at Social Status. The email lists every cheaper product with a link to the competitor's page. With a daily schedule you get an email only when a competitor <b>newly</b> undercuts you, next to the usual price drops, sell-outs and new products.</p>
+<p class="sources">Source: a local run of the same code as the Apify actor (version 1.0.10), 3 Dec 2026, public product feeds of socialstatuspgh.com, bdgastore.com and extrabutterny.com. Nothing here is made up.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works).',
+    "Put your own store's link in <b>Your own store (compare prices)</b>, your competitors' store links in <b>Stores</b>, and your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, and add your task. You get an email when a competitor newly sells one of your products for less.",
+])}
+<p>Only want to know what competitors change, without your own store? Use the <a href="{_TASK_ALERTS}">competitor price alert task</a> and the <a href="../competitor-price-monitoring/">step-by-step guide</a>.</p>
+
+<h2>Want to see your own store first?</h2>
+<p>Send us your store and one competitor and we'll run a free comparison for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Compare%20my%20prices&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>Where Pricefy is the better choice</h2>
+<ul><li>Your competitors sell on Amazon, eBay, Google Shopping or sites that don't run on Shopify or WooCommerce.</li><li>You need products matched to similar ones, not only the same product (our matching needs the same SKU, or the same brand and name).</li><li>You want automatic repricing, two checks a day or a team dashboard.</li></ul>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Competitor Price Monitor')}): rows get <code>myPrice</code>, <code>priceVsMinePercent</code> and <code>cheaperThanMine</code>, with webhooks, n8n and Make integrations and an MCP server for AI agents. See also our <a href="../prisync-alternative/">Prisync</a> and <a href="../price2spy-alternative/">Price2Spy</a> comparisons.</p></div>
+{sources(("Pricefy pricing", "https://www.pricefy.io/pricing"), ("Shopify Community: Competitor Price Spy similar to Pricefy", "https://community.shopify.com/t/competitor-price-spy-similar-to-pricefy/385312"), ("Apify pricing", "https://apify.com/pricing"), checked="3 December 2026")}
+""",
+    faq=[
+        ("Is there a cheaper alternative to Pricefy?", "If your competitors run on Shopify or WooCommerce, yes: a daily price monitor on Apify costs about $0.30 a month for 3 stores of 100 products, inside Apify's free $5 monthly credit, and your own store is read for free."),
+        ("How much does Pricefy cost?", "Pricefy lists a Free plan (50 products, 5 competitors, no change alerts), Starter at $49 a month (100 products), Pro at $99 (2,000), Business at $189 (15,000) and Enterprise at $499, 25% less billed yearly (checked 3 December 2026)."),
+        ("Do I have to match my products to my competitors' products?", "No. Add your own store and products with the same SKU, or the same brand and name, are matched for you. When two of your products share a SKU or a name, that one is skipped, so a match is never a guess."),
+        ("Does it work on Amazon or Google Shopping?", "No. It reads the public catalog of Shopify and WooCommerce stores. For Amazon, eBay and Google Shopping, Pricefy or Prisync is the better pick."),
+    ],
+    related=["prisync-alternative", "price2spy-alternative", "competitor-price-monitoring"],
+    free_tools=[],
+)

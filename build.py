@@ -1002,7 +1002,7 @@ if __name__ == "__main__":
     write(".nojekyll", "")
     if SITE_URL:
         urls = [""] + [t["slug"] + "/" for t in TOOLS] + ["guides/"]
-        lastmod = {p["slug"] + "/": seo_pages.UPDATED for p in SEO_PAGES}
+        lastmod = {p["slug"] + "/": max(p.get("published", seo_pages.UPDATED), seo_pages.UPDATED) for p in SEO_PAGES}
         urls += list(lastmod)
         for p in outcome_pages.PAGES:
             lastmod[p["slug"] + "/"] = p.get("updated", (outcome_pages.UPDATED,))[0]
