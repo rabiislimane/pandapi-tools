@@ -39,6 +39,7 @@ META = {
     "pricefy-alternative": "Pricefy's free plan has no alerts; paid plans start at $49 a month. See which competitors sell your products for less, matched by SKU, for $0.30 a month.",
     "distill-io-alternative": "Distill.io watches pages you pick, free in your browser or $15+ a month. Get every price cut and new product across whole Shopify stores for $0.30 a month.",
     "domain-ssl-expiry-reminder-free": "Registrars remind you before a domain expires; Let's Encrypt no longer warns before a certificate does. The free ways, and one weekly report for cents.",
+    "shopify-competitor-price-tracker": "Snoopie, StoreSentry, PricePulse, njX, Pricefy and a $0.30-a-month daily email: what each free plan covers for tracking Shopify competitor prices.",
     "appfollow-alternative": "Need app reviews in a spreadsheet, not a review inbox? AppFollow vs pay-per-review APIs for App Store and Google Play.",
     "google-play-scraper-alternative": "google-play-scraper vs hosted Google Play review scrapers: maintenance, languages, monitoring, and Apify options by users and price.",
     "sam-gov-api-alternative": "SAM.gov's API allows 10 requests a day without a role. Alternatives for contract opportunities, including one feed with EU, UK and Canada.",

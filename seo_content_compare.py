@@ -1585,3 +1585,75 @@ page(
     related=["prisync-alternative", "price2spy-alternative", "competitor-price-monitoring"],
     free_tools=[],
 )
+
+# Best Shopify competitor price tracker apps (strategy v3: FOCUS price monitor; honest roundup that names the free plans) -----------
+S = "shopify-competitor-price-tracker"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-03", updated_text="3 December 2026",
+    title="Shopify Competitor Price Tracker Apps: Free Plans Compared (2026)",
+    h1="Shopify competitor price tracker apps: the free plans compared",
+    description="Six ways to track competitor prices on Shopify, with what each free plan really covers: Snoopie, StoreSentry, PricePulse, njX Price Watch, Pricefy, and a daily email for about $0.30 a month. Prices checked 3 December 2026.",
+    lede="Most competitor price trackers on the Shopify App Store have a free plan, but the free plans differ a lot: some watch a few product links, some watch whole stores, and one sends no alerts at all. Here is what each one covers for free, what the first paid plan costs, and which to pick for your case. We make one of the options, and we say where the others are the better choice.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You watch 1 or 2 competitors that sell on Shopify:</b> start free with StoreSentry (2 whole stores, daily) or our daily email (whole stores, about $0.30 a month for 3 stores, inside Apify's free credit).</li>
+<li><b>Your competitors sell on Amazon or on sites that aren't Shopify:</b> pick a link-based tracker such as PricePulse, njX Price Watch or Pricefy, which read any product page you paste.</li>
+<li><b>You want your own products matched to theirs and repriced automatically:</b> Pricefy does matching and repricing rules, from $49 a month.</li>
+</ul>
+
+<h2>The free plans side by side</h2>
+{table(["App", "Free plan", "First paid plan", "What it watches"], [
+    ["Snoopie", "Free plan listed: alerts on price changes and on added or removed products, by email, Slack or Discord", "see the listing", "Competitor Shopify stores and Amazon, down to collections"],
+    ["StoreSentry", "2 competitor stores, daily catalog checks, email alerts", "$19 a month: 5 stores, hourly checks, price history", "Whole competitor catalogs"],
+    ["PricePulse", "10 of your products against 30 competitor links, daily, in-app alerts only", "$19 a month: 100 products, email and Slack", "Links you match to your products, any site; Amazon on the $99 plan"],
+    ["njX Price Watch", "5 competitor links, read once a day, one alert channel", "$9 a month: 100 links, twice a day", "Links you paste, any site, next to your own price"],
+    ["Pricefy", "50 products, 5 competitors, daily, <b>no change alerts</b>", "$49 a month: 100 products, alerts", "Your products matched to competitors, with repricing"],
+    ["Pandapi price alerts (runs on Apify, no app install)", "Apify's free $5 monthly credit covers about 3 stores of 100 products checked daily", "pay per use: $0.50 per 1,000 products on the first run, then $1 per 1,000 changes", "Every product in each competitor's Shopify or WooCommerce store"],
+])}
+<p class="sources">Plans as listed on each app's Shopify App Store page and on Pricefy's pricing page, checked 3 December 2026. StoreSentry, PricePulse and njX Price Watch launched in 2026 and have few or no reviews yet; Snoopie has 25 reviews (5.0) and Pricefy 71 (4.4).</p>
+
+<h2>Links or whole stores: the choice that matters most</h2>
+<p>Link-based trackers watch the exact product pages you add. That's precise, and it works on any site, but you only see the products you thought to add: a new product or a sale on the rest of the store is missed. Store-based trackers read the competitor's whole Shopify catalog every day, so new products, removed products and sell-outs show up without any setup, but they only work on Shopify (and, for ours, WooCommerce).</p>
+
+<h2>A real example: what a whole-store check caught on Black Friday</h2>
+{table(["Store", "What changed overnight (25 to 27 November 2026)"], [
+    ["Tentree", "Prices cut on <b>135 products</b>, median 12.5% off (Moray Sweater 148 to 118.40)"],
+    ["Kylie Cosmetics", "Prices cut on <b>16 products</b>, median 30% off (Skin Tint Blurring Elixir $35 to $23.80)"],
+    ["ColourPop", "<b>6 new products</b> (for example the Bright Nights palette, $74) and 4 back in stock"],
+])}
+<p>A link-based free plan with 5 to 30 links would have shown a handful of these. That Black Friday email listed 977 changes across 6 stores (every size counts) and cost about $0.97; a normal day costs a few cents.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (dataset xpm1HG3aKSMeH8R3r) and eHxVRcjll7YmXybW7 (dataset zicTv8e2t4qHNXHKc), 27 Nov 2026, compared with the 25 Nov baseline. Prices are in each store's own currency.</p>
+
+<h2>Set up the daily email in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Replace the example with your competitors' store links, one per line, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. The first run records today's prices.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, and add your task. From the next morning you get only the changes.",
+])}
+<p>Want to see which of your own products competitors sell for less? Add your store too: <a href="../pricefy-alternative/">compare your prices with competitors</a>. Brands watching resellers can use <a href="../map-price-monitoring/">MAP monitoring</a>.</p>
+
+<h2>Want to see your own competitors first?</h2>
+<p>Send us a competitor's store link and we'll run a free sample report for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20price%20alerts&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>Which one to pick</h2>
+<ul>
+<li><b>One or two Shopify competitors, zero budget:</b> StoreSentry's free plan or our daily email. Try both on the same store and keep the email you prefer to read.</li>
+<li><b>A few key products on Amazon or other sites:</b> njX Price Watch (5 links free, 100 for $9 a month) or PricePulse.</li>
+<li><b>Hundreds of your own SKUs matched and repriced:</b> Pricefy or Prisync; they cost more but do the matching and pricing rules for you.</li>
+<li><b>Several Shopify or WooCommerce competitors, one morning email, no subscription:</b> our price alerts.</li>
+</ul>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Shopify Products Price Monitor')}), with webhooks, Google Sheets, n8n and Make integrations and an MCP server for AI agents.</p></div>
+{sources(("Snoopie on the Shopify App Store", "https://apps.shopify.com/snoopie"), ("StoreSentry", "https://apps.shopify.com/storesentry-1"), ("PricePulse", "https://apps.shopify.com/pricepulse-3"), ("njX Competitor Price Watch", "https://apps.shopify.com/njx-competitor-price-watch"), ("Pricefy pricing", "https://www.pricefy.io/pricing"), ("Apify pricing", "https://apify.com/pricing"), checked="3 December 2026")}
+""",
+    faq=[
+        ("Is there a free competitor price tracker for Shopify?", "Yes. StoreSentry watches 2 competitor stores daily for free, njX Price Watch 5 links, PricePulse 10 of your products against 30 links, and Snoopie lists a free plan. Pricefy's free plan has no change alerts. A daily whole-store email on Apify costs about $0.30 a month for 3 stores, inside Apify's free $5 credit."),
+        ("Do I need to install an app on my store?", "For the Shopify apps, yes. The Apify price alert doesn't install anything: it reads competitors' public product feeds and emails you."),
+        ("Can these track Amazon prices?", "Snoopie, Pricefy and PricePulse (on its $99 plan) mention Amazon. Store-based checks like StoreSentry and ours read Shopify (and, for ours, WooCommerce) stores only."),
+        ("Will I get alerts for every small change?", "The daily email lists only real changes: price up or down with the %, sold out and back in stock, new and removed products. Unchanged products cost nothing."),
+    ],
+    related=["prisync-alternative", "distill-io-alternative", "track-competitor-prices-shopify-free"],
+    free_tools=[],
+)
