@@ -56,6 +56,9 @@ API = {
     "domain-intelligence": dict(name="Domain and SSL Expiry Report", price="$1.50 per 1,000 domains checked (unchanged domains free in change mode)", unit="domain",
         example="50 client domains checked weekly cost about $0.30 a month", free="weekly reports on hundreds of domains",
         cta_line="<b>Domain and SSL Expiry Report</b>: 50 client domains checked every week cost about $0.30 a month. Unchanged domains are free in change mode, and Apify's free plan gives you $5 of credit every month."),
+    "website-tech-stack-detector": dict(name="Website Tech Stack Detector (Shopify apps and themes)", price="$1.50 per 1,000 websites (with a watch list, only sites using a watched app count)", unit="website",
+        example="a weekly watch on 200 Shopify stores costs a few cents a month", free="checking a few hundred stores a month",
+        cta_line="<b>Website Tech Stack Detector</b>: see the Shopify apps and theme of a whole list of stores, and get an email when a store adds or drops an app you watch. A weekly watch on 200 stores costs a few cents a month, inside Apify's free $5 monthly credit."),
     "pandapi-mcp-server": dict(name="Pandapi MCP Server", price="free server; each tool call costs that API's own price", unit="call",
         example="converting 20 pages to Markdown from Claude costs $0.02", free="the same $5 of monthly credit"),
 }

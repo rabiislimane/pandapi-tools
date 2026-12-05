@@ -109,6 +109,7 @@ PAGES = [
         learn=[
             ("../track-competitor-prices-shopify-free/", "Tutorial: track competitor prices on Shopify for free"),
             ("../pricefy-alternative/", "Compare your prices with competitors on the products you both sell (Pricefy alternative)"),
+            ("../shopify-store-best-sellers/", "See a Shopify store's best sellers, and get told when a new one climbs"),
             (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (best sellers, collections, WooCommerce)"),
         ],
         faq=[
@@ -870,6 +871,7 @@ PAGES = [
         offer_what="up to 20 Shopify stores and the apps you want to watch",
         compare=COMPARE_APP_ALERTS,
         learn=[
+            ("../see-what-apps-a-shopify-store-uses/", "Tutorial: how to see what apps a Shopify store is using, for free"),
             ("../shopify-app-review-alerts/", "Shopify App Store review alerts (your app and your competitors')"),
             ("../website-technology-lookup/", "Website technology lookup for any website, not only Shopify"),
             ("../shopify-store-analyzer/", "Free Shopify Store Analyzer: products, launches, sales and best sellers of any store"),
@@ -955,6 +957,7 @@ PAGES = [
         ]) + '<p>For your own app only, the Partner Dashboard emails are free and enough. AppNavigator is good for browsing rankings and review history by hand. If you want your competitors\' new reviews too, in Slack or a sheet every morning, with a check for review bursts, this costs cents.</p><p class="sources">AppNavigator: appnavigator.io home page, checked 27 November 2026 (no paid plan found). Apify prices from each actor\'s Store page, 27 November 2026.</p>',
         learn=[
             ("https://rabroubx.hashnode.dev/how-to-get-notified-of-new-app-reviews-for-free-shopify-app-store-and-google-play-2026", "Tutorial on our blog: new app review alerts for free"),
+            ("../shopify-app-store-ranking/", "Track your app's App Store category rank, with an email when it moves"),
             ("../shopify-app-reviews-export/", "Guide: export Shopify App Store reviews and spot suspicious ones"),
             ("../app-review-alerts/", "Mobile apps: App Store and Google Play review alerts"),
             (APIFY + "shopify-app-store-reviews", "Full guide and all options on Apify (app details, pricing plans, filters)"),
@@ -968,6 +971,77 @@ PAGES = [
             ("Can it tell if a competitor's reviews are fake?", "It flags patterns worth a look, with reasons: bursts of reviews on one day, 5-star reviews from stores that had the app for less than a day, repeated wording. These are signals, not proof: some apps honestly ask for a review right after install."),
             ("Is this about Shopify's app approval review?", "No. This watches the reviews merchants leave on your app's App Store listing, not Shopify's review of your app submission."),
             ("Do I need to know how to code?", "No. You open the ready-made task, paste app links, click Start and add a daily schedule."),
+        ],
+    ),
+    dict(
+        slug="shopify-app-store-ranking",
+        actor="shopify-app-store-reviews",
+        task_id="46WB3zXxSmiiklpae",
+        task_name="shopify-app-category-rank",
+        updated=("2026-12-05", "5 December 2026"),
+        short="Shopify App Store ranking",
+        title="Shopify App Store ranking: track your app's category rank, with alerts",
+        meta="For Shopify app makers: your app's and your competitors' rank in each App Store category, every day, with an email when one moves or a new app enters the top 10. About $0.24 a month.",
+        h1="Track your Shopify app's ranking in the App Store, and get told when it moves",
+        lede="You make a Shopify app. Paste your app and the apps you compete with. Every morning the alert reads each of their <b>App Store categories in Shopify's own order</b> and tells you where everyone sits: <b>\"Loox #5 of 452 in Product reviews (was #7)\"</b>. You get an email only when something moves on the first page, an app drops out, or <b>a new app enters a category's top 10</b>. The rank history builds up day by day in your own account.",
+        price_line="<b>About $0.24 a month</b> to watch your app and 3 competitors every day. The ranks are free: you pay $0.002 per watched app per run, nothing for the other apps in the category. Apify's free plan gives you $5 of credit every month.",
+        sample_title="A real sample report",
+        sample=lambda: (
+            "<p>Real ranks read on 5 December 2026 for four product review apps, in every category each one is listed in. The category's full list was read page by page, 24 apps per page, in the order Shopify shows it.</p>"
+            + table(["App", "Category ranks", "Rating"], [
+                ["Judge.me Product Reviews", "#1 of 452 in Product reviews; #1 of 1,017 in SEO", "4.97 from 51,098 reviews"],
+                ["Loox", "#5 of 452 in Product reviews; #7 of 333 in Social proof", "4.88 from 10,229 reviews"],
+                ["Junip", "#12 of 452 in Product reviews; #13 of 333 in Social proof", "4.89 from 1,180 reviews"],
+                ["Okendo", "#27 of 452 in Product reviews; #28 of 437 in Loyalty and rewards", "4.88 from 1,454 reviews"],
+            ])
+            + "<p>The first run saves this as the starting point. From the next day on, the email leads with what moved, for example: <i>\"Category rank: Loox #5 in Product reviews (was #7); new in the top 10: Judge.me Ali Reviews Importer (Product reviews)\"</i>, then the full list with yesterday's rank next to each one.</p>"
+            + '<p class="sources">Source: the alert\'s own code (shopify-app-store-reviews 1.0.8) run on 5 Dec 2026 against apps.shopify.com. Ranks and ratings are real; the "was #7" line shows the email format, made by setting the previous day\'s rank by hand, not a real move.</p>'
+        ),
+        alert_title="What the daily alert tells you",
+        alert=[
+            "<b>Your rank and each competitor's</b> in every category the app is listed in, with the number of apps in the category (\"#12 of 452 in Product reviews\").",
+            "<b>Moves since yesterday</b>: any move on a category's first page (top 24, where merchants look), a move of 3 places or more further down, and an app entering or leaving the ranks read (the top 120 by default).",
+            "<b>New apps in a category's top 10</b>: a new competitor worth a look, the day it gets there.",
+            "<b>A rank history</b> kept per app, per category, per day, with the change since the last run and over 7 days on each app row.",
+            "In the same email if you want them: <b>new reviews</b> of each app (worst first), the <b>exact rating trend</b>, and <b>competitor plan, price and Built for Shopify badge changes</b>. See <a href=\"../shopify-app-review-alerts/\">Shopify App Store review alerts</a>.",
+        ],
+        steps=[
+            "<b>Create a free Apify account (1 minute).</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made task attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Fill in two things.</b> Replace the four example apps with your app and your competitors', one link per line (for example <code>https://apps.shopify.com/loox</code>). Then type the email address you signed up with in <b>Email me the report at</b> (Apify only sends to your own account's address). Want their new reviews too? Switch on <b>Get reviews</b>.",
+            "<b>Click Save &amp; Start.</b> About a minute later the first report is in your inbox: every app's rank in each of its categories, saved as the starting point.",
+            "<b>Make it run every morning.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Daily</b> and a time, click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide with pictures: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>. Days when nothing moves send no email.",
+            "<b>Optional: Slack.</b> On your task's <b>Integrations</b> tab add <b>Slack</b> and use this message: <code>{{resource.statusMessage}}</code>. It posts the report's first line (\"Category rank: Loox #5 in Product reviews (was #7)\"). Apify's guide: <a href=\"https://docs.apify.com/platform/integrations/slack\">Slack integration</a>.",
+        ],
+        costs=[
+            ["Category ranks, rank history, other apps in the category", "Free"],
+            ["Each watched app per run (its row with rating, plans and ranks)", "$2 per 1,000 ($0.002 each)"],
+            ["New reviews, if you switch them on", "$0.10 per 1,000 ($0.0001 each)"],
+            ["Example: your app + 3 competitors, daily", "<b>about $0.24 a month</b>"],
+            ["Example: your app + 9 competitors, daily, with their new reviews", "about $0.65 a month"],
+        ],
+        offer_what="your app's Shopify App Store link and up to 3 competitors",
+        compare=table(["", "Pandapi rank alerts", "Mantle App Store Index", "scrapewise App Store stats", "applora App Store scraper"], [
+            ["Price for a daily watch", "<b>about $0.24 a month</b> (your app + 3)", "inside Mantle: free under $5K MRR, then from $49 a month", "every app in the category is charged: about $0.90 a run for Product reviews", "cents, one run per mode"],
+            ["Category rank", "✅", "✅", "✅", "✅"],
+            ["Email when a rank moves", "✅ in plain words", "dashboard", "❌ dataset only", "❌"],
+            ["New app in a category's top 10", "✅", "partly", "❌", "❌"],
+            ["Rank history", "✅ per day, in your account", "✅", "compare with last run", "❌"],
+            ["New reviews, rating trend, price and badge changes in the same email", "✅", "❌", "no email", "separate runs"],
+            ["Keyword search rank", "❌ (robots.txt)", "✅", "✅", "✅"],
+        ]) + '<p>If you want keyword search positions and you already run your app business on Mantle, its App Store Index covers that. If you want one morning email that says where you and your competitors rank, who moved, and what changed in their reviews and prices, for cents, this is it. We don\'t read the App Store\'s search pages, because its robots.txt asks robots not to.</p><p class="sources">Mantle: heymantle.com/pricing, checked 5 December 2026. Apify actors: each actor\'s Store page and input, 5 December 2026.</p>',
+        learn=[
+            ("../shopify-app-review-alerts/", "Shopify App Store review alerts for your app and your competitors'"),
+            ("../shopify-app-install-alerts/", "Know when a Shopify store installs or removes your app (or a competitor's)"),
+            ("../shopify-app-reviews-export/", "Guide: export Shopify App Store reviews and spot suspicious ones"),
+            (APIFY + "shopify-app-store-reviews", "Full guide and all options on Apify"),
+        ],
+        faq=[
+            ("Where does the rank come from?", "From the category's full app list on apps.shopify.com, in the order Shopify shows it to a visitor who isn't signed in, 24 apps per page. Sponsored slots are not counted. Every category your app is listed in is checked."),
+            ("Can it track my keyword ranking in App Store search?", "No. The App Store's robots.txt asks robots not to use its search pages, so we only read category pages, which it allows. Mantle and a few Apify actors do track keyword positions."),
+            ("How deep does it look?", "The top 120 apps of each category by default (5 pages). You can go up to 20 pages (480 apps). An app further down shows as \"not in the top 120\". The read stops as soon as every app you listed is found."),
+            ("When do I get an email?", "When an app you watch moves on the first page of a category, moves 3 or more places further down, enters or leaves the ranks read, or when a new app enters a category's top 10. Days when nothing moves send no email."),
+            ("How much does it cost?", "Ranks are free. Each watched app costs $0.002 per run, so your app and 3 competitors checked daily is about $0.24 a month, inside Apify's free $5 monthly credit."),
+            ("Do I need to know how to code?", "No. You open the ready-made task, paste app links, type your email, click Start and add a daily schedule."),
         ],
     ),
 ]

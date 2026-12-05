@@ -878,6 +878,7 @@ def head(title, description, path, icon, extra="", connect=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="73821D0F5FB432359D1BDF2F8DB95CAB">
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
 {canon}
