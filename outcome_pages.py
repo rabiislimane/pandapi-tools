@@ -110,6 +110,7 @@ PAGES = [
             ("../track-competitor-prices-shopify-free/", "Tutorial: track competitor prices on Shopify for free"),
             ("../pricefy-alternative/", "Compare your prices with competitors on the products you both sell (Pricefy alternative)"),
             ("../shopify-store-best-sellers/", "See a Shopify store's best sellers, and get told when a new one climbs"),
+            ("../shopify-monitor-discord/", "Post new products, restocks and price drops to your Discord channel"),
             (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (best sellers, collections, WooCommerce)"),
         ],
         faq=[
@@ -1042,6 +1043,76 @@ PAGES = [
             ("When do I get an email?", "When an app you watch moves on the first page of a category, moves 3 or more places further down, enters or leaves the ranks read, or when a new app enters a category's top 10. Days when nothing moves send no email."),
             ("How much does it cost?", "Ranks are free. Each watched app costs $0.002 per run, so your app and 3 competitors checked daily is about $0.24 a month, inside Apify's free $5 monthly credit."),
             ("Do I need to know how to code?", "No. You open the ready-made task, paste app links, type your email, click Start and add a daily schedule."),
+        ],
+    ),
+    dict(
+        slug="shopify-monitor-discord",
+        actor="shopify-products-price-monitor",
+        task_id="DeHHYK3MxFPIgMcz5",
+        task_name="shopify-monitor-discord",
+        updated=("2026-12-06", "6 December 2026"),
+        short="Shopify monitor for Discord",
+        title="Shopify monitor for Discord: restock, new product and price drop alerts",
+        meta="Post a card to your Discord channel when a Shopify store adds a product, restocks one or drops a price: picture, price, size and link. No bot to host. Cents a month.",
+        h1="Shopify monitor for Discord: new products, restocks and price drops in your channel",
+        lede="Paste the Shopify stores you watch and a Discord channel webhook link. On the schedule you choose, <b>every hour</b> or every day, the monitor checks each store and posts <b>one card per new product, restock and price drop</b>: the product picture, the price (and the old price for a drop), the size or colour, and a link straight to the product. <b>No bot to host, no server, no proxies.</b> Quiet runs post nothing.",
+        price_line="<b>Cents a month.</b> You pay $0.50 per 1,000 products once, on the first run, then <b>$0.001 per change</b>. Unchanged products and the Discord posts are free, so checking 3 stores every hour with about 20 changes a day costs <b>about $0.60 a month</b>. Apify's free plan gives you $5 of credit every month.",
+        sample_title="A real sample post",
+        sample=lambda: (
+            "<p>What the channel got from a run on 6 December 2026 on <b>deathwishcoffee.com</b>: real products, prices, options and pictures.</p>"
+            + table(["Card", "Price", "Option"], [
+                ["<b>New:</b> Backcountry Camo Long Sleeve", "$35.00", ""],
+                ["<b>New:</b> Death Wish Coffee Digital Gift Card", "$25.00", ""],
+                ["<b>Back in stock:</b> Alpine Start Hoodie", "$45.00", "S"],
+                ["<b>Price drop:</b> Red Eye Hoodie", "$45.00 (was $56.25, -20%)", "S"],
+            ])
+            + "<p>The first message of the run is the headline: <i>\"Death Wish Coffee: 1 price dropped, 1 item back in stock, 2 new products\"</i>. Each card links to the product page and shows its picture.</p>"
+            + '<p class="sources">Source: the monitor\'s own code (shopify-products-price-monitor 1.0.15) run on 6 Dec 2026 against deathwishcoffee.com. Products, prices and pictures are real; to have something to post, the previous catalog was edited by hand (2 products removed, one price raised, one size marked sold out), so these are not real changes that day.</p>'
+        ),
+        alert_title="What lands in your Discord channel",
+        alert=[
+            "<b>New products</b> the moment a run finds them: picture, price, link.",
+            "<b>Restocks</b>: a product or a size (S, M, 10.5...) that was sold out and is back, with its price.",
+            "<b>Price drops</b> with the old price and the % off, and <b>\"lowest price seen\"</b> when it's the lowest since you started watching.",
+            "A <b>headline</b> before the cards (\"Kith: 3 new products, 1 item back in stock\"). Up to 50 cards per run; more are counted with a link to the full list.",
+            "Want more? Choose <b>Every change</b> to also post price rises, sell-outs and removed products, or <b>Only the headline</b> for a quiet channel. The same report can go to your email too.",
+            "Mentions are switched off: a product called \"@everyone\" pings nobody.",
+        ],
+        steps=[
+            "<b>Make a Discord webhook (1 minute).</b> In Discord open <b>Server settings</b> &gt; <b>Integrations</b> &gt; <b>Webhooks</b> &gt; <b>New Webhook</b>. Pick the channel, then click <b>Copy Webhook URL</b>. You need the Manage Webhooks permission on the server. Discord's guide: <a href=\"https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks\">Intro to Webhooks</a>.",
+            "<b>Create a free Apify account.</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made task attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Fill in two things.</b> Replace the example store with the stores you watch, one per line (a link like <code>https://kith.com</code>, or one collection: <code>https://kith.com/collections/footwear</code>). Paste the webhook link in <b>Post to Discord</b>. Click <b>Save &amp; Start</b>: the first run saves every product as the starting point and posts one line.",
+            "<b>Make it run on its own.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Hourly</b> (or daily), click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>.",
+        ],
+        costs=[
+            ["Each product on the first run (the starting point)", "$0.50 per 1,000 ($0.0005 each)"],
+            ["Each change: new product, restock, price change, sell-out", "$1 per 1,000 ($0.001 each)"],
+            ["Unchanged products, quiet runs, Discord posts", "Free"],
+            ["Example: 3 stores of 250 products, every hour, about 20 changes a day", "<b>$0.38 once, then about $0.60 a month</b>"],
+        ],
+        offer_what="up to 3 Shopify stores you want in your Discord channel",
+        compare=table(["", "Pandapi Discord monitor", "Free GitHub monitors", "fetchwise store monitor", "that_red_bird restock monitor"], [
+            ["Price", "<b>$0.001 per change</b>; unchanged products free", "free code, plus a server running all day (and often proxies)", "$0.004 per store per check + $0.001 per change: about $2.90 a month for 1 store hourly", "$0.002 per product checked + $0.01 per alert: about $144 a month for 100 products hourly"],
+            ["Something to install or host", "❌ nothing", "✅ Node or Python, a config file, a machine that stays on", "❌", "❌"],
+            ["Cards with picture, price and link", "✅", "✅", "✅", "alerts"],
+            ["Old price, % off, lowest price seen", "✅", "❌", "❌", "❌"],
+            ["Sizes and colours (per option restocks)", "✅", "some", "?", "✅"],
+            ["Same report by email, prices per country, best sellers", "✅", "❌", "❌", "❌"],
+            ["Speed", "every hour (Apify can go down to every minute)", "seconds", "your schedule", "your schedule"],
+        ]) + '<p>If you need release-second alerts for checkout bots, a self-hosted monitor with proxies or a paid cook group is faster. If you want a channel that shows what your favourite stores add, restock and discount, with nothing to run yourself, this costs cents.</p><p class="sources">GitHub: Dam998/shopify-monitor (205 stars, last updated June 2023), yasserqureshi1/Sneaker-Monitors (480 stars). Apify prices from each actor\'s Store page, 6 December 2026.</p>',
+        learn=[
+            ("../competitor-price-monitoring/", "Competitor price alerts by email or Slack (the same monitor)"),
+            ("../shopify-store-best-sellers/", "See a Shopify store's best sellers, and get told when a new one climbs"),
+            ("../shopify-store-analyzer/", "Free Shopify Store Analyzer: look inside any store in your browser"),
+            (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (markets, collections, WooCommerce)"),
+        ],
+        faq=[
+            ("Which stores can it watch?", "Any Shopify store that shows its public product list, which is almost all of them, and WooCommerce stores too. Paste the home page or a single collection. A few big shops behind bot protection can't be read; the run says so."),
+            ("How fast are the alerts?", "As fast as your schedule. Hourly is a good choice for most people; Apify schedules can run every few minutes, but each run with changes costs a little, so very fast schedules on very busy stores cost more."),
+            ("Will it post the same product twice?", "No. Each run compares the store with the last run under your monitor name and posts only what changed."),
+            ("How much does it cost?", "$0.50 per 1,000 products on the first run, then $0.001 per change. Unchanged products and Discord posts are free. 3 stores checked every hour is usually under $1 a month, inside Apify's free $5 monthly credit."),
+            ("Can I post to more than one channel?", "Make one task per channel: copy the task, paste the other channel's webhook link and the stores for that channel."),
+            ("Do I need to code or run a bot?", "No. You paste store links and a webhook link, click Start and add a schedule. It runs on Apify, not on your computer."),
         ],
     ),
 ]

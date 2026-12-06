@@ -1861,3 +1861,75 @@ page(
     related=["koala-inspector-alternative", "shopify-competitor-price-tracker", "track-competitor-prices-shopify-free"],
     free_tools=[],
 )
+
+# BuiltWith alternative (Daily distribution 2026-12-06; engine website-tech-stack-detector, run C0NCtZwaGetCvOBvt) ---
+S = "builtwith-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/C4nNVbiPYXIUGErnG"
+page(
+    slug=S, tool="website-tech-stack-detector", published="2026-12-06", updated_text="6 December 2026",
+    title="Free BuiltWith Alternative for Shopify Stores and Your Own Lists (2026)",
+    h1="BuiltWith alternative: free lookups, and a cheap weekly report for your own list of stores",
+    description="BuiltWith paid plans start at $295 a month. Look up one site free, or watch your own list of Shopify stores for apps and themes for a few cents a month.",
+    lede="BuiltWith is the best-known way to see what a website is built with, and its lead lists are hard to beat. But its paid plans start at $295 a month. If you already know which sites you care about (your prospects, your customers, your competitors' customers), you can get the same answer for free for one site, or as a weekly email for a whole list for a few cents a month. This page shows what each option does, what it costs, and what we found on three real Shopify stores.",
+    body=f"""
+<h2>What BuiltWith does well</h2>
+<p>BuiltWith knows a huge number of web technologies, keeps years of history, and can build lead lists of every site that uses a given tool. Looking up one site at a time is free. The paid plans are <b>Basic at $295 a month</b> (2 technology reports), <b>Pro at $495 a month</b> (unlimited reports for one user) and <b>Team at $995 a month</b>, with a one-month minimum term. If your job is to <i>find</i> every store that uses a tool, it is built for that.</p>
+
+<h2>When you don't need BuiltWith</h2>
+<p>Most small teams have a narrower question: "which of <i>these</i> 200 stores use my competitor's app, and who just switched?" You bring the list, so you don't pay for the lead database. Here are the free and cheap ways:</p>
+<ul>
+<li><b>One site, now:</b> BuiltWith's free lookup, our <a href="../website-technology-lookup/">website technology lookup</a>, or the page source (right-click, View page source, search for an app's name). See our <a href="../see-what-apps-a-shopify-store-uses/">step-by-step guide</a>.</li>
+<li><b>A list of sites, every week, by email:</b> our ready-made report. It names the Shopify apps and theme on each store, and emails you only when a store adds or drops an app you watch.</li>
+</ul>
+
+<h2>What it found on three real Shopify stores</h2>
+{table(["Store", "Theme", "Review app", "Email and SMS tools"], [
+    ["beardbrand.com", "Split", "Judge.me", "Klaviyo"],
+    ["tentree.com", "Shopify Theme Lab", "Okendo, Yotpo Reviews", "Klaviyo, Attentive, Mailchimp"],
+    ["thesill.com", "Horizon", "Stamped", "Klaviyo"],
+])}
+<p>All three ran Klaviyo and Recharge, and each used a different review app. Tentree loaded two review apps at once, which often means a switch is under way: the kind of signal a sales team wants to hear about the week it happens.</p>
+<p class="sources">Source: Apify run C0NCtZwaGetCvOBvt of our Website Tech Stack Detector, 2 December 2026 (3 stores, home page plus one product page, cost under $0.01). It found 26 to 37 technologies per store.</p>
+
+<h2>BuiltWith vs the free and cheap options</h2>
+{table(["", "BuiltWith", "Wappalyzer", "Page source", "Pandapi weekly report"], [
+    ["Price", "Free single lookups; Basic $295 a month, Pro $495, Team $995", "Free: 50 lookups a month; Pro $250 a month", "Free", "$1.50 per 1,000 stores using a watched app; a few cents a month for 200 stores"],
+    ["Find every site that uses a tool (lead lists)", "Yes, its main strength", "On paid plans", "No", "No: you bring the list"],
+    ["Check a list of sites at once", "Yes", "On paid plans", "No", "Yes, paste a list"],
+    ["Shopify apps by name", "Many", "Some", "What you know to look for", "Every app it can see, including small ones, by their own files"],
+    ["Shopify theme name", "Yes", "Yes", "Yes, if you know where to look", "Yes"],
+    ["Email when a site adds or drops a tool", "Usage alerts", "On paid plans", "No", "Yes, weekly, only the changes"],
+    ["Technology history", "Many years", "Some", "No", "From your first run"],
+])}
+
+<h2>Which one to pick</h2>
+<ul>
+<li><b>You need lists of every store that uses a tool:</b> BuiltWith (or Wappalyzer's paid plans). Nothing cheap replaces the lead database.</li>
+<li><b>You check a site now and then:</b> the free lookups are enough.</li>
+<li><b>You have your own list and want to hear about changes:</b> the weekly report, for cents.</li>
+</ul>
+
+<h2>Set up the weekly report in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Paste your stores, one per line (a domain like beardbrand.com is enough). Under <b>Only these technologies</b>, list the apps you care about. Type your email in <b>Email me the report at</b> and click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Weekly</b> and add your task. From then on you get an email only when a store adds or removes a watched app.",
+])}
+<p><b>What it costs:</b> $1.50 per 1,000 stores that use one of your watched apps. Stores using none of them, unchanged stores and blocked sites are free. Apify's free plan gives $5 of credit every month, so a weekly watch on a few hundred stores stays free.</p>
+
+<h2>Want to see a report first?</h2>
+<p>Send us up to 20 store links and the apps you want to watch, and we'll run a free report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20tech%20stack&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same detector is an API on Apify ({a('website-tech-stack-detector', S, 'Website Tech Stack Detector')}): rows include <code>shopifyApps</code>, <code>shopifyThemeName</code> and 7,700 technologies by category, with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("BuiltWith plans", "https://builtwith.com/plans"), ("Wappalyzer pricing", "https://www.wappalyzer.com/pricing/"), ("Apify pricing", "https://apify.com/pricing"), checked="6 December 2026")}
+""",
+    faq=[
+        ("Is there a free alternative to BuiltWith?", "For single sites, yes: BuiltWith's own lookup is free, Wappalyzer gives 50 free lookups a month, and a site's page source shows most tools. For a list of sites checked every week, a scheduled report on Apify costs a few cents a month."),
+        ("How much does BuiltWith cost?", "Single-site lookups are free. Paid plans are Basic at $295 a month, Pro at $495 a month and Team at $995 a month, checked 6 December 2026."),
+        ("Can I see which Shopify apps a store uses without BuiltWith?", "Yes. View the store's page source and search for app names, or run a report that names the Shopify apps and theme for a list of stores."),
+        ("Can I get an email when a site changes its technology?", "Yes. Put the tools you care about on a watch list and schedule a weekly run; you get an email only when a site adds or drops one of them."),
+    ],
+    related=["see-what-apps-a-shopify-store-uses", "koala-inspector-alternative", "shopify-competitor-price-tracker"],
+    free_tools=[],
+)
