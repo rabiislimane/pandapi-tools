@@ -672,6 +672,7 @@ PAGES = [
             ["Reply to reviews from one inbox, other review sites", "❌ Google only", "✅", "✅", "✅"],
         ]) + '<p>Those tools are the better pick if you want to reply to reviews from one inbox or watch Yelp, Facebook and TripAdvisor too. If you want to know the same day when you or a competitor gets a new Google review, this costs cents instead of $29 or more per location.</p><p class="sources">Staraudit: capterra.com listing ($29 a month, 1 location); Grade.us: grade.us/home/plans ($99 a month); ReviewTrackers: GetApp and TrustRadius listings ($39 to $59 a month per location). Checked 30 November 2026; check their sites for current plans.</p>',
         learn=[
+            ("../google-review-calculator/", "Free: how many 5-star reviews you need, and how you compare with competitors"),
             (APIFY + "google-review-alerts", "Full guide and all options on Apify"),
             ("../app-review-alerts/", "Apps: App Store and Google Play review alerts"),
             ("../shopify-app-review-alerts/", "Shopify apps: Shopify App Store review alerts"),

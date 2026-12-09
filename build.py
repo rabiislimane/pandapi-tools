@@ -701,6 +701,129 @@ Grind just before you brew. A finer grind slows the flow; a coarser one speeds i
         "related": ["html-to-markdown", "pdf-to-markdown"],
     },
     {
+        "slug": "google-review-calculator",
+        "name": "Google Review Calculator",
+        "title": "Google Review Calculator: How Many 5-Star Reviews You Need + Competitor Check (free)",
+        "h1": "Google review calculator: how many 5-star reviews you need, and how you compare",
+        "description": "Type your Google rating and review count and see how many 5-star reviews you need to reach 4.5, 4.8 or any goal, what one bad review costs, and how you rank against up to 5 nearby competitors. Plus a free review QR code and reply ideas. No sign-up.",
+        "lede": "Type your <b>Google rating</b> and <b>number of reviews</b>. You see right away <b>how many 5-star reviews you need</b> to show 4.5, 4.8 or any goal (with Google's rounding taken into account), <b>what one 1-star review costs you</b>, and, if you add a few competitors from Google Maps, <b>who a customer sees as the strongest choice</b> and exactly what it takes to pass each one. Then make a <b>QR code</b> that sends customers to your review form, and get <b>reply ideas</b> for any review.",
+        "badges": ["Reviews needed for any goal", "Google's rounding included", "Up to 5 competitors", "What a 1-star review costs", "Review QR code + printable card", "Reply ideas", "No sign-up"],
+        "icon": "tool-google-review-calculator.png",
+        "scripts": ["../vendor/qrcode.js", "calc.js", "app.js"],
+        "upsell_icon": "api/google-review-alerts.png",
+        "upsell": "This page is a snapshot of <b>today</b>. Let our monitor check <b>your business and your competitors every morning</b>: you get a short email with each <b>new review and its stars</b>, rating changes, a link to every new 1 or 2-star review so you can answer it the same day, and <b>who is collecting reviews fastest</b>. Watching 5 places daily costs about <b>$0.30 a month</b>; review-alert services charge $29 to $99.",
+        "upsell_url": "../google-review-alerts/",
+        "upsell_cta": "Get Google review alerts",
+        "tool": """
+<style>
+.grc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.grc-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);min-width:0}
+.grc-form input,.grc-form select,.cmp-row input{font-size:16px;min-width:0;width:100%;box-sizing:border-box}
+.grc-form .wide{grid-column:1/-1}
+.cmp-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(70px,1fr) minmax(80px,1fr) 36px;gap:8px;margin:6px 0;align-items:center}
+.cmp-row button{padding:.35rem .5rem}
+.cmp-head{font-size:13px;color:var(--muted)}
+@media (max-width:520px){.cmp-row{grid-template-columns:1fr 1fr 36px}.cmp-row .c-name{grid-column:1/-1}.cmp-head{display:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-size:22px;line-height:1.2;overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:13px}
+.big-answer{font-size:20px;line-height:1.4;margin:8px 0}
+.big-answer b{font-size:28px}
+table.preview tr.you td{font-weight:700}
+.bar-cell{display:flex;align-items:center;gap:6px}.bar-cell i{display:inline-block;height:10px;border-radius:5px;background:var(--accent);min-width:2px}
+.tips{margin:6px 0 0 1.1em;padding:0}.tips li{margin:4px 0}
+.qr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media (max-width:620px){.qr-wrap{grid-template-columns:1fr}}
+#qr-canvas{width:200px;height:200px;background:#fff;border-radius:8px;image-rendering:pixelated}
+.reply{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:8px 0}
+.reply p{margin:0 0 6px}
+.section-card{margin-top:16px}
+.section-card h2{margin-top:0}
+</style>
+<div class="tool single">
+  <div class="pane card">
+    <h2 style="margin-top:0">1. Your business</h2>
+    <form id="grc-form" class="grc-form" autocomplete="off">
+      <label class="wide">Google Maps link of your business (optional, fills the name)
+        <input type="text" id="me-link" inputmode="url" placeholder="https://www.google.com/maps/place/..." spellcheck="false" autocapitalize="off"></label>
+      <label>Business name <input type="text" id="me-name" placeholder="Joe's Pizza"></label>
+      <label>Google rating now <input type="number" id="me-rating" min="1" max="5" step="0.1" placeholder="4.2" inputmode="decimal" required></label>
+      <label>Number of reviews <input type="number" id="me-count" min="0" step="1" placeholder="87" inputmode="numeric" required></label>
+      <label>Goal rating <select id="me-goal"></select></label>
+      <label>New reviews will be <select id="me-avg">
+        <option value="5" selected>All 5 stars</option>
+        <option value="4.8">Mostly 5 stars (avg 4.8)</option>
+        <option value="4.6">Typical mix (avg 4.6)</option></select></label>
+      <label>New reviews you get a month (optional) <input type="number" id="me-pace" min="0" step="1" placeholder="5" inputmode="numeric"></label>
+      <h3 class="wide" style="margin:10px 0 0">Competitors (optional, up to 5)</h3>
+      <p class="meta wide" style="margin:0">Open each competitor in Google Maps and copy its rating and number of reviews from the panel. Paste its link in the first box to fill the name.</p>
+      <div class="wide">
+        <div class="cmp-row cmp-head" aria-hidden="true"><span>Name or Google Maps link</span><span>Rating</span><span>Reviews</span><span></span></div>
+        <div id="cmp-list"></div>
+        <button type="button" class="secondary" id="cmp-add">+ Add a competitor</button>
+      </div>
+      <div class="wide row"><button type="submit">Check my reviews</button><button type="button" class="linklike" id="grc-sample">Try an example</button></div>
+    </form>
+    <p class="status" id="grc-status" role="status" aria-live="polite"></p>
+    <div id="grc-results" hidden>
+      <p class="big-answer" id="grc-answer"></p>
+      <p class="meta" id="grc-answer-note"></p>
+      <div class="stats" id="grc-stats"></div>
+      <h3>Reviews needed for each rating</h3>
+      <div class="table-wrap"><table class="preview" id="grc-ladder" aria-label="5-star reviews needed for each rating"></table></div>
+      <div id="grc-cmp" hidden>
+        <h3>You and your competitors</h3>
+        <p class="meta">Ordered by how strong each place looks to a customer: the rating, adjusted for how few reviews a place has (a 5.0 from 4 reviews counts for less than a 4.7 from 400).</p>
+        <div class="table-wrap"><table class="preview" id="grc-cmp-table" aria-label="You and your competitors"></table></div>
+      </div>
+      <h3>What to do next</h3>
+      <ul class="tips" id="grc-tips"></ul>
+      <p class="watch" id="grc-watch"></p>
+      <div class="row"><button type="button" class="secondary" id="grc-copy-link">Copy a link to this result</button><button type="button" class="secondary" id="grc-print">Print / save as PDF</button></div>
+    </div>
+  </div>
+  <div class="pane card section-card" id="qr-section">
+    <h2>2. Get more reviews: your review link and QR code</h2>
+    <p class="meta">Paste your review link. To get it: search your business name on Google while signed in to the account that manages it, click <b>Ask for reviews</b> (or <b>Get more reviews</b>) and copy the link. A link with a Place ID (<code>ChIJ...</code>) works too.</p>
+    <div class="qr-wrap">
+      <div class="grc-form" style="grid-template-columns:1fr">
+        <label>Review link or Place ID <input type="text" id="qr-in" inputmode="url" placeholder="https://g.page/r/.../review" spellcheck="false" autocapitalize="off"></label>
+        <label>Name on the printable card <input type="text" id="qr-name" placeholder="Joe's Pizza"></label>
+        <p class="status" id="qr-status" role="status" aria-live="polite"></p>
+        <div class="row"><button type="button" id="qr-png" disabled>Download QR code (PNG)</button><button type="button" class="secondary" id="qr-card" disabled>Download printable card</button><button type="button" class="secondary" id="qr-copy" disabled>Copy link</button></div>
+      </div>
+      <canvas id="qr-canvas" width="200" height="200" aria-label="QR code of your review link"></canvas>
+    </div>
+  </div>
+  <div class="pane card section-card">
+    <h2>3. Reply to a review</h2>
+    <p class="meta">Customers read replies, and answering a bad review quickly and politely often matters more than the review itself. Pick the stars and get three replies to start from. Edit them to sound like you.</p>
+    <div class="grc-form">
+      <label>Stars <select id="rp-stars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+      <label>Reviewer's first name <input type="text" id="rp-who" placeholder="Ana"></label>
+      <label>What they mentioned (optional) <input type="text" id="rp-topic" placeholder="the wait time"></label>
+    </div>
+    <div id="rp-out"></div>
+  </div>
+</div>
+""",
+        "howto": [
+            "Open your business on Google Maps and read two numbers in its panel: the rating (like 4.2) and the number of reviews (like 87). Type them in, pick a goal, and press <b>Check my reviews</b>.",
+            "Read the answer: how many new 5-star reviews it takes to show your goal on Google, how long that takes at your pace, and what a single 1-star review costs you.",
+            "Add up to 5 competitors the same way to see who looks strongest to a customer and what it takes to pass each one. Copy the link to save or share the result.",
+            "Make a QR code of your review link for the counter, receipts or table cards, and use the reply ideas to answer reviews the same day.",
+        ],
+        "faq": [
+            ("How many 5-star reviews do I need to raise my Google rating?", "It depends on how many reviews you already have: new reviews needed = reviews now × (goal − rating now) ÷ (5 − goal). A place at 4.2 with 50 reviews needs about 30 more 5-star reviews to reach 4.5. This page does the math for every goal and also shows the case where not every new review is 5 stars."),
+            ("Why does the page show a range instead of one number?", "Google shows your rating with one decimal, so a shown 4.2 can be a real average anywhere from about 4.15 to 4.25. The main number assumes your real average is exactly what Google shows; the range covers the lowest and highest real average your shown rating allows, so you know the worst case too."),
+            ("How much does one bad review hurt?", "For a place with 4.5 stars, one 1-star review takes 7 new 5-star reviews to make up. The fewer reviews you have, the more one bad review moves your rating, which is why the page shows it for your own numbers."),
+            ("How is the competitor order worked out?", f"Customers trust a 4.7 from 400 reviews more than a 5.0 from 4 reviews. The page ranks places by their rating adjusted for review count, as if every place had {20} extra reviews at 4.2 stars, a common way to compare ratings fairly. It is an estimate, not Google's own ranking."),
+            ("Does this page read Google Maps for me?", "No. Everything runs in your browser and nothing is sent anywhere: you type the numbers you see on Google Maps. A pasted Maps link is only read for the place name. If you want your rating and your competitors' checked automatically every day, our Google Review Alerts monitor does that and emails you the changes."),
+            ("Is it OK to ask customers for reviews?", "Yes, asking every customer is fine and is what Google recommends. What Google's rules forbid is paying for reviews, offering discounts for them, or only asking happy customers (review gating). A QR code at the counter that everyone sees is a safe way to ask."),
+        ],
+        "related": ["shopify-store-analyzer", "email-extractor"],
+    },
+    {
         "slug": "shopify-store-analyzer",
         "name": "Shopify Store Analyzer",
         "title": "Shopify Store Analyzer: See Any Store's Products, New Launches & Sales (free)",
