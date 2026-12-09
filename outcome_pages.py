@@ -112,6 +112,7 @@ PAGES = [
             ("../shopify-store-best-sellers/", "See a Shopify store's best sellers, and get told when a new one climbs"),
             ("../shopify-monitor-discord/", "Post new products, restocks and price drops to your Discord channel"),
             ("../see-shopify-store-sales/", "Tutorial: how to see another Shopify store's sales (what you can and can't see)"),
+            ("../shopify-restock-alerts-free/", "Tutorial: get restock alerts from any Shopify store, for free"),
             (APIFY + "shopify-products-price-monitor", "Full guide and all options on Apify (best sellers, collections, WooCommerce)"),
         ],
         faq=[

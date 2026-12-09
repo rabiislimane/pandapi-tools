@@ -974,6 +974,10 @@ table.cmp td.lead{font-weight:700;background:color-mix(in srgb,var(--accent) 12%
     },
 ]
 
+from price_history_content import TOOL as _PRICE_HISTORY  # noqa: E402  (Shopify price history, 2026-12-09)
+TOOLS.append(_PRICE_HISTORY)
+from theme_detector_content import TOOL as _THEME_DETECTOR  # noqa: E402  (Shopify theme detector, 2026-12-09)
+TOOLS.append(_THEME_DETECTOR)
 BY_SLUG = {t["slug"]: t for t in TOOLS}
 
 # SEO guide pages (see SEO-PAGES.md): one folder per page at the site root.
@@ -1072,6 +1076,7 @@ def tool_page(t):
 <ul class="badges">{''.join(f'<li>{E(b)}</li>' for b in t['badges'])}</ul>
 {t['tool']}
 <div class="card upsell"><img src="../assets/icons/{t['upsell_icon']}" alt="" width="56" height="56"><p>{t['upsell']}</p><a class="btn" href="{E(upsell_href(t))}">{E(t['upsell_cta'])}</a></div>
+{t.get('after') or ''}
 <section class="content">
 <h2>How to use it</h2>
 <ol>{''.join(f'<li>{s}</li>' for s in t['howto'])}</ol>

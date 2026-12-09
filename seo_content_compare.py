@@ -2074,3 +2074,82 @@ page(
     related=["builtwith-alternative", "see-what-apps-a-shopify-store-uses", "koala-inspector-alternative"],
     free_tools=[],
 )
+
+# Restock alerts tutorial (thread "Prepare tomorrow's midnight publish batch", 2026-12-09; data samples_data/*-bf.json) ---
+S = "shopify-restock-alerts-free"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-09", updated_text="9 December 2026",
+    title="How to Get Restock Alerts From Any Shopify Store, for Free (2026)",
+    h1="How to get restock alerts from any Shopify store, for free",
+    description="Get told when a sold-out product or size comes back at any Shopify store: the free check anyone can do, why the store's own Notify me button isn't enough, and a daily email for cents.",
+    lede="Two different people search for this. If you <b>run</b> a Shopify store and want to email your customers when something is back, you need a back-in-stock app in your own store (jump to the last section). If you want to know when <b>another</b> store restocks, a product you want or a competitor's best seller, this guide is for you. You can check any Shopify product for free in ten seconds, and you can get an email every morning listing what came back across whole stores. Here is how, and what it caught over Black Friday.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>One product, now:</b> add <code>.js</code> to the product's address and look for <code>"available": true</code>. Free, ten seconds.</li>
+<li><b>The store's own "Notify me" button:</b> works only if that store installed a back-in-stock app, and only for the product you signed up for.</li>
+<li><b>Every restock across whole stores, by email:</b> a daily monitor. It also catches sell-outs, price cuts and new products. About $0.30 a month for 3 stores.</li>
+</ul>
+
+<h2>The free check: is this product back?</h2>
+{steps([
+    "Open the product on the store and copy its address, for example <code>https://www.stumptowncoffee.com/products/camp-coffee-tumbler</code>.",
+    "Add <code>.js</code> to the end and open it: <code>https://www.stumptowncoffee.com/products/camp-coffee-tumbler.js</code>. Every Shopify store answers this address.",
+    'Press Ctrl+F (Cmd+F) and search for <code>"available"</code>. The first one is the whole product; then there is one per size or color. <code>true</code> means you can buy it, <code>false</code> means sold out.',
+    "Use <code>.js</code>, not <code>.json</code>: the <code>.json</code> version leaves out the stock flag.",
+])}
+<p><b>Where it stops:</b> you have to remember to check, one product at a time. Restocks of popular items can sell out again within hours, and you only learn about products you already knew to check. A new color that arrives already in stock never shows up as a restock at all.</p>
+
+<h2>What restocks looked like over Black Friday</h2>
+<p>We watched nine Shopify brands from 25 to 27 November 2026 (up to about 250 products per store) and listed every product that was sold out on the first day and back on the second:</p>
+{table(["Store", "Came back in stock", "Examples", "Sold out in the same 2 days"], [
+    ["ColourPop", "4", "Fresh Kiss lip balms (Umbreon, Espeon, Eevee), Daybreak and Moonlight trio", "2"],
+    ["Stumptown Coffee", "4", "Cold Brew with Oatly packs, Camp Coffee Tumbler", "1"],
+    ["SKIMS", "2", "NikeSKIMS Matte Micro Scoop Bra, Vintage Sport Fleece Zip Up Hoodie", "33"],
+    ["Rothy's", "1", "The D'Orsay Point, Conch Raffia-Knit", "47"],
+    ["Onyx Coffee Lab", "1", "NotNeutral Lino 10oz mug", "1"],
+    ["Allbirds, Tentree, Death Wish Coffee, Kylie Cosmetics", "0", "", "29, 15, 3 and 0"],
+])}
+<p>Restocks were rare next to sell-outs: 12 products came back while 131 ran out of a size or more. That is why checking by hand misses them. The ColourPop balms came back as a set on the same morning, which is the kind of thing you only see when something checks every product for you.</p>
+<p class="sources">Source: Apify runs eHxVRcjll7YmXybW7 (beauty), AjuzoIwqz4ND0DFe5 (apparel) and Ygcx0NiagpVU9KUO3 (coffee) of our Competitor Price Monitor, 27 Nov 2026, compared with the same stores on 25 Nov. Public product pages only.</p>
+
+<h2>The free no-code way: a daily restock email</h2>
+<p>Our monitor reads each store's public catalog every morning and emails you only what changed: products and sizes that <b>came back in stock</b>, ones that sold out, price cuts and new products. You don't need to list products in advance: it watches the whole store.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Replace the example with the stores you watch, one link per line, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. The first run takes a snapshot of every product and size.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b> (or every few hours for fast-selling drops), and add your task. From then on you get an email only when something changes.",
+])}
+<p>Want the alert in Discord instead of email, with the picture, price, size and link? See <a href="../shopify-monitor-discord/">the Shopify monitor for Discord</a>.</p>
+<p><b>What it costs:</b> about $0.30 a month for 3 stores of 100 products checked daily. Unchanged products cost nothing. Apify's free plan gives $5 of credit every month, so a small watch list stays free.</p>
+
+<h2>The options compared</h2>
+{table(["", "Check .js by hand", "Store's Notify me button", "Page-change watcher (Visualping, Distill)", "Pandapi daily email"], [
+    ["Price", "Free", "Free", "Free plans with limits; paid plans for more pages and checks", "About $0.30 a month for 3 stores, inside Apify's free credit"],
+    ["Works on any Shopify store", "Yes", "Only stores that installed a back-in-stock app", "Yes, page by page", "Yes"],
+    ["Products you didn't pick in advance", "No", "No", "No", "Yes, the whole store"],
+    ["Size and color level", "Yes", "Usually", "Only if the page shows it clearly", "Yes"],
+    ["Also sell-outs, price cuts, new products", "No", "No", "Any change on the page, noisy", "Yes, each labelled"],
+])}
+<p>For one product you really want, the store's own Notify me button is the easiest, when it has one. For whole stores, or competitors you track for business, a daily email is the only option that doesn't need a list of products first.</p>
+
+<h2>If you run the store: back-in-stock emails for your own customers</h2>
+<p>To let your shoppers sign up for "email me when it's back", install a back-in-stock app from the Shopify App Store (search "back in stock"); many have a free plan for a small number of alerts, and Klaviyo can send these emails too if you already use it. That runs inside your store and needs your admin access. The guide above is for watching stores you don't own.</p>
+
+<h2>Want to see a report first?</h2>
+<p>Send us up to 3 store links and we'll run a free report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Shopify%20restocks&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>. For a one-off look at a store's catalog and what's sold out today, try the free <a href="../shopify-store-analyzer/">Shopify Store Analyzer</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Competitor Price Monitor')}): change rows have <code>changeType</code> (backInStock, outOfStock, priceDrop, new...) per variant, with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Visualping pricing", "https://visualping.io/pricing"), ("Distill.io pricing", "https://distill.io/pricing/"), ("Apify pricing", "https://apify.com/pricing"), checked="9 December 2026")}
+""",
+    faq=[
+        ("How do I get notified when a Shopify product is back in stock?", "If the store has a Notify me button, use it. Otherwise add .js to the product's address and check \"available\", or let a daily monitor email you when any product or size at that store comes back."),
+        ("Can I get restock alerts for a store that has no Notify me button?", "Yes. Every Shopify store publishes its products and their stock status for browsers. A monitor reads that each day and emails you when something comes back, without the store installing anything."),
+        ("Can I track restocks by size?", "Yes. Each size and color has its own stock flag, so a monitor can tell you that a size 9 came back, not just the product."),
+        ("How much does a restock alert cost?", "Checking by hand is free. A daily email for 3 stores of 100 products costs about $0.30 a month on Apify, inside its free $5 monthly credit."),
+    ],
+    related=["see-shopify-store-sales", "track-competitor-prices-shopify-free", "shopify-store-best-sellers"],
+    free_tools=[],
+)

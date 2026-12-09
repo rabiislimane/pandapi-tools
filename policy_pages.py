@@ -51,6 +51,7 @@ PAGES = [
 <li>Every tool (HTML to Markdown, PDF to Markdown, JSON to Excel and the rest) does its work with code running <b>in your browser</b>. The text you paste and the files you drop are processed on your device. They are never uploaded to us or to anyone else.</li>
 <li>We don't ask for an account, a name or an email address.</li>
 <li>The pages load no analytics, no ads, no tracking pixels and no third-party scripts. The site's security rules block pages from sending data to other servers.</li>
+<li>The Shopify tools ask the store you type for its public product and store files, straight from your browser. The Shopify theme detector also reads the store's home page through Jina Reader (r.jina.ai), a free page-reading service, because browsers can't read another website's page directly. Only the store's address is sent, nothing about you.</li>
 <li>We don't set cookies or save anything in your browser's storage. See the {a("../cookies/", "cookie notice")}.</li>
 </ul>
 
