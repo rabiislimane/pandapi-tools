@@ -619,6 +619,73 @@ PAGES = [
         ],
     ),
     dict(
+        slug="google-review-alerts",
+        actor="google-review-alerts",
+        task_id="grigFLqhFTZHzODej",
+        task_name="new-google-review-alerts",
+        updated=("2026-12-09", "9 December 2026"),
+        short="Google review alerts",
+        title="Google review alerts: email when you get a new Google review",
+        meta="Get an email when your business or a competitor gets new Google reviews: how many, the stars of each, rating changes and who is gaining reviews faster. Cents a month.",
+        h1="Google review alerts: get an email when your business gets a new Google review",
+        lede="Paste your business, and your competitors, from <b>Google Maps</b>. Every morning you learn <b>how many new Google reviews</b> each place got, <b>how many stars each new review gave</b>, whether the rating moved, and who is collecting reviews faster. A new 1 or 2 star review comes with a link so you can answer it the same day.",
+        price_line="<b>About $0.30 a month</b> to watch your business and 4 competitors every day ($0.002 per place checked). Apify's free plan gives you $5 of credit every month, so this runs free.",
+        sample_title="A real report",
+        sample=lambda: (
+            "<p>Real rows from our run on 9 December 2026 on the <b>CN Tower</b> in Toronto (as \"your business\") and <b>EdgeWalk</b> next door (as a competitor). This is the first run, which saves the starting point.</p>"
+            + table(["Place", "Exact rating", "Reviews", "1★", "2★", "3★", "4★", "5★"], [
+                ["CN Tower (yours)", "4.62", "90,402", "1,338", "1,108", "4,542", "16,389", "67,025"],
+                ["EdgeWalk at the CN Tower", "4.82", "841", "8", "7", "15", "66", "745"],
+            ])
+            + "<p>Google shows a 4.6 and a 4.8. The alert works out the <b>exact rating with two decimals</b> from Google's own star counts, so you see small moves long before the rounded number changes. From the next run on, each line says what changed: for example <i>\"CN Tower (yours): 4.62★ from 90,403 reviews. +1 since Dec 9 (1×5★).\"</i></p>"
+            + '<p class="sources">Source: Apify run LSPktfd04st4zLIa3, dataset qkHvwseueWFqjuMty, 9 Dec 2026. Reviewer names are not collected unless you turn them on.</p>'
+        ),
+        alert_title="What the daily email tells you",
+        alert=[
+            "<b>New reviews per place since the last check, with their stars</b> (\"+3: 2×5★, 1×1★\"), worked out from Google's own 1 to 5 star counts, so you know a 1-star review arrived before you open Google.",
+            "The <b>exact rating</b> with two decimals and every <b>rating move</b>, up or down.",
+            "A <b>link to read the new low reviews</b>, and the review text when Google highlights it on the place card.",
+            "A <b>competitor race</b>: new reviews in the last 7 and 30 days for you and each competitor (\"Mario Pizza 9, Joe Pizza (you) 2\").",
+            "A <b>review history</b> that builds up by itself (one row per place per day: rating, reviews, star counts) that opens in Excel or Google Sheets.",
+            "<b>Quiet days send nothing.</b> By default you only get an email when something changed.",
+        ],
+        steps=[
+            "<b>Create a free Apify account (1 minute).</b> Click <b>Set it up in 3 minutes</b>. Apify opens with our ready-made task attached. Click <b>Continue with Google</b> (or type your email). It's free: $5 of credit every month, no card.",
+            "<b>Paste your places.</b> Open your business in Google Maps (click it so its panel opens), copy the link from the address bar and paste it in <b>Your business</b>. Do the same for each competitor in <b>Competitors</b>, one per line. Then type the email address you signed up with in <b>Email me the report at</b> (Apify only sends to your own account's address).",
+            "<b>Click Save &amp; Start.</b> About a minute later the first report is in your inbox: every place's rating and review count, saved as the starting point.",
+            "<b>Make it run every day.</b> In Apify's left menu click <b>Schedules</b>, then <b>Create new</b>. Choose <b>Daily</b> and a time, click <b>Add</b> &gt; <b>Task</b> and pick your task, then <b>Save</b> and <b>Enable</b> (new schedules start switched off). Apify's guide with pictures: <a href=\"https://docs.apify.com/platform/schedules\">Schedules</a>.",
+            "<b>Optional: Slack.</b> On your task's <b>Integrations</b> tab add <b>Slack</b> and use this message: <code>{{resource.statusMessage}}</code>. It posts the report's first line. Apify's guide: <a href=\"https://docs.apify.com/platform/integrations/slack\">Slack integration</a>.",
+        ],
+        costs=[
+            ["Place checked", "$0.002 each"],
+            ["Email, digest, history, competitor race", "Free"],
+            ["Example: your business + 4 competitors, daily", "<b>about $0.30 a month</b>"],
+            ["Example: an agency with 10 clients, 5 places each, daily", "about $3 a month"],
+        ],
+        offer_what="your business's Google Maps link (and a competitor's)",
+        compare=table(["", "Pandapi Google review alerts", "Staraudit", "Grade.us", "ReviewTrackers"], [
+            ["Price", "<b>$0.002 per place checked</b> (about $0.06 a month per place, daily)", "$29 a month for 1 location", "$99 a month", "from $39 to $59 a month per location"],
+            ["Email when new Google reviews arrive", "✅", "✅", "✅", "✅"],
+            ["Stars of each new review", "✅", "✅", "✅", "✅"],
+            ["Watch competitors", "✅ any place, same price", "paid add-on", "✅", "✅"],
+            ["Exact rating (two decimals) and history file", "✅", "not stated", "not stated", "✅ dashboards"],
+            ["Reply to reviews from one inbox, other review sites", "❌ Google only", "✅", "✅", "✅"],
+        ]) + '<p>Those tools are the better pick if you want to reply to reviews from one inbox or watch Yelp, Facebook and TripAdvisor too. If you want to know the same day when you or a competitor gets a new Google review, this costs cents instead of $29 or more per location.</p><p class="sources">Staraudit: capterra.com listing ($29 a month, 1 location); Grade.us: grade.us/home/plans ($99 a month); ReviewTrackers: GetApp and TrustRadius listings ($39 to $59 a month per location). Checked 30 November 2026; check their sites for current plans.</p>',
+        learn=[
+            (APIFY + "google-review-alerts", "Full guide and all options on Apify"),
+            ("../app-review-alerts/", "Apps: App Store and Google Play review alerts"),
+            ("../shopify-app-review-alerts/", "Shopify apps: Shopify App Store review alerts"),
+        ],
+        faq=[
+            ("Which businesses can I watch?", "Any public place on Google Maps: your business, your other locations or your competitors. Paste the Google Maps link from the address bar, a link with ?cid=, or a place ID. Up to 100 places in one run."),
+            ("How much does it cost?", "$0.002 per place checked. Your business and 4 competitors checked daily is about $0.30 a month, inside Apify's free $5 monthly credit."),
+            ("Do I get an email every day?", "Only when something changed, by default. You can switch it to every run."),
+            ("Does it show the text of each new review?", "It always tells you how many new reviews arrived and the stars of each one. The text comes when Google highlights the review on the place card; otherwise the email links straight to the place's reviews so you can read and answer it."),
+            ("Do you collect reviewer names?", "No, not by default. You can turn them on if you need them."),
+            ("Do I need to know how to code?", "No. You open the ready-made task, paste your Google Maps links, type your email and add a daily schedule."),
+        ],
+    ),
+    dict(
         slug="app-review-alerts",
         actor="app-store-reviews-scraper",
         task_id="uHrs9Rjcw3VtIOEUs",
@@ -681,6 +748,7 @@ PAGES = [
             ("../export-google-play-reviews/", "Guide: export Google Play reviews to CSV"),
             ("../appfollow-alternative/", "AppFollow alternatives compared"),
             ("../shopify-app-review-alerts/", "Shopify apps: Shopify App Store review alerts"),
+            ("../google-review-alerts/", "Local businesses: Google review alerts"),
         ],
         faq=[
             ("Which apps can I watch?", "Any public app on the App Store or Google Play: yours or a competitor's. Paste the store link; add several apps, one per line."),
@@ -964,6 +1032,7 @@ PAGES = [
             ("../shopify-app-store-ranking/", "Track your app's App Store category rank, with an email when it moves"),
             ("../shopify-app-reviews-export/", "Guide: export Shopify App Store reviews and spot suspicious ones"),
             ("../app-review-alerts/", "Mobile apps: App Store and Google Play review alerts"),
+            ("../google-review-alerts/", "Local businesses: Google review alerts"),
             (APIFY + "shopify-app-store-reviews", "Full guide and all options on Apify (app details, pricing plans, filters)"),
         ],
         faq=[

@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' };
 const SHOTS = process.env.SHOTS_DIR || path.join(os.tmpdir(), 'pandapi-outcome-shots');
 fs.mkdirSync(SHOTS, { recursive: true });
-const PAGES = ['competitor-price-monitoring/', 'map-price-monitoring/', 'government-tender-alerts/', 'nonprofit-grant-alerts/', 'see-competitors-google-ads/', 'domain-ssl-expiry-alerts/', 'bulk-spf-dmarc-checker/', 'domain-availability-alert/', 'app-review-alerts/', 'hiring-alerts/', 'website-technology-lookup/', 'shopify-app-install-alerts/', 'shopify-app-review-alerts/', 'government-it-tenders/', '', 'guides/'];
+const PAGES = ['competitor-price-monitoring/', 'map-price-monitoring/', 'government-tender-alerts/', 'nonprofit-grant-alerts/', 'see-competitors-google-ads/', 'domain-ssl-expiry-alerts/', 'bulk-spf-dmarc-checker/', 'domain-availability-alert/', 'app-review-alerts/', 'hiring-alerts/', 'website-technology-lookup/', 'shopify-app-install-alerts/', 'shopify-app-review-alerts/', 'google-review-alerts/', 'government-it-tenders/', '', 'guides/'];
 
 let failures = 0;
 function check(cond, msg) { if (cond) console.log('  ok  ' + msg); else { failures++; console.log('  FAIL ' + msg); } }
