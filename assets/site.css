@@ -150,3 +150,5 @@ details p { margin: 8px 0 0; color: var(--muted); }
 .policy ol, .policy ul { padding-left: 1.3em; }
 .policy li { margin: 4px 0; }
 .footer-policies { flex-basis: 100%; }
+.footer-badges { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.footer-badges img { display: block; max-height: 44px; width: auto !important; }

@@ -1025,11 +1025,19 @@ def head(title, description, path, icon, extra="", connect=""):
 """
 
 
+# Directory badges (Fazier, OpenHunts): home page only, so tool and guide pages make no third-party requests.
+BADGES = """  <div class="footer-badges"><span>Featured on</span>
+    <a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" alt="Launched on Fazier" width="103" height="44" loading="lazy"></a>
+    <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+  </div>
+"""
+
+
 def foot(depth):
     return f"""<footer class="site-footer"><div class="wrap">
   <span>🐼 Pandapi Tools: free tools that run in your browser. Nothing you use here is uploaded or stored.</span>
   <span><a href="{depth}guides/">Guides</a> · <a href="https://apify.com/blueberry_rainstorm">Pandapi data APIs</a></span>
-  <nav class="footer-policies" aria-label="Policies">{' · '.join(f'<a href="{depth}{slug}/">{E(label)}</a>' for slug, label in policy_pages.FOOTER)}</nav>
+{BADGES if depth == "" else ""}  <nav class="footer-policies" aria-label="Policies">{' · '.join(f'<a href="{depth}{slug}/">{E(label)}</a>' for slug, label in policy_pages.FOOTER)}</nav>
 </div></footer>
 </body>
 </html>
