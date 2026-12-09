@@ -1933,3 +1933,144 @@ page(
     related=["see-what-apps-a-shopify-store-uses", "koala-inspector-alternative", "shopify-competitor-price-tracker"],
     free_tools=[],
 )
+
+# Tutorial: see a Shopify store's sales (Marketing tutorials 2026-12-07; engine shopify-products-price-monitor, Black Friday runs AjuzoIwqz4ND0DFe5 / eHxVRcjll7YmXybW7) ---
+S = "see-shopify-store-sales"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-07", updated_text="7 December 2026",
+    title="How to See Another Shopify Store's Sales, for Free (2026)",
+    h1="How to see another Shopify store's sales, for free",
+    description="No one outside can see a Shopify store's real sales. Here are the free signals that show what sells (best sellers, sell-outs, launches) and what Black Friday showed on 6 brands.",
+    lede="Short answer: you can't see another Shopify store's real sales or revenue. Shopify doesn't publish them, and the spy tools that show a number are estimating it. What you can see, for free, is what the store itself shows: the order it ranks products by sales, which products and sizes sell out, what it launches and what it discounts. Watched over a few weeks, those tell you what sells. Here is how to read them by hand, where that stops working, and what they showed on six big brands over Black Friday.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>Real sales numbers:</b> not possible from outside. Only the store owner sees them in Shopify.</li>
+<li><b>Sales estimates:</b> spy tools (Koala Inspector, PPSPY, ShopHunter) show revenue and order guesses from their own models. Useful to compare stores, not as real numbers.</li>
+<li><b>What sells, for free:</b> the store's own best-seller order, plus sell-outs, restocks and launches watched over time.</li>
+</ul>
+
+<h2>The free signals you can read yourself</h2>
+{steps([
+    '<b>Best sellers.</b> Add <code>/collections/all?sort_by=best-selling</code> to the store\'s address. Shopify sorts the products by the store\'s own sales, so the top of that list is what sells most. It\'s a rank, not a count. See <a href="../shopify-store-best-sellers/">how to read a store\'s best sellers</a>.',
+    "<b>Sell-outs.</b> Open a product and look at which sizes or colors can't be added to the cart. A size that was there last week and is gone today sold out, or was pulled. Write down 10 products in a spreadsheet and check them weekly.",
+    "<b>Launches.</b> Add <code>/collections/all?sort_by=created-descending</code> to see the newest products first. A store that launches often and keeps the products up is usually selling them.",
+    "<b>Reviews.</b> Note the review count on the store's best products each week. Review counts grow with orders, with a lag.",
+])}
+<p><b>Where it stops working:</b> it's all by hand, one store at a time, and a snapshot only tells you something when you compare it with last week. Most people give up after two weeks. Some stores also hide the best-seller order or build it in the browser in a different order.</p>
+
+<h2>What sell-outs showed over Black Friday</h2>
+<p>We watched six big Shopify brands from 25 November to Black Friday, 27 November 2026, about 250 products per store, and counted the products that ran out of at least one size or color in those two days:</p>
+{table(["Store", "Products that sold out (some or all sizes)", "Of those, on a new discount", "Products with a new price cut"], [
+    ["Rothy's", "47", "7", "18"],
+    ["SKIMS", "33", "0", "0"],
+    ["Allbirds", "29", "0", "0"],
+    ["Tentree", "15", "8", "135"],
+    ["ColourPop", "2", "0", "0"],
+    ["Kylie Cosmetics", "0", "0", "16 (median 30% off)"],
+])}
+<p>SKIMS and Allbirds ran out of dozens of products without cutting a single price in those two days, while Tentree cut 135 prices and sold out of 15. Sell-outs say more about demand than discounts do. A product can also go out of stock because the store stopped selling it, so read sell-outs as a signal, not a sales count.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (apparel) and eHxVRcjll7YmXybW7 (beauty) of our Competitor Price Monitor, 27 Nov 2026, compared with the same stores on 25 Nov. Public product pages only.</p>
+
+<h2>The free no-code way: a daily email of sell-outs, restocks and best sellers</h2>
+<p>Our monitor does the weekly spreadsheet for you, every morning. It emails you only what changed in the stores you watch: products and sizes that sold out or came back, price cuts and increases, new products, and products that climbed into the top 10 best sellers.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Replace the example with the stores you watch, one link per line, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>. The first report lists each store's products, prices, sold-out items and best sellers.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Daily</b>, and add your task. From the next day you get an email only when something changes. You can also send it to Slack or Google Sheets from the task's <b>Integrations</b> tab.",
+])}
+<p><b>What it costs:</b> about $0.30 a month for 3 stores of 100 products checked daily. Unchanged products cost nothing. Apify's free plan gives $5 of credit every month, so a small watch list stays free.</p>
+
+<h2>Want to see a report first?</h2>
+<p>Send us up to 3 competitor store links and we'll run a free report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Shopify%20sales%20signals&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>. For a one-off look at a store's catalog, try the free <a href="../shopify-store-analyzer/">Shopify Store Analyzer</a>.</p>
+
+<h2>The options compared</h2>
+{table(["", "By hand", "Koala Inspector", "PPSPY", "ShopHunter", "Pandapi daily email"], [
+    ["Price", "Free", "Free plan; Premium $22 a month", "$39 to $299 a month (third-party listing)", "$50 to $500 a month (third-party listings)", "About $0.30 a month for 3 stores, inside Apify's free credit"],
+    ["Revenue and order numbers", "No", "Estimates (Premium)", "Estimates", "Estimates", "No: we don't guess sales"],
+    ["Best-seller order", "Yes, one store at a time", "Yes", "Yes", "Yes", "Yes, top 10 with changes"],
+    ["Sell-outs and restocks over time", "If you keep a spreadsheet", "Store tracking on Premium", "On paid plans", "On paid plans", "Yes, every morning"],
+    ["Price changes", "If you keep a spreadsheet", "Yes", "Yes", "Yes", "Yes"],
+    ["Find new stores and winning products", "No", "Yes", "Yes", "Yes", "No: you bring the stores"],
+])}
+<p>If you hunt for winning products across all of Shopify and want revenue estimates, the spy tools are built for that. If you know your competitors and want to see what sells in their stores week by week, the free signals plus a daily email cost almost nothing.</p>
+
+<div class="card"><p><b>For developers:</b> the same monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Competitor Price Monitor')}): change rows have <code>changeType</code> (outOfStock, backInStock, priceDrop, new...) and <code>bestSellerRank</code>, with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Koala Inspector pricing", "https://www.koalainspector.com/pricing"), ("PPSPY pricing (ProductLair)", "https://productlair.com/ppspy-pricing"), ("ShopHunter (Tekpon)", "https://tekpon.com/software/shophunter/reviews/"), ("Apify pricing", "https://apify.com/pricing"), checked="7 December 2026")}
+""",
+    faq=[
+        ("Can you see how much another Shopify store sells?", "Not the real numbers. Only the store owner sees sales in Shopify. Spy tools show estimates from their own models. For free, you can see the store's best-seller order and watch its sell-outs, restocks and launches."),
+        ("How do I see a Shopify store's best sellers?", "Add /collections/all?sort_by=best-selling to the store's address. Shopify sorts the products by the store's own sales. Some stores hide or reorder the list."),
+        ("Are Shopify sales estimate tools accurate?", "They are estimates. They are useful to compare two stores, but don't treat them as real revenue."),
+        ("Can I get an alert when a competitor's product sells out?", "Yes. A daily monitor on Apify emails you when products or sizes sell out or come back, with price changes and new products. 3 stores cost about $0.30 a month, inside Apify's free $5 monthly credit."),
+    ],
+    related=["shopify-store-best-sellers", "koala-inspector-alternative", "track-competitor-prices-shopify-free"],
+    free_tools=[],
+)
+
+# Wappalyzer alternative (Daily distribution 2026-12-08; engine website-tech-stack-detector, run C0NCtZwaGetCvOBvt) ---
+S = "wappalyzer-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/C4nNVbiPYXIUGErnG"
+page(
+    slug=S, tool="website-tech-stack-detector", published="2026-12-08", updated_text="8 December 2026",
+    title="Wappalyzer Alternative for Shopify Apps and Store Lists (2026)",
+    h1="Wappalyzer alternative: check a whole list of Shopify stores, and hear when one switches apps",
+    description="Wappalyzer's extension is great for one site at a time. To check a list of Shopify stores every week and hear when one adds or drops an app, a scheduled report costs cents.",
+    lede="Wappalyzer is the easiest way to see what one website is built with: install the extension, open the site, click the icon. It gets harder when you want the same answer for 200 Shopify stores every week, or want to know the day a store drops your competitor's app. Wappalyzer's free plan gives 50 lookups a month and its Pro plan is $250 a month. Here is what each option does, what it costs, and what a weekly report found on three real stores.",
+    body=f"""
+<h2>What Wappalyzer does well</h2>
+<p>The Wappalyzer browser extension shows a site's technologies in one click: its platform, analytics, payments, email tools and many more. It's the quickest check there is for a single site. Its website lookups are free up to <b>50 a month</b>, and the paid plans add bulk lookups, lead lists, alerts and an API, starting with <b>Pro at $250 a month</b>.</p>
+
+<h2>Where it gets hard for Shopify work</h2>
+<ul>
+<li><b>Small Shopify apps:</b> Wappalyzer names the big ones, but many smaller apps are missing because it matches a fixed list of technologies.</li>
+<li><b>Lists:</b> checking 200 stores one by one in the extension takes hours; bulk lookups are on paid plans.</li>
+<li><b>Changes:</b> the extension shows today. To know when a store adds or drops an app, you have to check again and compare.</li>
+</ul>
+
+<h2>The cheap way: a weekly report for your own list</h2>
+<p>Our report reads each store the way a visitor's browser does, home page plus one product page, and names the Shopify apps it finds by their own files, including small ones, plus the theme. Put the apps you care about on a watch list and schedule it weekly: you get an email only when a store adds or drops one of them. Here is what it found on three stores:</p>
+{table(["Store", "Theme", "Review app", "Other Shopify apps seen"], [
+    ["beardbrand.com", "Split", "Judge.me", "Growi, Sections.design"],
+    ["tentree.com", "Shopify Theme Lab", "Okendo, Yotpo Reviews", "PushOwl, a custom cart app"],
+    ["thesill.com", "Horizon", "Stamped", "Swym Wishlist Plus, Monk Free Gift With Purchase, Giftnote, Powerful Form Builder"],
+])}
+<p class="sources">Source: Apify run C0NCtZwaGetCvOBvt of our Website Tech Stack Detector, 2 December 2026 (3 stores, cost under $0.01). It found 26 to 37 technologies per store.</p>
+
+<h2>Wappalyzer vs the other options</h2>
+{table(["", "Wappalyzer", "Page source", "BuiltWith", "Pandapi weekly report"], [
+    ["Price", "Extension free; 50 free lookups a month; Pro $250 a month", "Free", "Free single lookups; from $295 a month", "$1.50 per 1,000 stores using a watched app; a few cents a month for 200 stores"],
+    ["One site, right now", "Yes, one click", "Yes, 5 minutes", "Yes", "Yes, but slower than the extension"],
+    ["Small Shopify apps by name", "Some", "If you know what to search for", "Many", "Every app it can see, by its own files"],
+    ["A list of sites at once", "Paid plans", "No", "Paid plans", "Yes, paste a list"],
+    ["Email when a site adds or drops a tool", "Paid plans", "No", "Usage alerts", "Yes, weekly, only the changes"],
+    ["Lead lists of every site using a tool", "Paid plans", "No", "Yes", "No: you bring the list"],
+])}
+<p>For a quick look at one site, keep the Wappalyzer extension. For lead lists across the whole web, Wappalyzer's paid plans or BuiltWith do that. For your own list of Shopify stores, checked every week, the report costs almost nothing.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Paste your stores, one per line (a domain like beardbrand.com is enough). Under <b>Only these technologies</b>, list the apps you care about. Type your email in <b>Email me the report at</b> and click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Weekly</b> and add your task. From then on you get an email only when a store adds or removes a watched app.",
+])}
+<p><b>What it costs:</b> $1.50 per 1,000 stores that use one of your watched apps. Stores using none of them, unchanged stores and blocked sites are free. Apify's free plan gives $5 of credit every month, so a weekly watch on a few hundred stores stays free.</p>
+
+<h2>Want to see a report first?</h2>
+<p>Send us up to 20 store links and the apps you want to watch, and we'll run a free report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20tech%20stack&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>. For a step-by-step on doing it by hand, see <a href="../see-what-apps-a-shopify-store-uses/">how to see what apps a Shopify store uses</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same detector is an API on Apify ({a('website-tech-stack-detector', S, 'Website Tech Stack Detector')}): rows include <code>shopifyApps</code>, <code>shopifyThemeName</code> and 7,700 technologies by category, with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Wappalyzer pricing", "https://www.wappalyzer.com/pricing/"), ("BuiltWith plans", "https://builtwith.com/plans"), ("Apify pricing", "https://apify.com/pricing"), checked="4 to 8 December 2026")}
+""",
+    faq=[
+        ("Is there a free alternative to Wappalyzer?", "For one site at a time, Wappalyzer's own extension is free, and so is reading the page source. For a list of sites checked every week with change alerts, a scheduled report on Apify costs a few cents a month."),
+        ("How much does Wappalyzer cost?", "The extension is free and website lookups are free up to 50 a month. Paid plans start with Pro at $250 a month, checked December 2026."),
+        ("Does Wappalyzer detect Shopify apps?", "It detects Shopify and many popular apps. Smaller apps are often missing because it matches a fixed list of technologies."),
+        ("Can I get told when a store adds or removes an app?", "Yes. Put the apps on a watch list and schedule a weekly run; you get an email only when a store adds or drops one of them."),
+    ],
+    related=["builtwith-alternative", "see-what-apps-a-shopify-store-uses", "koala-inspector-alternative"],
+    free_tools=[],
+)

@@ -5,9 +5,12 @@ import * as ted from './sources/ted.js';
 import { fts, cf } from './sources/uk.js';
 import * as canadabuys from './sources/canadabuys.js';
 import * as worldbank from './sources/worldbank.js';
+import * as grants from './sources/grants.js';
 
-export const SOURCES = { sam, ted, 'uk-fts': fts, 'uk-cf': cf, canadabuys, worldbank };
-export const CODE_SCHEME = { sam: 'NAICS', ted: 'CPV', 'uk-fts': 'CPV', 'uk-cf': 'CPV', canadabuys: 'UNSPSC', worldbank: null };
+export const SOURCES = { sam, ted, 'uk-fts': fts, 'uk-cf': cf, canadabuys, worldbank, grants };
+export const CODE_SCHEME = { sam: 'NAICS', ted: 'CPV', 'uk-fts': 'CPV', 'uk-cf': 'CPV', canadabuys: 'UNSPSC', worldbank: null, grants: null };
+// An empty source list means every procurement portal. Grants.gov is a grant feed, so only when picked.
+export const DEFAULT_SOURCES = ['sam', 'ted', 'uk-fts', 'uk-cf', 'canadabuys', 'worldbank'];
 export const NOTICE_TYPES = ['tender', 'pre-notice', 'award', 'other'];
 
 // Buyer contacts (official procurement contact points printed in each notice). Owner signed off 2026-11-13
@@ -44,7 +47,7 @@ export function buildContext(input = {}, now = new Date()) {
     const naics = arr(input.naicsCodes).map((c) => codePrefix(c, 'NAICS')).filter(Boolean);
     const unspsc = arr(input.unspscCodes).map((c) => codePrefix(c, 'UNSPSC')).filter(Boolean);
 
-    const chosen = (sources.length ? sources : Object.keys(SOURCES)).filter((s) => SOURCES[s]);
+    const chosen = (sources.length ? sources : DEFAULT_SOURCES).filter((s) => SOURCES[s]);
     const skipped = {};
     const codeSchemes = new Set([cpv.length && 'CPV', naics.length && 'NAICS', unspsc.length && 'UNSPSC'].filter(Boolean));
     const active = chosen.filter((s) => {
@@ -52,9 +55,12 @@ export function buildContext(input = {}, now = new Date()) {
         if (countries.length && cov && !cov.some((c) => countries.includes(c))) { skipped[s] = `covers ${cov.join('/')} only, not ${countries.join(', ')}`; return false; }
         if (codeSchemes.size && !codeSchemes.has(CODE_SCHEME[s])) { skipped[s] = `has no ${[...codeSchemes].join('/')} codes (uses ${CODE_SCHEME[s] || 'no codes'})`; return false; }
         if (s === 'canadabuys' && ![...noticeTypes].some((t) => t !== 'award')) { skipped[s] = 'award notices are not in the CanadaBuys open-tender feed'; return false; }
+        if (s === 'grants' && !noticeTypes.has('tender') && !noticeTypes.has('pre-notice')) { skipped[s] = 'Grants.gov has open grants and forecasts only (pick "tender" or "pre-notice")'; return false; }
         return true;
     });
 
+    const grantEligibility = arr(input.grantEligibility).map((g) => g.toLowerCase());
+    for (const g of grantEligibility) if (!grants.ELIGIBILITY[g]) errors.push(`Unknown grant applicant type "${g}". Use: ${Object.keys(grants.ELIGIBILITY).join(', ')}.`);
     const minDaysLeft = input.minDaysLeft === undefined ? 0 : (input.minDaysLeft === null || input.minDaysLeft === '' ? null : Number(input.minDaysLeft));
     return {
         errors,
@@ -62,6 +68,7 @@ export function buildContext(input = {}, now = new Date()) {
         skipped,
         noticeTypes,
         countries,
+        grantEligibility,
         keywords,
         matchers: keywordMatchers(keywords),
         excludeMatchers: keywordMatchers(arr(input.excludeKeywords)),

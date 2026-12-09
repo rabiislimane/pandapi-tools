@@ -44,6 +44,8 @@ META = {
     "koala-inspector-alternative": "Koala Inspector's free plan gives 15 tokens a month. See any Shopify store's products, discounts, sell-outs and launches free, with no extension.",
     "see-what-apps-a-shopify-store-uses": "See which apps and theme any Shopify store uses for free: the page source, free extensions, and a weekly report for a list of stores.",
     "builtwith-alternative": "BuiltWith paid plans start at $295 a month. Look up one site free, or watch your own list of Shopify stores for apps and themes for cents a month.",
+    "wappalyzer-alternative": "Wappalyzer is great for one site. To check a list of Shopify stores weekly and hear when one adds or drops an app, a report costs cents.",
+    "see-shopify-store-sales": "No one outside sees a Shopify store's real sales. The free signals that show what sells: best sellers, sell-outs and launches, with Black Friday data.",
     "appfollow-alternative": "Need app reviews in a spreadsheet, not a review inbox? AppFollow vs pay-per-review APIs for App Store and Google Play.",
     "google-play-scraper-alternative": "google-play-scraper vs hosted Google Play review scrapers: maintenance, languages, monitoring, and Apify options by users and price.",
     "sam-gov-api-alternative": "SAM.gov's API allows 10 requests a day without a role. Alternatives for contract opportunities, including one feed with EU, UK and Canada.",
