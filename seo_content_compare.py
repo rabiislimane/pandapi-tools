@@ -2153,3 +2153,146 @@ page(
     related=["see-shopify-store-sales", "track-competitor-prices-shopify-free", "shopify-store-best-sellers"],
     free_tools=[],
 )
+
+# AdBeat alternative (Daily distribution 2026-12-09; engine google-ads-transparency-scraper, run Fj3NmqYWFuM7Mem0e) ---
+S = "adbeat-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/6Xf915hfsjdfEU7BO"
+page(
+    slug=S, tool="google-ads-transparency-scraper", published="2026-12-09", updated_text="9 December 2026",
+    title="AdBeat Alternative: Competitor Google Ad Alerts for Cents (2026)",
+    h1="AdBeat alternative: see every Google ad a competitor runs, and get an email when they launch a new one",
+    description="AdBeat's paid plans start at $249 a month for display and native ad research. If you only need a competitor's Google ads and an email when new ones start, it costs cents.",
+    lede="AdBeat is built for media buyers who research display and native ads across 150+ ad networks: who advertises where, which landing pages they send traffic to, and which creatives keep running. Its paid plans start at $249 a month. If the question you actually ask is smaller, \"what Google ads is this competitor running, and tell me when they start a new one\", Google already publishes the answer in its Ads Transparency Center. A weekly email on top of it costs a few cents a month.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You want a competitor's Google ads</b> (Search, YouTube, display, Shopping, Maps and Play), with the ad itself and the dates it ran, and a weekly email when they start new ones: about <b>$0.40 for a first look at 3 competitors, then a few cents a month</b>.</li>
+<li><b>You buy display or native traffic</b> (Taboola, Outbrain, programmatic) and want to see which networks, publishers and landing pages competitors use: AdBeat is built for that, and we don't cover those networks.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "AdBeat", "Pandapi competitor ad alerts"], [
+    ["Price", "Basic free; Standard $249 a month; Advanced $399 a month; Enterprise on request", "<b>$1.20 per 1,000 ads</b>: about $0.40 for a first look at 3 competitors, then a few cents a month"],
+    ["Networks", "150+ display networks, DSPs and exchanges, plus 31 native networks, including Google Display and YouTube", "Google only: Search, YouTube, display, Shopping, Maps and Play"],
+    ["Where the data comes from", "AdBeat's own monitoring of ad networks", "Google's Ads Transparency Center (Google's own record of every ad)"],
+    ["Email when a competitor starts new ads", "5 alerts on Standard, 10 on Advanced (competitor new-ad alerts on Advanced)", "Yes, for every competitor you list, weekly or daily, by email or Slack"],
+    ["Publishers, landing pages, estimated spend", "Yes", "No"],
+    ["Free trial", "No trial for paid plans; 30-day satisfaction guarantee", "Apify's free plan includes $5 of credit every month, no card"],
+])}
+
+<h2>A real example</h2>
+<p>On 26 November 2026 we ran the alert on <b>allbirds.com</b>, limited to 8 ads for the demo (Google lists several hundred for Allbirds). The email's first line: <b>"8 ads from 1 competitor, 1 started in the last 30 days."</b></p>
+{table(["Ad", "Format", "First shown", "Last shown"], [
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR06808320902795624449">Allbirds: Comfortable, Sustainable Shoes &amp; Apparel</a> (the new one)', "Text (Search)", "12 Nov 2026", "26 Nov 2026"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR01031185956591370241">Video ad</a>', "Video (YouTube)", "20 Oct 2026", "26 Nov 2026"],
+    ['<a href="https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR06883584947618054145">Image ad</a>', "Image", "17 Sep 2026", "26 Nov 2026"],
+])}
+<p>Each row links to the ad on Google, so you see the creative itself. On a weekly schedule, the next emails list only the ads that started or stopped.</p>
+<p class="sources">Source: Apify run Fj3NmqYWFuM7Mem0e, dataset 1SWv069UJqBwhTQ84, 26 Nov 2026. Nothing here is made up.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Type your competitors' websites (for example <code>competitor.com</code>), one per line, and your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, then <b>Weekly</b>, and add your task. Every week you get only the new and stopped ads.",
+])}
+
+<h2>Want to see your own competitors first?</h2>
+<p>Send us up to 3 competitor websites and we'll run a free sample report for you: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20Google%20ads&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>Where AdBeat is the better choice</h2>
+<ul><li>You buy native or programmatic traffic and need to see competitors on Taboola, Outbrain and other networks.</li><li>You want the publishers and landing pages behind each campaign, and estimated spend.</li><li>You research a whole market, not a short list of competitors.</li></ul>
+<p>The free way, for one competitor once: AdBeat's free Basic plan, or <a href="https://adstransparency.google.com/">Google's Ads Transparency Center</a> (type the company's name and scroll). Neither emails you when a new ad starts, which is what the alert above adds.</p>
+
+<div class="card"><p><b>For developers:</b> the same tracker is an API on Apify ({a('google-ads-transparency-scraper', S, 'Competitor Google Ads Tracker')}), with webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("AdBeat pricing", "https://www.adbeat.com/pricing"), ("Google Ads Transparency Center", "https://adstransparency.google.com/"), ("Apify pricing", "https://apify.com/pricing"), checked="9 December 2026")}
+""",
+    faq=[
+        ("Is there a free alternative to AdBeat?", "AdBeat's own Basic plan is free. For a competitor's Google ads, Google's Ads Transparency Center is free to browse, and a weekly email with only the new ads costs a few cents a month inside Apify's free $5 monthly credit."),
+        ("How much does AdBeat cost?", "AdBeat lists Standard at $249 a month and Advanced at $399 a month, with Enterprise on request and a free Basic plan, checked 9 December 2026. Paid plans have no free trial."),
+        ("Does this show native ads on Taboola or Outbrain?", "No. It covers Google only: Search, YouTube, display, Shopping, Maps and Play, from Google's Ads Transparency Center."),
+        ("Can I get an email when a competitor launches a new ad?", "Yes. Schedule the task weekly or daily and each email lists only the ads that started or stopped since the last run."),
+    ],
+    related=["spyfu-alternative", "see-competitors-google-ads", "competitor-google-ads-spend"],
+    free_tools=[],
+)
+
+# Cleaning contracts tutorial (Tutorials run Wed 2026-12-09; engine public-tenders-feed, run tCI0CK1zETMrYcKM0) ---
+S = "find-government-cleaning-contracts"
+_TASK = "https://console.apify.com/create-task-from-example/vL3c6D3WuwjOmD4PU"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-09", updated_text="9 December 2026",
+    title="How to Find Government Cleaning Contracts to Bid On, for Free (2026)",
+    h1="How to find government cleaning contracts to bid on, for free",
+    description="Where government cleaning and janitorial contracts are posted, the free saved searches on each portal, and how to get all of them in one morning email for about $0.33 a month.",
+    lede="Governments buy cleaning all the time: office cleaning, janitorial services, window cleaning, floor care. Every contract is posted on a public portal, for free, and each portal will email you new ones if you save a search. The catch is that there are several portals, each with its own codes and its own emails. Here is where to look, the free setup on each one, and what one week of real cleaning tenders looked like.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>US federal:</b> search SAM.gov for NAICS code <b>561720</b> (Janitorial Services) and turn on Notify. Free.</li>
+<li><b>UK, EU and Canada:</b> Find a Tender and Contracts Finder (UK), TED (EU) and CanadaBuys each have free saved-search emails. Search for CPV code <b>90910000</b> (cleaning services).</li>
+<li><b>All of them in one email:</b> a daily alert on the word "cleaning" (or "janitorial") across all these portals costs about <b>$0.33 a month</b>, inside Apify's free $5 monthly credit.</li>
+</ul>
+
+<h2>What one week looked like</h2>
+<p>From 25 November to 1 December 2026, an alert on cleaning and janitorial keywords found <b>38 new tenders</b>: 15 in the US, 7 in the UK, 5 in Germany and the rest across 9 more countries. 5 of them closed within 7 days, so a weekly check would have missed them. A few of them:</p>
+{table(["Tender", "Buyer", "Where", "Deadline", "Value"], [
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/111897-2026">Cleaning Services for Milton Keynes City Council</a>', "Milton Keynes City Council", "UK · Find a Tender", "15 Dec 2026", "about $5,874,999"],
+    ['<a href="https://sam.gov/opp/74b44d88c9fc4c8fb34d49dbfe52e40f/view">Non-personal janitorial services for NWS Louisville, KY</a>', "NOAA, Dept of Commerce", "US · SAM.gov", "10 Dec 2026", "not published"],
+    ['<a href="https://sam.gov/opp/bea5c47dc93547f5a410da2609424d49/view">Janitorial Services for the Hastings WFO</a>', "NOAA, Dept of Commerce", "US · SAM.gov", "14 Dec 2026", "not published"],
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-26-23007556">Janitorial Services for Saskatoon</a>', "National Research Council of Canada", "Canada · CanadaBuys", "21 Dec 2026", "not published"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/838990-2026">Daily office cleaning and window cleaning</a> (title in French)', "ONEM", "Belgium · TED", "23 Dec 2026", "about $327,210"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/839131-2026">Building cleaning services, EU-wide open procedure</a> (title in German)', "Bundesanstalt für Immobilienaufgaben", "Germany · TED", "14 Dec 2026", "not published"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/838124-2026">Window cleaning for Lund University</a> (title in Swedish)', "Lunds universitet", "Sweden · TED", "24 Jan 2027", "about $974,187"],
+])}
+<p>The full list of 38 is on our <a href="../samples/janitorial-cleaning-government-tenders/">sample report page</a>.</p>
+<p class="sources">Source: Apify run tCI0CK1zETMrYcKM0, dataset vJk7GuZdk3TFQDKkH, 1 Dec 2026. Foreign titles are shown in English here; the alert gives the original title.</p>
+
+<h2>The free way: a saved search on each portal</h2>
+{steps([
+    '<b>US federal:</b> sign in to <a href="https://sam.gov/">SAM.gov</a> (free Login.gov account), open <b>Contract Opportunities</b>, filter by NAICS <b>561720</b> and your state, then save the search and turn on <b>Notify</b>.',
+    '<b>UK:</b> on <a href="https://www.find-tender.service.gov.uk/">Find a Tender</a> and <a href="https://www.contractsfinder.service.gov.uk/">Contracts Finder</a>, search "cleaning", save the search and choose email alerts. Smaller UK contracts are often only on Contracts Finder.',
+    '<b>EU:</b> on <a href="https://ted.europa.eu/">TED</a>, search CPV <b>90910000</b> and your countries, then save the search with a notification.',
+    '<b>Canada:</b> on <a href="https://canadabuys.canada.ca/">CanadaBuys</a>, search "janitorial", save the search and turn on email notifications.',
+])}
+<p><b>Where it breaks:</b> four or five accounts and four or five emails, each in its own format. Titles in Europe come in the local language, so a search for "cleaning" misses <i>Gebäudereinigung</i> or <i>nettoyage</i> unless you use the CPV code. And the same tender can arrive twice from two portals.</p>
+<p><b>Not covered by any of these:</b> US state, city and school district bids. Those are on each state's own portal; paid bid services collect them.</p>
+
+<h2>The free no-code way: one morning email for all of them</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made cleaning task</a> and create a free Apify account (Google sign-in works, no card).',
+    "The keywords are already set to janitorial, custodial and office cleaning. Add or remove words, and pick the countries you bid in. Type your email in <b>Email me the report at</b> and click <b>Save &amp; Start</b>.",
+    "A minute later the first list is in your inbox, soonest deadline first, with buyer, value and a link to the official notice.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. From then on each email has only the tenders you haven't seen.",
+])}
+<p><b>What it costs:</b> $2 per 1,000 tenders returned, and nothing for tenders filtered out or already sent. At the rate above (38 a week) that's about <b>$0.33 a month</b>. Apify's free plan gives $5 of credit every month, so it runs free. Full details on the <a href="../government-tender-alerts/">government tender alerts</a> page.</p>
+
+<h2>Want to see your own list first?</h2>
+<p>Send us your keywords and the countries or states you work in, and we'll run a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Cleaning%20tenders&amp;labels=sample-report">short request form</a> or message <a href="https://x.com/PandapiDev">@PandapiDev on X</a>.</p>
+
+<h2>The options compared</h2>
+{table(["", "Portal saved searches", "US bid alert services", "GovSpend, GovWin", "Pandapi tender alerts"], [
+    ["Price", "Free", "About $49 to $199 a month", "Custom quote (GovWin about $5,000 a year and up)", "<b>about $0.33 a month</b> for cleaning tenders"],
+    ["US federal (SAM.gov)", "Yes", "Yes", "Yes", "Yes"],
+    ["US state, city and school bids", "Each state's own portal", "Yes", "Yes", "No"],
+    ["EU, UK, Canada, World Bank", "One portal at a time", "No", "No", "Yes, in one list"],
+    ["One email, no duplicates", "No", "Yes", "Yes", "Yes"],
+    ["Contract history, buyer intelligence", "No", "Some", "Yes", "No"],
+])}
+<p>If most of your work is US state and local cleaning contracts, a bid service or GovSpend covers those portals and we don't. For federal, UK, EU and Canadian cleaning work, the daily alert costs almost nothing.</p>
+
+<div class="card"><p><b>For developers:</b> the same feed is an API on Apify ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with CPV and NAICS filters, webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("SAM.gov", "https://sam.gov/"), ("Find a Tender", "https://www.find-tender.service.gov.uk/"), ("TED", "https://ted.europa.eu/"), ("CanadaBuys", "https://canadabuys.canada.ca/"), ("Apify pricing", "https://apify.com/pricing"), checked="9 December 2026")}
+""",
+    faq=[
+        ("How do I find cleaning contracts to bid on for free?", "Save a search on each government portal: SAM.gov with NAICS 561720 in the US, Find a Tender and Contracts Finder in the UK, TED with CPV 90910000 in the EU and CanadaBuys in Canada. Each one emails you new matches for free."),
+        ("What is the NAICS code for janitorial services?", "561720 (Janitorial Services). Window cleaning and floor care contracts are usually posted under the same code on SAM.gov."),
+        ("What is the CPV code for cleaning services?", "90910000 (Cleaning services). Building cleaning is 90911200 and window cleaning 90911300."),
+        ("Can I get cleaning tenders from several countries in one email?", "Yes. A daily alert covering SAM.gov, TED, the UK portals, CanadaBuys and the World Bank puts them in one list. For cleaning keywords it costs about $0.33 a month, inside Apify's free $5 monthly credit."),
+        ("Does this include US state and local cleaning bids?", "No. In the US it covers federal notices from SAM.gov. State, city and school district bids are on each state's own portal."),
+    ],
+    related=["sam-gov-email-alerts", "govwin-alternative", "government-tenders-api"],
+    free_tools=[],
+)

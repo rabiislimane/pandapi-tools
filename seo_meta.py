@@ -45,6 +45,8 @@ META = {
     "see-what-apps-a-shopify-store-uses": "See which apps and theme any Shopify store uses for free: the page source, free extensions, and a weekly report for a list of stores.",
     "builtwith-alternative": "BuiltWith paid plans start at $295 a month. Look up one site free, or watch your own list of Shopify stores for apps and themes for cents a month.",
     "wappalyzer-alternative": "Wappalyzer is great for one site. To check a list of Shopify stores weekly and hear when one adds or drops an app, a report costs cents.",
+    "adbeat-alternative": "AdBeat starts at $249 a month for display and native ad research. To see a competitor's Google ads and get an email when new ones start, pay cents.",
+    "find-government-cleaning-contracts": "Where government cleaning and janitorial contracts are posted, the free saved search on each portal, and one morning email for all of them.",
     "shopify-restock-alerts-free": "Get told when a sold-out product or size comes back at any Shopify store: the free .js check, Notify me buttons, and a daily restock email for cents.",
     "see-shopify-store-sales": "No one outside sees a Shopify store's real sales. The free signals that show what sells: best sellers, sell-outs and launches, with Black Friday data.",
     "appfollow-alternative": "Need app reviews in a spreadsheet, not a review inbox? AppFollow vs pay-per-review APIs for App Store and Google Play.",
