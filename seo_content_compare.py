@@ -2296,3 +2296,287 @@ page(
     related=["sam-gov-email-alerts", "govwin-alternative", "government-tenders-api"],
     free_tools=[],
 )
+
+# GovSpend alternative (Daily distribution 2026-12-10; engine public-tenders-feed, run C0k3XcBWbtfQfCmah) ---
+S = "govspend-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-10", updated_text="10 December 2026",
+    title="GovSpend Alternative: Daily Tender Alerts Under $1 a Month (2026)",
+    h1="GovSpend alternative: new tenders on your keywords every morning, for under $1 a month",
+    description="GovSpend sells US public-sector spend data by quote. If you mainly need new tenders on your keywords from SAM.gov, the EU, the UK and Canada, a daily alert costs under $1 a month.",
+    lede="GovSpend is built for teams that sell to US state, local and education buyers: what agencies buy, what they pay, who holds the contract and when it comes up for renewal. It doesn't publish prices; you book a demo and get a quote. If what you need is simpler, \"email me the new tenders on my keywords every morning\", and you bid on federal, European, UK or Canadian work, a daily alert does that for well under $1 a month.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You sell to US state and local government</b> and need past purchase orders, contract renewal dates and buyer intelligence: GovSpend (or GovWin) is built for that, and we don't cover state and local portals.</li>
+<li><b>You want new tenders on your keywords every morning</b> from SAM.gov, TED (EU), the UK portals, CanadaBuys and the World Bank: a daily alert costs <b>about $0.60 a month</b>. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "GovSpend", "Pandapi tender alerts"], [
+    ["Price", "Not published: demo and quote", "<b>about $0.60 a month</b> for a daily alert that finds about 10 new tenders a day"],
+    ["US state, local and K-12", "Yes, its main strength", "No"],
+    ["US federal", "Yes (through its Fedmine product)", "Yes (SAM.gov)"],
+    ["EU, UK, Canada, World Bank", "No", "Yes, in one list"],
+    ["Past purchase orders, spend, contract renewals", "Yes", "No"],
+    ["Daily email with only new tenders on your keywords", "Ask in the demo", "Yes"],
+    ["Contract and setup", "Sales call, subscription", "None. Apify's free plan includes $5 of credit every month, no card"],
+])}
+
+<h2>A real example</h2>
+<p>An alert on cybersecurity keywords, run on 25 November 2026, found <b>27 new tenders</b> in the US, Europe, Canada and the Middle East, 4 of them closing within 7 days. A few of them:</p>
+{table(["Tender", "Buyer", "Where", "Deadline", "Value"], [
+    ['<a href="https://sam.gov/opp/5ed6173d3e954a7e824b7e2513930985/view">PCI DSS Compliance Validation, Penetration Testing and ASV Vulnerability Scanning</a>', "US Army Contracting Command", "US · SAM.gov", "7 Dec 2026", "not published"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/817289-2026">Provision of Cyber Security Services</a>', "Malta Information Technology Agency", "Malta · TED", "5 Jan 2027", "about $578,462"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/816280-2026">Renewal and support of the Darktrace cybersecurity platform</a>', "Tusla Child and Family Agency", "Ireland · TED", "8 Jan 2027", "about $6,561,000"],
+    ['<a href="https://ted.europa.eu/en/notice/-/detail/810385-2026">Digital cyber forensic system</a> (title in Romanian)', "Direcția Generală de Protecție Internă", "Romania · TED", "4 Jan 2027", "about $157,890"],
+])}
+<p>The full list is on our <a href="../samples/cybersecurity-government-tenders/">sample report page</a>.</p>
+<p class="sources">Source: Apify run C0k3XcBWbtfQfCmah, dataset JGwiRk93bLCYuWRh3, 25 Nov 2026. Foreign titles are shown in English here; the alert gives the original title.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Type your keywords (for example <code>cybersecurity</code> or <code>janitorial</code>), pick the countries you bid in, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each morning's email has only the tenders you haven't seen.",
+])}
+<p><b>What it costs:</b> $2 per 1,000 tenders returned, and nothing for tenders filtered out or already sent. About 10 new tenders a day is about $0.60 a month, inside Apify's free $5 monthly credit.</p>
+
+<h2>Want to see your own list first?</h2>
+<p>Send us your keywords and the countries you work in, and we'll run a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">short request form</a> or message us through the <a href="../government-tender-alerts/">tender alerts page</a>.</p>
+
+<h2>Where GovSpend is the better choice</h2>
+<ul><li>Most of your buyers are US states, cities, counties or school districts.</li><li>You plan around contract renewal dates and want to know who holds the current contract and what they charge.</li><li>Your team wants buyer contacts and account intelligence in one platform.</li></ul>
+<p>Free ways to start: <a href="../sam-gov-email-alerts/">SAM.gov's own email alerts</a> for federal work, and each state's procurement portal, most of which offer free bid notifications after you register as a vendor.</p>
+
+<div class="card"><p><b>For developers:</b> the same feed is an API on Apify ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with CPV and NAICS filters, webhooks, n8n and Make integrations and an MCP server for AI agents.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("GovSpend", "https://govspend.com/"), ("SAM.gov", "https://sam.gov/"), ("TED", "https://ted.europa.eu/"), ("Apify pricing", "https://apify.com/pricing"), checked="10 December 2026")}
+""",
+    faq=[
+        ("Is there a cheaper alternative to GovSpend?", "For daily alerts on new tenders, yes: a scheduled alert covering SAM.gov, TED, the UK portals, CanadaBuys and the World Bank costs about $0.60 a month, inside Apify's free $5 monthly credit. For US state and local spend data and contract renewals, GovSpend and GovWin are still the tools to compare."),
+        ("How much does GovSpend cost?", "GovSpend doesn't publish prices on its website. You book a demo and get a quote, checked 10 December 2026."),
+        ("Does this include US state and local bids?", "No. In the US it covers federal notices from SAM.gov. State, city and school district bids are on each state's own portal."),
+        ("Can I filter by NAICS or CPV code?", "Yes: NAICS codes for SAM.gov, CPV codes for European tenders, countries, a minimum value and words to exclude."),
+    ],
+    related=["govwin-alternative", "sam-gov-email-alerts", "find-government-cleaning-contracts"],
+    free_tools=[],
+)
+
+# Appbot alternative (Daily distribution 2026-12-11; engine google-play-reviews-scraper, runs t4Q172XGgfgAO4jdc, iVF0rX6o8kr7UA5Kv) ---
+S = "appbot-alternative"
+_GP = "https://console.apify.com/create-task-from-example/Y90LfxPgMSuWchgIf"
+_AS = "https://console.apify.com/create-task-from-example/uHrs9Rjcw3VtIOEUs"
+_SH = "https://console.apify.com/create-task-from-example/NA2oUfvAr1tIuaFQ9"
+page(
+    slug=S, tool="google-play-reviews-scraper", published="2026-12-11", updated_text="11 December 2026",
+    title="Appbot Alternative: App Review Alerts for Cents a Month (2026)",
+    h1="Appbot alternative: new app reviews and reply reminders in your inbox, for cents a month",
+    description="Appbot starts at $49 a month. If you mainly need new App Store, Google Play or Shopify App Store reviews by email, plus a reminder when a bad review has no reply, it costs cents.",
+    lede="Appbot is a review analytics platform for app teams: sentiment, topics, dashboards, replies from one place and integrations with Slack, Zendesk and Teams. Plans start at $49 a month. If what you need is simpler, \"email me every new review of my app and my competitors' apps, and remind me when a bad review still has no reply\", that costs cents a month. It also covers the <b>Shopify App Store</b>, which Appbot doesn't list.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>Your support team answers reviews every day</b> and wants sentiment, topics and dashboards for several people: Appbot is built for that.</li>
+<li><b>You want new reviews by email, a reminder for unanswered 1 to 3 star reviews, and a rating-drop alert</b>, for your apps and your competitors': <b>about $0.20 a month</b> for 5 apps. <a href="../app-review-alerts/">See how it works</a>.</li>
+<li><b>You make a Shopify app:</b> Appbot covers the App Store, Google Play and Microsoft Store, not the Shopify App Store. <a href="../shopify-app-review-alerts/">Shopify App Store review alerts</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "Appbot", "Pandapi review alerts"], [
+    ["Price", "Small $49 a month billed yearly ($59 monthly), Medium $99 ($119), Large from $166 ($219)", "<b>about $0.20 a month</b> for 5 apps with a few new reviews a day"],
+    ["Stores", "App Store, Google Play, Microsoft Store", "App Store, Google Play, <b>Shopify App Store</b>"],
+    ["New reviews by email", "Yes, daily or continuous email reports", "Yes, only reviews you haven't seen"],
+    ["Reminder for bad reviews with no reply", "Not listed", "Yes: 1 to 3 star reviews from the last 30 days still waiting for a reply, oldest first (Google Play, Shopify)"],
+    ["Rating-drop alert", "Ratings history", "Yes: an email when an app's store rating falls (Google Play, Shopify)"],
+    ["Competitor apps", "Yes", "Yes, any public app"],
+    ["Reply from the tool, sentiment, topics, translations", "Yes", "No: you reply in the store console from the link"],
+    ["Users", "1 user on Small, 3 on Medium", "No seats: the email goes to your Apify account address; forward it or post it to Slack"],
+    ["Contract", "14-day trial, then a plan", "None. Apify's free plan includes $5 of credit every month, no card"],
+])}
+
+<h2>A real example</h2>
+<p>A Google Play alert on <b>Todoist</b>, run on 7 December 2026, found one new review and <b>3 low reviews still waiting for a developer reply</b>. This is the email's text:</p>
+{table(["Stars", "Review", "Waiting"], [
+    ["★☆☆☆☆", "\"Requires account. No thanks...\" (25 Nov 2026)", "12 days"],
+    ["★★★☆☆", "\"every time you put Christmas or Xmas into a task it automatically assigns it to December 25th no matter what you do...\" (3 Dec 2026)", "4 days"],
+    ["★☆☆☆☆", "\"Looks nice, but i can't set a due-date for a task to next week, and yet plan it into my day today...\" (6 Dec 2026)", "1 day"],
+])}
+<p>Each line links to the review on Google Play, so you can answer it in one click. The same check on the Shopify App Store, on 6 December 2026, flagged an 11-day-old 3-star review of <b>Loox</b> with no reply. On 11 December the alert saved Todoist's rating (4.60 stars from 309,038 ratings) as the starting point for rating-drop emails.</p>
+<p class="sources">Source: Apify runs t4Q172XGgfgAO4jdc (dataset S6GzhMqIXHNrNc8HB, 7 Dec 2026), iVF0rX6o8kr7UA5Kv (dataset VVWcUUCnpBd5Mcyzs, 6 Dec 2026) and 9bFgRzl7jLKpDCFFK (11 Dec 2026). Reviewer names are not collected.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'Open the ready-made alert for <a href="{_GP}">Google Play</a>, the <a href="{_AS}">App Store</a> or the <a href="{_SH}">Shopify App Store</a>, and create a free Apify account (Google sign-in works, no card).',
+    "Paste your app and your competitors' apps, one per line. Switch on <b>Remind me about unanswered 1-3 star reviews</b>, type your email in <b>Email me the report at</b>, and click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Days with nothing new send no email.",
+])}
+<p><b>What it costs:</b> $0.10 per 1,000 Google Play or Shopify reviews, $0.15 per 1,000 App Store reviews, and a rating row per app per run if you switch it on ($0.001 on the App Store and Google Play, $0.002 on Shopify). Reviews you already got are free. Your app and 4 competitors, daily, with a few new reviews a day, is about $0.20 a month (about $0.35 on Shopify), inside Apify's free $5 monthly credit.</p>
+
+<h2>Want to see your own report first?</h2>
+<p>Send us your app's store link (and a competitor's), and we'll run a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20App%20review%20alerts&amp;labels=sample-report">short request form</a>.</p>
+
+<h2>Where Appbot is the better choice</h2>
+<ul><li>Several people reply to reviews every day and want one shared inbox with auto-replies.</li><li>You want sentiment and topic charts across thousands of reviews, in many languages, with translation.</li><li>You send reviews into Zendesk, Jira or Teams as tickets.</li></ul>
+
+<div class="card"><p><b>For developers:</b> the same alerts are APIs on Apify ({a('google-play-reviews-scraper', S, 'Google Play Reviews Scraper')}, {a('app-store-reviews-scraper', S, 'App Store Reviews Scraper')}, {a('shopify-app-store-reviews', S, 'Shopify App Store Reviews')}), with CSV, Excel and JSON exports, webhooks and only-new-reviews monitoring.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Appbot plans", "https://appbot.co/plans/"), ("Apify pricing", "https://apify.com/pricing"), checked="11 December 2026")}
+""",
+    faq=[
+        ("Is there a cheaper alternative to Appbot?", "For new review emails, reply reminders and rating-drop alerts, yes: about $0.20 a month for 5 apps, inside Apify's free $5 monthly credit. For shared reply inboxes, sentiment and topic analysis, Appbot and AppFollow are the tools to compare."),
+        ("How much does Appbot cost?", "Small is $49 a month billed yearly or $59 monthly, Medium $99 or $119, Large from $166 or $219, Premium from $479 billed yearly, with a 14-day free trial (appbot.co/plans, checked 11 December 2026)."),
+        ("Does Appbot track Shopify App Store reviews?", "Its plans page lists iOS, Google Play and Windows app reviews. Shopify app makers can use our Shopify App Store review alerts instead."),
+        ("Can I reply to reviews from the email?", "Each review links to its page in the store, where you reply from your developer or partner account. The tool itself doesn't post replies."),
+    ],
+    related=["appfollow-alternative", "export-google-play-reviews", "shopify-app-reviews-export"],
+    free_tools=[],
+)
+
+# Tutorial (Fri 2026-12-11): reply to app reviews + unanswered-review reminders. Runs t4Q172XGgfgAO4jdc, iVF0rX6o8kr7UA5Kv ---
+S = "reply-to-app-reviews"
+_GP = "https://console.apify.com/create-task-from-example/Y90LfxPgMSuWchgIf"
+_SH = "https://console.apify.com/create-task-from-example/NA2oUfvAr1tIuaFQ9"
+page(
+    slug=S, tool="google-play-reviews-scraper", published="2026-12-11", updated_text="11 December 2026",
+    title="How to Reply to App Reviews and Never Miss a Bad One (Free, 2026)",
+    h1="How to reply to Google Play, App Store and Shopify app reviews, and never miss a bad one (free)",
+    description="Where to reply to reviews on Google Play, the App Store and the Shopify App Store, what to write, and a free daily reminder for 1 to 3 star reviews that still have no reply.",
+    lede="You reply to Google Play reviews in Play Console, to App Store reviews in App Store Connect, and to Shopify App Store reviews in the Partner Dashboard. The hard part isn't the reply, it's noticing the bad review in time. Below: the steps for each store, what to write, and a free daily email that lists every 1 to 3 star review still waiting for your answer.",
+    body=f"""
+<h2>Where to reply, store by store</h2>
+{table(["Store", "Where", "Good to know"], [
+    ["Google Play", "Play Console: open your app, then <b>Ratings and reviews</b>, then <b>Reviews</b>, and click <b>Reply</b> under the review", "Replies are public and limited to <b>350 characters</b>. Editing a reply doesn't notify the user again"],
+    ["App Store", "App Store Connect: open your app, then <b>Ratings and Reviews</b>, and click <b>Respond</b>", "Needs the Admin or Customer Support role. One response per review, shown within 24 hours. The customer is notified and can update their review"],
+    ["Shopify App Store", "Partner Dashboard: <b>Apps</b>, your app, <b>View and reply to reviews</b> in Latest merchant feedback, then <b>Reply</b>", "Needs the owner or the Manage public listings permission. The merchant gets an email, and another one each time you edit the reply. They can change their stars"],
+])}
+
+<h2>What to write</h2>
+<ul>
+<li><b>Reply within a day or two.</b> On the App Store and the Shopify App Store the reviewer is told about your reply and can update their review, stars included.</li>
+<li><b>Name the problem, then the next step:</b> "Sorry the reminders stopped after the update. We fixed it in version 12.4; if it still happens, write to support@... with your phone model."</li>
+<li><b>Keep it short and plain.</b> Google Play cuts you at 350 characters anyway, and everyone else reading the page skims.</li>
+<li><b>No selling.</b> Shopify's own guidance says the reply isn't the place to promote features or other apps, except to say that a feature an old review asked for now exists.</li>
+<li><b>Come back and edit</b> when you ship the fix (on Shopify, remember each edit emails the merchant).</li>
+</ul>
+
+<h2>The free manual way, and where it breaks</h2>
+<p>Open each console every morning and sort reviews by newest. It works for one app with a few reviews a week. It breaks when you have several apps or stores, when a 2-star review lands on a Friday night and is a week old by the time someone sees it, and when you also want to watch your competitors' reviews, which no console shows.</p>
+
+<h2>The free reminder: every unanswered 1 to 3 star review, by email</h2>
+<p>Our review alerts read the public store pages once a day. With <b>Remind me about unanswered 1-3 star reviews</b> switched on, each email also lists the low reviews from the last 30 days that still have no developer reply, oldest first, with a link to each. A review that has waited 2 days gets its own email, once. This works on <b>Google Play</b> and the <b>Shopify App Store</b>; Apple's public review feed doesn't show developer responses, so for the App Store you get new reviews only.</p>
+
+<h3>A real example</h3>
+<p>The Google Play alert on <b>Todoist</b>, 7 December 2026: one new review, and <b>3 low reviews waiting for a reply</b>.</p>
+{table(["Stars", "Review", "Waiting"], [
+    ["★☆☆☆☆", "\"Requires account. No thanks...\" (25 Nov 2026)", "12 days"],
+    ["★★★☆☆", "\"every time you put Christmas or Xmas into a task it automatically assigns it to December 25th no matter what you do...\" (3 Dec 2026)", "4 days"],
+    ["★☆☆☆☆", "\"Looks nice, but i can't set a due-date for a task to next week, and yet plan it into my day today...\" (6 Dec 2026)", "1 day"],
+])}
+<p>On the Shopify App Store the same check, on 6 December 2026, flagged a 3-star review of <b>Loox</b> that had waited 11 days. It works on competitors' apps too, which tells you which of their unhappy users nobody is talking to.</p>
+<p class="sources">Source: Apify runs t4Q172XGgfgAO4jdc (dataset S6GzhMqIXHNrNc8HB, 7 Dec 2026) and iVF0rX6o8kr7UA5Kv (dataset VVWcUUCnpBd5Mcyzs, 6 Dec 2026). Reviewer names are not collected.</p>
+
+<h3>Set it up in 3 minutes, no code</h3>
+{steps([
+    f'Open the ready-made alert for <a href="{_GP}">Google Play</a> or the <a href="{_SH}">Shopify App Store</a> and create a free Apify account (Google sign-in works, no card).',
+    "Paste your app (and competitors' apps if you like), one per line. Switch on <b>Remind me about unanswered 1-3 star reviews</b>, type your email in <b>Email me the report at</b>, and click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Days with nothing new and nothing overdue send no email. Want it in Slack instead? See the steps on the <a href=\"../app-review-alerts/\">app review alerts page</a>.",
+])}
+<p><b>What it costs:</b> $0.10 per 1,000 new reviews, plus a rating row per app per run if you switch it on ($0.001 on Google Play, $0.002 on Shopify). The reminder check itself is free. Your app and 4 competitors, daily, is about $0.20 a month on Google Play and $0.35 on Shopify, inside Apify's free $5 monthly credit.</p>
+<p>Want to see it on your app first? Send us the store link and we'll run a free sample report: <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20App%20review%20alerts&amp;labels=sample-report">short request form</a>.</p>
+
+<h2>Other ways to get reminded</h2>
+{table(["", "Price", "Reply from the tool", "Unanswered-review reminder"], [
+    ["Checking the consoles yourself", "Free", "Yes", "No"],
+    ["Pandapi review alerts", "About $0.20 a month for 5 apps", "No: links to the console", "Yes (Google Play, Shopify App Store)"],
+    ["Appbot (App Store, Google Play, Microsoft Store)", "From $49 a month billed yearly", "Yes, on Large", "Not listed"],
+    ["AppFollow", "Plans listed at $19 (ASO), $179 and $599 a month", "Yes, with AI replies", "Review inbox"],
+])}
+<p>If several people answer reviews all day, a shared inbox like Appbot or AppFollow is worth paying for. If you just need to know which bad reviews are still waiting, the email is enough. More: <a href="../appbot-alternative/">Appbot alternative</a>, <a href="../appfollow-alternative/">AppFollow alternatives</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the same data is available as APIs on Apify ({a('google-play-reviews-scraper', S, 'Google Play Reviews Scraper')}, {a('shopify-app-store-reviews', S, 'Shopify App Store Reviews')}), with a <code>waitingForReply</code> count in each run's summary, webhooks and n8n and Make integrations.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Google Play Developer API: reply to reviews", "https://developers.google.com/android-publisher/reply-to-reviews"), ("App Store Connect Help: respond to reviews", "https://developer.apple.com/help/app-store-connect/monitor-ratings-and-reviews/respond-to-reviews"), ("Shopify: manage app reviews", "https://shopify.dev/docs/apps/launch/marketing/manage-app-reviews"), ("Shopify Partners blog: reply to reviews", "https://www.shopify.com/partners/blog/reply-to-reviews"), ("Appbot plans", "https://appbot.co/plans/"), checked="11 December 2026")}
+""",
+    faq=[
+        ("How do I reply to Google Play reviews?", "In Play Console, open your app, go to Ratings and reviews, then Reviews, and click Reply under the review. Replies are public and can be up to 350 characters."),
+        ("How do I respond to App Store reviews?", "In App Store Connect, open your app, go to Ratings and Reviews and click Respond. You need the Admin or Customer Support role; the response shows within 24 hours and the customer is notified."),
+        ("How do I reply to Shopify App Store reviews?", "In the Partner Dashboard, open Apps, pick your app and choose View and reply to reviews. The merchant gets an email, and another one each time you edit the reply."),
+        ("Can I get reminded about reviews I haven't answered?", "Yes. A daily alert with Remind me about unanswered 1-3 star reviews lists the low reviews from the last 30 days with no reply, oldest first, for Google Play and the Shopify App Store. It costs cents a month."),
+        ("Can a user change their rating after I reply?", "Yes. On the App Store and the Shopify App Store the reviewer is notified of your reply and can edit their review, stars included. Google Play users can edit their reviews too."),
+    ],
+    related=["export-google-play-reviews", "appfollow-alternative", "shopify-app-reviews-export"],
+    free_tools=[],
+)
+
+# Best free price monitoring software (Daily distribution 2026-12-12; engine shopify-products-price-monitor, runs AjuzoIwqz4ND0DFe5, eHxVRcjll7YmXybW7) ---
+S = "free-price-monitoring-software"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-12", updated_text="12 December 2026",
+    title="Free Competitor Price Monitoring Software: 6 Options Compared (2026)",
+    h1="Free competitor price monitoring software: what the free plans really cover",
+    description="Free plans of Visualping, Distill.io, Pricefy and others compared for watching competitor prices, plus a Google Sheet and a Shopify store monitor that costs cents a month.",
+    lede="Most price monitoring tools have a free plan or a trial, but the free part is small: a few pages, no alerts, or 14 days. Which one fits depends on where your competitors sell and how many products you need to watch. Here is what each free option actually gives you, checked on each tool's own pricing page.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>A few product pages on any site:</b> Visualping's free plan (5 pages) or Distill.io's free browser extension.</li>
+<li><b>Your competitors sell on Shopify or WooCommerce</b> and you want their whole store, not a few pages: a daily store monitor costs <b>about $0.30 a month</b> for 3 stores of 100 products, inside Apify's free $5 monthly credit. <a href="../competitor-price-monitoring/">See how it works</a>.</li>
+<li><b>Marketplaces (Amazon, Walmart) or hundreds of matched products:</b> a paid tool like Prisync, Price2Spy or Pricefy. Use the trial to test the matching first.</li>
+</ul>
+
+<h2>What each free option covers</h2>
+{table(["Option", "Free plan", "Alerts on the free plan", "Paid from", "Best for"], [
+    ["Google Sheets (IMPORTXML)", "Free", "No: you open the sheet", "Free", "10-20 pages you check by hand; breaks when a site changes its layout or blocks Google"],
+    ["Visualping", "5 pages, 150 checks a month", "Yes, by email", "$14 a month (10 pages)", "Any kind of page, a handful of products"],
+    ["Distill.io", "25 monitors, 5 of them in the cloud (every 6 hours), 30 email alerts a month", "Yes, limited", "$15 a month (50 monitors)", "A few pages checked often while your computer is on"],
+    ["Pricefy", "50 products, 5 competitors, checked once a day", "No change alerts", "$49 a month (100 products)", "Matching your catalog to competitors on many sites"],
+    ["Prisync", "14-day free trial", "During the trial", "$99 a month (100 products)", "Retailers with a mapped catalog"],
+    ["Price2Spy", "Free trial only", "During the trial", "Prices not listed publicly", "Marketplaces, MAP monitoring, repricing"],
+    ["Pandapi store monitor", "Inside Apify's free $5 monthly credit", "Yes, by email, Slack or Google Sheets", "About $0.30 a month for 3 stores of 100 products", "Whole Shopify or WooCommerce stores: price changes, sell-outs and new products"],
+])}
+<p>Page watchers alert you about the pages you picked. A new product or a cut on a product you didn't pick goes unseen, which matters most on sale days.</p>
+
+<h2>A real example: Black Friday</h2>
+<p>We recorded six well-known Shopify stores on 25 November 2026 and checked them again on Black Friday morning, 27 November. Three of the changes:</p>
+{table(["Store", "What changed", "With 5 watched pages"], [
+    ["Kylie Cosmetics", "Prices cut on <b>16 products</b>, median 30% off (Skin Tint Blurring Elixir $35 to $23.80)", "Seen only if you picked those products"],
+    ["Rothy's", "Prices cut on <b>18 clogs</b> (16.8% off) and sizes sold out on 47 products", "A few of them at most"],
+    ["ColourPop", "<b>6 new products</b> (for example the Bright Nights palette, $74) and 4 back in stock", "New products have no watcher yet"],
+])}
+<p>The store monitor's email listed every change across the 6 stores in one message. That Black Friday email cost about $0.97, because every size counts as a change; a normal day costs a few cents.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (dataset xpm1HG3aKSMeH8R3r) and eHxVRcjll7YmXybW7 (dataset zicTv8e2t4qHNXHKc), 27 Nov 2026, compared with the 25 Nov baseline.</p>
+
+<h2>Set up the free store monitor in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Paste your competitors' store links, one per line, type your email in <b>Email me the report at</b>, and click <b>Save &amp; Start</b>. The first run saves the starting point.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each morning you get only what changed. Slack and Google Sheets steps are on the <a href=\"../competitor-price-monitoring/\">competitor price monitoring page</a>.",
+])}
+<p><b>What it costs:</b> $0.50 per 1,000 products on the first run, then $1 per 1,000 changes. Unchanged products are free. 3 stores of 100 products checked daily is about $0.30 a month.</p>
+
+<h2>Want to see a report on your competitor first?</h2>
+<p>Send us a competitor's store link and we'll run a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20price%20alerts&amp;labels=sample-report">short request form</a>.</p>
+
+<h2>How to choose</h2>
+<ul>
+<li><b>Fewer than 5 products, any site:</b> start with Visualping or Distill.io free.</li>
+<li><b>A competitor's whole Shopify store:</b> the store monitor, because it needs no list of pages and catches new products.</li>
+<li><b>Amazon, big retailers, or repricing:</b> trial Prisync, Price2Spy or Pricefy; read our comparisons first: <a href="../prisync-alternative/">Prisync</a>, <a href="../price2spy-alternative/">Price2Spy</a>, <a href="../pricefy-alternative/">Pricefy</a>, <a href="../visualping-alternative/">Visualping</a>, <a href="../distill-io-alternative/">Distill.io</a>.</li>
+</ul>
+
+<div class="card"><p><b>For developers:</b> the monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Shopify Products & Price Monitor')}) with JSON, CSV and Excel output, webhooks and n8n and Make integrations.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Visualping pricing", "https://visualping.io/pricing"), ("Distill.io pricing (checked 2 Dec 2026)", "https://distill.io/pricing/"), ("Pricefy pricing", "https://www.pricefy.io/pricing"), ("Prisync pricing", "https://prisync.com/pricing/"), ("Price2Spy pricing (checked 27 Nov 2026)", "https://www.price2spy.com/pricing.html"), ("Apify pricing", "https://apify.com/pricing"), checked="12 December 2026 (Visualping, Pricefy, Prisync); Distill.io 2 December, Price2Spy 27 November")}
+""",
+    faq=[
+        ("Is there free competitor price monitoring software?", "Yes, with limits: Visualping watches 5 pages free, Distill.io runs 5 cloud monitors free, Pricefy tracks 50 products free without alerts. For whole Shopify or WooCommerce stores, a daily monitor costs about $0.30 a month, inside Apify's free $5 monthly credit."),
+        ("Can I track competitor prices in Google Sheets?", "Yes, with IMPORTXML on each product page. It's free, but it has no alerts, and it stops working when a site changes its layout or blocks Google's fetcher."),
+        ("Which free tool sends price change alerts?", "Visualping and Distill.io send email alerts on their free plans for the pages you pick. Pricefy's free plan has no change alerts."),
+        ("Does it work for Amazon prices?", "The store monitor reads Shopify and WooCommerce stores only. For Amazon, use a tool built for marketplaces, such as Price2Spy or Prisync."),
+    ],
+    related=["prisync-alternative", "pricefy-alternative", "visualping-alternative"],
+    free_tools=["shopify-store-analyzer"],
+)
