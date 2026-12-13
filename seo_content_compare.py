@@ -2580,3 +2580,68 @@ page(
     related=["prisync-alternative", "pricefy-alternative", "visualping-alternative"],
     free_tools=["shopify-store-analyzer"],
 )
+
+# Minderest alternative (Daily distribution 2026-12-13; engine shopify-products-price-monitor, runs AjuzoIwqz4ND0DFe5, eHxVRcjll7YmXybW7) ---
+S = "minderest-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/Zhd4WMwiEeWgKkVXT"
+page(
+    slug=S, tool="shopify-products-price-monitor", published="2026-12-13", updated_text="13 December 2026",
+    title="Minderest Alternative for Small Shopify Brands: Price Alerts for Cents (2026)",
+    h1="Minderest alternative: competitor price alerts for small online stores, for cents a month",
+    description="Minderest is an enterprise pricing platform sold by demo. If your competitors sell on Shopify or WooCommerce and you want a daily email of their price cuts, sell-outs and new products, it costs about $0.30 a month.",
+    lede="Minderest is a price intelligence and AI dynamic pricing platform for large retailers and brands: it monitors retailers, marketplaces and comparison sites in many countries, and its sister product Reactev sets prices automatically. It doesn't publish prices; you request a demo. A small store usually needs something much simpler: \"email me when a competitor changes a price, sells out or launches a product\". If those competitors run on Shopify or WooCommerce, that costs about $0.30 a month.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You're a large retailer or brand</b> that needs marketplaces, comparison sites, MAP monitoring and automatic repricing across thousands of products: Minderest (or Price2Spy, Prisync) is built for that.</li>
+<li><b>Your competitors sell on Shopify or WooCommerce</b> and you want a morning email of what changed in their whole store: <b>about $0.30 a month</b> for 3 stores of 100 products. <a href="../competitor-price-monitoring/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "Minderest", "Pandapi price alerts"], [
+    ["Price", "Not published: request a demo", "<b>about $0.30 a month</b> for 3 stores of 100 products checked daily"],
+    ["What it watches", "Retailers, marketplaces and comparison sites, any country", "Whole Shopify and WooCommerce stores"],
+    ["Product matching", "Done for you, by their team and AI", "None needed: every product in the store is read"],
+    ["New products and sell-outs", "Catalogue and assortment tools", "Yes, in the same daily email"],
+    ["Dynamic pricing, MAP monitoring", "Yes (Reactev, MAP and MSRP monitoring)", "No"],
+    ["Contract and setup", "Sales demo, onboarding", "None. Apify's free plan includes $5 of credit every month, no card"],
+])}
+
+<h2>A real example: Black Friday</h2>
+<p>We recorded six well-known Shopify stores on 25 November 2026 and checked them again on Black Friday morning, 27 November. Three of the changes in that morning's email:</p>
+{table(["Store", "What changed"], [
+    ["Kylie Cosmetics", "Prices cut on <b>16 products</b>, median 30% off (Skin Tint Blurring Elixir $35 to $23.80)"],
+    ["Rothy's", "Prices cut on <b>18 clogs</b> (16.8% off) and sizes sold out on 47 products"],
+    ["ColourPop", "<b>6 new products</b> (for example the Bright Nights palette, $74) and 4 back in stock"],
+])}
+<p>That Black Friday email listed every change across the 6 stores and cost about $0.97, because every size counts as a change. A normal day costs a few cents.</p>
+<p class="sources">Source: Apify runs AjuzoIwqz4ND0DFe5 (dataset xpm1HG3aKSMeH8R3r) and eHxVRcjll7YmXybW7 (dataset zicTv8e2t4qHNXHKc), 27 Nov 2026, compared with the 25 Nov baseline.</p>
+
+<h2>Set it up in 3 minutes, no code</h2>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Paste your competitors' store links, one per line, type your email in <b>Email me the report at</b>, and click <b>Save &amp; Start</b>. The first run saves the starting point.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each morning you get only what changed. Slack and Google Sheets steps are on the <a href=\"../competitor-price-monitoring/\">competitor price monitoring page</a>.",
+])}
+<p><b>What it costs:</b> $0.50 per 1,000 products on the first run, then $1 per 1,000 changes. Unchanged products are free.</p>
+
+<h2>Want to see a report on your competitor first?</h2>
+<p>Send us a competitor's store link and we'll run a free sample report: open a <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Competitor%20price%20alerts&amp;labels=sample-report">short request form</a>.</p>
+
+<h2>Where Minderest is the better choice</h2>
+<ul><li>Your competitors are marketplaces, big-box retailers or comparison sites, not Shopify stores.</li><li>You want prices set automatically from demand and market position.</li><li>You're a brand that needs MAP and MSRP compliance across many resellers.</li></ul>
+<p>Other comparisons: <a href="../prisync-alternative/">Prisync</a>, <a href="../price2spy-alternative/">Price2Spy</a>, <a href="../pricefy-alternative/">Pricefy</a>, and <a href="../free-price-monitoring-software/">free price monitoring software</a>.</p>
+
+<div class="card"><p><b>For developers:</b> the monitor is an API on Apify ({a('shopify-products-price-monitor', S, 'Shopify Products & Price Monitor')}) with JSON, CSV and Excel output, webhooks and n8n and Make integrations.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Minderest", "https://www.minderest.com/"), ("Apify pricing", "https://apify.com/pricing"), checked="13 December 2026")}
+""",
+    faq=[
+        ("Is there a cheaper alternative to Minderest?", "For competitors on Shopify or WooCommerce, yes: a daily store monitor costs about $0.30 a month for 3 stores of 100 products, inside Apify's free $5 monthly credit. For marketplaces, MAP monitoring and dynamic pricing, compare Minderest with Price2Spy and Prisync."),
+        ("How much does Minderest cost?", "Minderest doesn't publish prices on its website; you request a demo (checked 13 December 2026)."),
+        ("Does this track Amazon prices?", "No. It reads Shopify and WooCommerce stores only."),
+        ("Do I need to match my products to theirs?", "No. The monitor reads every product in the competitor's store and reports what changed."),
+    ],
+    related=["prisync-alternative", "price2spy-alternative", "free-price-monitoring-software"],
+    free_tools=["shopify-store-analyzer"],
+)

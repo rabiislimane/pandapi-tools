@@ -989,6 +989,7 @@ import outcome_pages  # noqa: E402  (outcome pages for non-technical buyers, str
 import sample_pages  # noqa: E402  (free sample reports, proof pages)
 import policy_pages  # noqa: E402  (privacy, terms, refunds, cookies, report emails, contact)
 import tender_digest  # noqa: E402  (free weekly IT tenders list, refreshed by GitHub Actions)
+import bids_pages  # noqa: E402  (bid alerts for small contractors + daily open-bid pages, refreshed by GitHub Actions)
 HOME_GUIDES = ["export-app-store-reviews", "extract-tables-from-pdf-to-excel", "website-to-markdown-api", "government-tenders-api", "firecrawl-alternative", "tableconvert-alternative"]
 assert len({p["slug"] for p in SEO_PAGES}) == len(SEO_PAGES), "duplicate SEO page slug"
 assert not {p["slug"] for p in SEO_PAGES} & set(BY_SLUG), "SEO page slug clashes with a tool"
@@ -1103,6 +1104,7 @@ def home():
     return (head("Pandapi Tools: free converters that run in your browser", desc, "", "tool-html-to-markdown.png")
             + f"""<main><div class="wrap">
 <h1>Free tools that run in your browser</h1>
+<div class="card cta" style="margin-top:0"><p><b>New for contractors: <a href="bid-alerts/">free government bid alerts for your trade</a></b> (cleaning, IT, construction, landscaping and more) · <a href="bids/">open bids by trade</a></p></div>
 <div class="card cta" style="margin-top:0"><p><b>New: alerts you can set up in 3 minutes, no code.</b> {' · '.join(f'<a href="{p["slug"]}/">{E(p["short"])}</a>' for p in outcome_pages.PAGES)} · <a href="samples/">See real sample reports</a></p></div>
 <p class="lede">Small, careful converters for everyday data jobs. No sign-up, no limits, no upload: your files never leave your computer. When you need the same job done in bulk or through an API, each tool links to the matching Pandapi API.</p>
 <div class="grid">{''.join(tile(t, '') for t in TOOLS)}</div>
@@ -1131,12 +1133,14 @@ if __name__ == "__main__":
         write(f"samples/{r['slug']}/index.html", sample_pages.page_html(r, head, foot, SITE_URL))
     write("samples/index.html", sample_pages.hub_html(head, foot, SITE_URL))
     digest = tender_digest.render_all(head, foot, SITE_URL, write)
+    bid_pages = bids_pages.render_all(head, foot, SITE_URL, write)
     write("guides/index.html", seo_pages.hub_html(head, foot, SEO_PAGES, SITE_URL, outcome_pages))
     write("index.html", home())
     for p in policy_pages.PAGES:
         write(f"{p['slug']}/index.html", policy_pages.page_html(p, head, foot, SITE_URL))
     write("privacy.html", policy_pages.redirect_html("privacy/", SITE_URL))  # old address, kept for links already out there
     write(".nojekyll", "")
+    bids_pages.promote(ROOT)  # bid-alerts box on the tender pages Google already shows
     if SITE_URL:
         urls = [""] + [t["slug"] + "/" for t in TOOLS] + ["guides/"]
         lastmod = {p["slug"] + "/": max(p.get("published", seo_pages.UPDATED), seo_pages.UPDATED) for p in SEO_PAGES}
@@ -1153,6 +1157,9 @@ if __name__ == "__main__":
         for p in policy_pages.PAGES:
             lastmod[p["slug"] + "/"] = policy_pages.UPDATED
             urls.append(p["slug"] + "/")
+        for u, m in bid_pages:
+            lastmod[u] = m
+            urls.append(u)
         write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
               + "".join(f"<url><loc>{SITE_URL}/{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>" for u in urls) + "</urlset>\n")
         write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")

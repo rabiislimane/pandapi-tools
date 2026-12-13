@@ -1,0 +1,57 @@
+# Daily open-bids feed for Pandapi Bid Alerts (bid-alerts/, bids/<trade>/..., French Quebec pages in appels-d-offres/).
+# Reads official open data (SAM.gov, CanadaBuys, Contracts Finder, NYC, Los Angeles, Delaware, Montgomery County MD,
+# Baton Rouge, E-Rate Form 470, Toronto, Quebec SEAO), no API keys, no Apify credit. Writes bids/data/feed.json
+# (the Apps Script mailer reads it at 12:00 UTC), re-renders the bid pages and the sitemap, commits, and pings IndexNow.
+# Costs $0 (public repo, a few minutes of Actions time a day).
+name: Daily bids feed
+on:
+  schedule:
+    - cron: "20 10 * * *"   # 10:20 UTC daily (5:20 AM Toronto), before the 12:00 UTC email run
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bids-daily
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch open bids
+        run: node bids/build_feed.mjs
+      - name: Render bid pages and sitemap
+        env:
+          SITE_URL: https://rabiislimane.github.io/pandapi-tools
+        run: python3 bids_pages.py
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "pandapi-digest-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bids bid-alerts appels-d-offres alertes-appels-d-offres sitemap.xml government-it-tenders
+          if git diff --cached --quiet; then echo "No changes"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Daily bids feed $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Tell Bing and other IndexNow engines
+        if: steps.commit.outputs.changed == '1'
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, urllib.request
+          site = "https://rabiislimane.github.io/pandapi-tools"
+          trades = [t["slug"] for t in json.load(open("bids/trades.json"))["trades"]]
+          urls = [f"{site}/bid-alerts/", f"{site}/bids/", f"{site}/alertes-appels-d-offres/", f"{site}/appels-d-offres/"] + [f"{site}/bids/{t}/" for t in trades]
+          body = json.dumps({"host": "rabiislimane.github.io", "key": "8e8563b4a7bbaa8d1839bf88fba99a19",
+                             "keyLocation": f"{site}/8e8563b4a7bbaa8d1839bf88fba99a19.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          print(urllib.request.urlopen(req, timeout=30).status)
+          EOF

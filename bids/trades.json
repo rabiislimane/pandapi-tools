@@ -1,0 +1,1066 @@
+{
+ "_doc": "Trade presets for small-contractor bid alerts (2026-12-13). kw/fr: multi-word phrases match in the title or the first 600 chars of the description; single words count only in the title. Phrases matched at word start in title + first 600 chars of description (case-insensitive). titleOnly: phrases that count only in the title. not: drop if title/description has these. psc/naics/unspsc: code prefixes that put a notice in the trade (SAM PSC, SAM NAICS, UNSPSC). Used by bids/build_feed.mjs, bids_pages.py and the Apps Script mailer.",
+ "trades": [
+  {
+   "slug": "cleaning",
+   "name": "Cleaning and janitorial",
+   "short": "cleaning",
+   "kw": [
+    "janitorial",
+    "custodial",
+    "cleaning services",
+    "cleaning service",
+    "office cleaning",
+    "building cleaning",
+    "commercial cleaning",
+    "window cleaning",
+    "window washing",
+    "carpet cleaning",
+    "floor care",
+    "floor cleaning",
+    "floor maintenance",
+    "pressure washing",
+    "power washing",
+    "housekeeping services",
+    "deep cleaning",
+    "disinfection services",
+    "post-construction cleaning",
+    "graffiti removal",
+    "litter pick"
+   ],
+   "fr": [
+    "entretien ménager",
+    "services de nettoyage",
+    "nettoyage de vitres",
+    "nettoyage des vitres",
+    "lavage de vitres",
+    "nettoyage de bureaux",
+    "entretien sanitaire",
+    "services de conciergerie",
+    "contrat de conciergerie",
+    "travaux de conciergerie",
+    "conciergerie et entretien"
+   ],
+   "not": [
+    "cleaning supplies",
+    "cleaning products",
+    "cleaning equipment",
+    "cleaning kit",
+    "cleaning brush",
+    "brush, cleaning",
+    "pipe cleaning",
+    "sewer cleaning",
+    "catch basin",
+    "data cleaning",
+    "tank cleaning",
+    "dry cleaning",
+    "weapon",
+    "produits d'entretien"
+   ],
+   "psc": [
+    "S201",
+    "S214"
+   ],
+   "naics": [
+    "561720",
+    "561740"
+   ],
+   "unspsc": [
+    "7611"
+   ],
+   "nameFr": "Entretien ménager",
+   "slugFr": "entretien-menager"
+  },
+  {
+   "slug": "landscaping",
+   "name": "Landscaping and grounds",
+   "short": "landscaping",
+   "kw": [
+    "landscaping",
+    "landscape maintenance",
+    "grounds maintenance",
+    "groundskeeping",
+    "grounds keeping",
+    "lawn",
+    "mowing",
+    "tree service",
+    "tree trimming",
+    "tree removal",
+    "tree pruning",
+    "arborist",
+    "irrigation",
+    "turf",
+    "weed control",
+    "invasive plant",
+    "brush clearing",
+    "vegetation management"
+   ],
+   "fr": [
+    "aménagement paysager",
+    "entretien des espaces verts",
+    "tonte",
+    "élagage",
+    "abattage d'arbres",
+    "arboricult",
+    "gazon",
+    "horticult",
+    "déneigement et entretien paysager"
+   ],
+   "not": [
+    "irrigation district",
+    "landscape architect",
+    "turf field replacement design"
+   ],
+   "psc": [
+    "S208"
+   ],
+   "naics": [
+    "561730"
+   ],
+   "unspsc": [
+    "7011"
+   ],
+   "nameFr": "Aménagement paysager et espaces verts",
+   "slugFr": "amenagement-paysager"
+  },
+  {
+   "slug": "snow-removal",
+   "name": "Snow removal",
+   "short": "snow removal",
+   "kw": [
+    "snow removal",
+    "snow plowing",
+    "snow plow",
+    "snowplow",
+    "snow clearing",
+    "snow and ice",
+    "ice control",
+    "de-icing",
+    "deicing",
+    "salting",
+    "sanding and salting",
+    "winter maintenance"
+   ],
+   "fr": [
+    "déneigement",
+    "enlèvement de la neige",
+    "déglaçage",
+    "épandage d'abrasifs",
+    "viabilité hivernale",
+    "fondants"
+   ],
+   "not": [
+    "snow blower parts",
+    "plow blade",
+    "aircraft deicing fluid"
+   ],
+   "psc": [
+    "S218"
+   ],
+   "naics": [],
+   "unspsc": [
+    "7611160"
+   ],
+   "nameFr": "Déneigement",
+   "slugFr": "deneigement"
+  },
+  {
+   "slug": "security-guard",
+   "name": "Security guard services",
+   "short": "security guard",
+   "kw": [
+    "security guard",
+    "guard services",
+    "guard service",
+    "guarding services",
+    "security officer",
+    "security services",
+    "unarmed guard",
+    "armed guard",
+    "patrol services",
+    "mobile patrol",
+    "fire watch",
+    "event security",
+    "concierge security",
+    "manned guarding"
+   ],
+   "fr": [
+    "gardiennage",
+    "agents de sécurité",
+    "agent de sécurité",
+    "services de sécurité",
+    "surveillance des lieux",
+    "patrouilles de sécurité",
+    "patrouille de sécurité"
+   ],
+   "not": [
+    "cybersecurity",
+    "cyber security",
+    "information security",
+    "security software",
+    "security systems integration",
+    "national security",
+    "social security",
+    "security clearance",
+    "homeland security",
+    "security assistance"
+   ],
+   "psc": [
+    "S206"
+   ],
+   "naics": [
+    "561612"
+   ],
+   "unspsc": [
+    "9212"
+   ],
+   "nameFr": "Gardiennage et sécurité",
+   "slugFr": "gardiennage-securite"
+  },
+  {
+   "slug": "pest-control",
+   "name": "Pest control",
+   "short": "pest control",
+   "kw": [
+    "pest control",
+    "pest management",
+    "extermination",
+    "exterminating",
+    "bed bug",
+    "rodent control",
+    "termite",
+    "fumigation",
+    "bird control",
+    "integrated pest"
+   ],
+   "fr": [
+    "gestion parasitaire",
+    "extermination",
+    "lutte antiparasitaire",
+    "contrôle des parasites",
+    "punaises de lit"
+   ],
+   "not": [],
+   "psc": [
+    "S207"
+   ],
+   "naics": [
+    "561710"
+   ],
+   "unspsc": [],
+   "nameFr": "Extermination et gestion parasitaire",
+   "slugFr": "extermination"
+  },
+  {
+   "slug": "waste",
+   "name": "Waste, recycling and hauling",
+   "short": "waste and hauling",
+   "kw": [
+    "waste collection",
+    "waste removal",
+    "waste management services",
+    "refuse collection",
+    "garbage collection",
+    "trash removal",
+    "trash collection",
+    "recycling services",
+    "recycling collection",
+    "dumpster",
+    "roll-off",
+    "junk removal",
+    "hauling services",
+    "debris removal",
+    "solid waste",
+    "organics collection",
+    "portable toilet",
+    "portable restroom"
+   ],
+   "fr": [
+    "collecte des matières résiduelles",
+    "collecte des ordures",
+    "collecte et transport",
+    "matières recyclables",
+    "conteneurs",
+    "gestion des déchets",
+    "toilettes chimiques",
+    "toilettes portatives"
+   ],
+   "not": [
+    "hazardous waste treatment plant design",
+    "nuclear waste"
+   ],
+   "psc": [
+    "S205",
+    "S222"
+   ],
+   "naics": [
+    "5621",
+    "562991"
+   ],
+   "unspsc": [
+    "7612",
+    "7613"
+   ],
+   "nameFr": "Collecte des matières résiduelles",
+   "slugFr": "matieres-residuelles"
+  },
+  {
+   "slug": "it-services",
+   "name": "IT, network and software",
+   "short": "IT and network",
+   "kw": [
+    "information technology",
+    "IT services",
+    "IT support",
+    "IT managed services",
+    "managed services provider",
+    "help desk",
+    "service desk",
+    "network infrastructure",
+    "network equipment",
+    "network cabling",
+    "structured cabling",
+    "data cabling",
+    "fiber optic",
+    "wireless access point",
+    "wi-fi",
+    "wifi",
+    "switches and routers",
+    "firewall",
+    "cybersecurity",
+    "cyber security",
+    "penetration testing",
+    "software",
+    "SaaS",
+    "cloud services",
+    "web development",
+    "website development",
+    "website redesign",
+    "computer equipment",
+    "laptops",
+    "desktops",
+    "servers",
+    "data center",
+    "data centre",
+    "VoIP",
+    "telephone system",
+    "audio visual",
+    "audiovisual",
+    "ERP",
+    "GIS services",
+    "E-Rate"
+   ],
+   "fr": [
+    "informatique",
+    "logiciel",
+    "logiciels",
+    "infonuagique",
+    "réseau informatique",
+    "câblage",
+    "fibre optique",
+    "cybersécurité",
+    "soutien technique",
+    "développement web",
+    "site web",
+    "téléphonie IP",
+    "audiovisuel",
+    "serveurs",
+    "ordinateurs portables"
+   ],
+   "not": [
+    "software engineering services for aircraft"
+   ],
+   "psc": [
+    "D3",
+    "DA",
+    "DB",
+    "DC",
+    "DD",
+    "DE",
+    "DF",
+    "DG",
+    "DH",
+    "DJ",
+    "DK",
+    "70",
+    "58",
+    "7A",
+    "7B",
+    "7C",
+    "7D",
+    "7E",
+    "7F",
+    "7G",
+    "7H",
+    "7J",
+    "7K"
+   ],
+   "naics": [
+    "5415",
+    "5182",
+    "5112",
+    "5132",
+    "517",
+    "334111"
+   ],
+   "unspsc": [
+    "4320",
+    "4321",
+    "4322",
+    "4323",
+    "8111",
+    "8116",
+    "8112"
+   ],
+   "allSources": [
+    "erate"
+   ],
+   "nameFr": "Services informatiques",
+   "slugFr": "services-informatiques"
+  },
+  {
+   "slug": "construction",
+   "name": "Construction and renovation",
+   "short": "construction",
+   "kw": [
+    "construction",
+    "renovation",
+    "remodel",
+    "building works",
+    "general contractor",
+    "design-build",
+    "design build",
+    "refurbishment",
+    "rehabilitation of",
+    "alterations",
+    "tenant improvement",
+    "demolition",
+    "concrete",
+    "masonry",
+    "carpentry",
+    "drywall",
+    "flooring",
+    "fencing",
+    "fence",
+    "doors and windows",
+    "window replacement",
+    "abatement",
+    "asbestos",
+    "site work",
+    "excavation",
+    "foundation repair",
+    "structural repairs"
+   ],
+   "fr": [
+    "travaux de construction",
+    "rénovation",
+    "réfection",
+    "réaménagement",
+    "agrandissement",
+    "démolition",
+    "maçonnerie",
+    "menuiserie",
+    "béton",
+    "travaux d'aménagement",
+    "désamiantage",
+    "clôture",
+    "fenestration",
+    "remplacement des fenêtres",
+    "travaux de"
+   ],
+   "not": [
+    "construction management software",
+    "road construction equipment parts"
+   ],
+   "psc": [
+    "Y",
+    "Z1",
+    "Z2"
+   ],
+   "naics": [
+    "236",
+    "237",
+    "238"
+   ],
+   "unspsc": [
+    "7210",
+    "7211",
+    "7212",
+    "7214"
+   ],
+   "nameFr": "Construction et rénovation",
+   "slugFr": "construction-renovation"
+  },
+  {
+   "slug": "hvac",
+   "name": "HVAC and mechanical",
+   "short": "HVAC",
+   "kw": [
+    "HVAC",
+    "heating",
+    "ventilation",
+    "air conditioning",
+    "air-conditioning",
+    "boiler",
+    "chiller",
+    "furnace",
+    "heat pump",
+    "rooftop unit",
+    "RTU",
+    "refrigeration",
+    "cooling tower",
+    "duct cleaning",
+    "mechanical services",
+    "building automation"
+   ],
+   "fr": [
+    "chauffage",
+    "ventilation",
+    "climatisation",
+    "chaudière",
+    "refroidisseur",
+    "réfrigération",
+    "thermopompe",
+    "mécanique du bâtiment",
+    "CVAC"
+   ],
+   "not": [
+    "heating fuel delivery",
+    "fuel oil",
+    "vehicle air conditioning"
+   ],
+   "psc": [
+    "J041",
+    "J045",
+    "H341",
+    "N041"
+   ],
+   "naics": [
+    "238220"
+   ],
+   "unspsc": [],
+   "nameFr": "Chauffage, ventilation et climatisation",
+   "slugFr": "ventilation-climatisation"
+  },
+  {
+   "slug": "electrical",
+   "name": "Electrical and lighting",
+   "short": "electrical",
+   "kw": [
+    "electrical",
+    "electrician",
+    "lighting",
+    "LED lighting",
+    "light fixtures",
+    "generator",
+    "generators",
+    "EV charging",
+    "electric vehicle charging",
+    "fire alarm",
+    "security cameras",
+    "CCTV",
+    "access control",
+    "low voltage",
+    "solar",
+    "traffic signal",
+    "street lighting"
+   ],
+   "fr": [
+    "électricité",
+    "électrique",
+    "éclairage",
+    "génératrice",
+    "bornes de recharge",
+    "alarme incendie",
+    "caméras",
+    "contrôle d'accès",
+    "feux de circulation",
+    "photovoltaïque"
+   ],
+   "not": [
+    "electrical components",
+    "electrical parts",
+    "circuit card",
+    "electrical equipment and components"
+   ],
+   "psc": [
+    "J059",
+    "J061",
+    "Z1ND",
+    "Z2ND"
+   ],
+   "naics": [
+    "238210"
+   ],
+   "unspsc": [],
+   "nameFr": "Électricité",
+   "slugFr": "electricite"
+  },
+  {
+   "slug": "plumbing",
+   "name": "Plumbing",
+   "short": "plumbing",
+   "kw": [
+    "plumbing",
+    "plumber",
+    "backflow",
+    "water heater",
+    "domestic water",
+    "sanitary piping",
+    "drain cleaning",
+    "fixtures replacement",
+    "sewer line repair",
+    "pipe replacement"
+   ],
+   "fr": [
+    "plomberie",
+    "chauffe-eau",
+    "anti-refoulement",
+    "tuyauterie"
+   ],
+   "not": [],
+   "psc": [],
+   "naics": [
+    "238220"
+   ],
+   "unspsc": [],
+   "nameFr": "Plomberie",
+   "slugFr": "plomberie"
+  },
+  {
+   "slug": "painting",
+   "name": "Painting and coatings",
+   "short": "painting",
+   "kw": [
+    "painting",
+    "repainting",
+    "paint",
+    "coatings",
+    "line painting",
+    "pavement marking",
+    "striping",
+    "wall covering",
+    "sandblasting"
+   ],
+   "fr": [
+    "peinture",
+    "revêtement",
+    "marquage de la chaussée",
+    "lignage"
+   ],
+   "not": [
+    "paint supplies",
+    "paint products",
+    "paintings",
+    "artwork",
+    "paint brush",
+    "aircraft painting equipment"
+   ],
+   "psc": [],
+   "naics": [
+    "238320"
+   ],
+   "unspsc": [],
+   "nameFr": "Peinture",
+   "slugFr": "peinture"
+  },
+  {
+   "slug": "roofing",
+   "name": "Roofing",
+   "short": "roofing",
+   "kw": [
+    "roofing",
+    "roof replacement",
+    "roof repair",
+    "re-roof",
+    "reroof",
+    "roof restoration",
+    "roof coating",
+    "gutters"
+   ],
+   "fr": [
+    "toiture",
+    "réfection de la toiture",
+    "couverture",
+    "membrane"
+   ],
+   "not": [],
+   "psc": [],
+   "naics": [
+    "238160"
+   ],
+   "unspsc": [],
+   "nameFr": "Toiture",
+   "slugFr": "toiture"
+  },
+  {
+   "slug": "paving",
+   "name": "Paving, roads and concrete",
+   "short": "paving",
+   "kw": [
+    "paving",
+    "asphalt",
+    "pavement",
+    "sidewalk",
+    "curb",
+    "road resurfacing",
+    "resurfacing",
+    "milling and paving",
+    "crack sealing",
+    "seal coating",
+    "parking lot",
+    "concrete repair",
+    "pothole"
+   ],
+   "fr": [
+    "pavage",
+    "asphaltage",
+    "enrobé",
+    "trottoir",
+    "bordure",
+    "resurfaçage",
+    "réfection de chaussée",
+    "scellement de fissures"
+   ],
+   "not": [
+    "asphalt plant equipment"
+   ],
+   "psc": [
+    "Z1LB",
+    "Z2LB",
+    "Y1LB"
+   ],
+   "naics": [
+    "237310"
+   ],
+   "unspsc": [
+    "7214"
+   ],
+   "nameFr": "Pavage et asphaltage",
+   "slugFr": "pavage-asphaltage"
+  },
+  {
+   "slug": "elevator",
+   "name": "Elevator maintenance",
+   "short": "elevator",
+   "kw": [
+    "elevator",
+    "elevators",
+    "escalator",
+    "lift maintenance",
+    "wheelchair lift"
+   ],
+   "fr": [
+    "ascenseur",
+    "ascenseurs",
+    "monte-charge",
+    "escalier mécanique"
+   ],
+   "not": [],
+   "psc": [],
+   "naics": [],
+   "unspsc": [],
+   "nameFr": "Ascenseurs",
+   "slugFr": "ascenseurs"
+  },
+  {
+   "slug": "catering",
+   "name": "Catering and food services",
+   "short": "catering",
+   "kw": [
+    "catering",
+    "food service",
+    "food services",
+    "meal services",
+    "meals",
+    "cafeteria",
+    "vending services",
+    "school lunch",
+    "congregate meals"
+   ],
+   "fr": [
+    "traiteur",
+    "services alimentaires",
+    "cafétéria",
+    "repas",
+    "distributrices"
+   ],
+   "not": [
+    "food service equipment repair parts",
+    "dog food",
+    "animal food"
+   ],
+   "psc": [
+    "S203"
+   ],
+   "naics": [
+    "7223"
+   ],
+   "unspsc": [
+    "9010"
+   ],
+   "nameFr": "Services alimentaires et traiteur",
+   "slugFr": "traiteur"
+  },
+  {
+   "slug": "staffing",
+   "name": "Staffing and temp workers",
+   "short": "staffing",
+   "kw": [
+    "staffing services",
+    "temporary staffing",
+    "temporary staff",
+    "temp staffing",
+    "temporary labor",
+    "temporary personnel",
+    "contingent workforce",
+    "staff augmentation",
+    "recruitment services"
+   ],
+   "fr": [
+    "placement de personnel",
+    "personnel temporaire",
+    "main-d'oeuvre temporaire",
+    "agence de placement"
+   ],
+   "not": [],
+   "psc": [
+    "R611"
+   ],
+   "naics": [
+    "5613"
+   ],
+   "unspsc": [
+    "8011"
+   ],
+   "nameFr": "Personnel temporaire",
+   "slugFr": "personnel-temporaire"
+  },
+  {
+   "slug": "translation",
+   "name": "Translation and interpreting",
+   "short": "translation",
+   "kw": [
+    "translation",
+    "translating",
+    "interpreting",
+    "interpretation services",
+    "interpreter",
+    "sign language",
+    "ASL",
+    "transcription",
+    "captioning",
+    "localization"
+   ],
+   "fr": [
+    "traduction",
+    "interprétation",
+    "interprète",
+    "sous-titrage",
+    "langue des signes"
+   ],
+   "not": [
+    "translation of the law",
+    "translational research",
+    "data interpretation"
+   ],
+   "psc": [
+    "R608"
+   ],
+   "naics": [
+    "541930"
+   ],
+   "unspsc": [
+    "8211"
+   ],
+   "nameFr": "Traduction",
+   "slugFr": "traduction"
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing, design and printing",
+   "short": "marketing and printing",
+   "kw": [
+    "marketing services",
+    "advertising",
+    "media buying",
+    "public relations",
+    "communications services",
+    "graphic design",
+    "branding",
+    "social media",
+    "video production",
+    "photography",
+    "website design",
+    "printing services",
+    "print services",
+    "signage",
+    "signs",
+    "promotional items",
+    "outreach campaign"
+   ],
+   "fr": [
+    "publicité",
+    "placement média",
+    "communication",
+    "graphisme",
+    "conception graphique",
+    "médias sociaux",
+    "production vidéo",
+    "impression",
+    "imprimerie",
+    "signalisation",
+    "affichage"
+   ],
+   "not": [
+    "sign language",
+    "traffic signs installation"
+   ],
+   "psc": [
+    "R701",
+    "R702",
+    "T00",
+    "T01"
+   ],
+   "naics": [
+    "5418",
+    "5414",
+    "323"
+   ],
+   "unspsc": [
+    "8210",
+    "8214"
+   ],
+   "nameFr": "Communication et marketing",
+   "slugFr": "communication-marketing"
+  },
+  {
+   "slug": "engineering",
+   "name": "Engineering and architecture",
+   "short": "engineering",
+   "kw": [
+    "engineering services",
+    "architectural services",
+    "architect",
+    "architecture",
+    "design services",
+    "surveying",
+    "land survey",
+    "geotechnical",
+    "environmental assessment",
+    "environmental consulting",
+    "inspection services",
+    "building condition assessment",
+    "construction administration",
+    "project management services",
+    "commissioning"
+   ],
+   "fr": [
+    "services professionnels en ingénierie",
+    "ingénierie",
+    "architecture",
+    "arpentage",
+    "géotechnique",
+    "évaluation environnementale",
+    "surveillance des travaux",
+    "services professionnels"
+   ],
+   "not": [],
+   "psc": [
+    "C1",
+    "C2",
+    "R4",
+    "F1"
+   ],
+   "naics": [
+    "5413",
+    "54162"
+   ],
+   "unspsc": [
+    "8110"
+   ],
+   "nameFr": "Services d'ingénierie",
+   "slugFr": "ingenierie"
+  },
+  {
+   "slug": "fleet",
+   "name": "Vehicle repair, towing and fleet",
+   "short": "vehicle and towing",
+   "kw": [
+    "towing",
+    "auto repair",
+    "vehicle repair",
+    "vehicle maintenance",
+    "fleet maintenance",
+    "fleet services",
+    "auto body",
+    "collision repair",
+    "tire services",
+    "oil change",
+    "car wash",
+    "upfitting"
+   ],
+   "fr": [
+    "remorquage",
+    "entretien des véhicules",
+    "réparation de véhicules",
+    "carrosserie",
+    "flotte de véhicules",
+    "pneus"
+   ],
+   "not": [],
+   "psc": [
+    "J023",
+    "J025"
+   ],
+   "naics": [
+    "8111",
+    "488410"
+   ],
+   "unspsc": [
+    "781815"
+   ],
+   "nameFr": "Véhicules et entretien de flotte",
+   "slugFr": "vehicules-flotte"
+  },
+  {
+   "slug": "moving",
+   "name": "Moving and furniture",
+   "short": "moving and furniture",
+   "kw": [
+    "moving services",
+    "relocation services",
+    "movers",
+    "office move",
+    "furniture installation",
+    "furniture moving",
+    "office furniture",
+    "storage services",
+    "records storage",
+    "shredding"
+   ],
+   "fr": [
+    "déménagement",
+    "mobilier",
+    "entreposage",
+    "déchiquetage",
+    "installation de mobilier"
+   ],
+   "not": [
+    "earth moving",
+    "moving parts"
+   ],
+   "psc": [
+    "V301",
+    "R604"
+   ],
+   "naics": [
+    "484210",
+    "4932"
+   ],
+   "unspsc": [],
+   "nameFr": "Déménagement et mobilier",
+   "slugFr": "demenagement-mobilier"
+  }
+ ]
+}

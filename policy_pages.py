@@ -17,8 +17,8 @@ Facts used here, keep them true when anything changes:
 import html
 
 E = html.escape
-UPDATED = "2026-11-25"
-UPDATED_TEXT = "25 November 2026"
+UPDATED = "2026-12-13"
+UPDATED_TEXT = "13 December 2026"
 APIFY_PROFILE = "https://apify.com/blueberry_rainstorm"
 EXAMPLES_ISSUES = "https://github.com/rabroubx-coder/pandapi-examples/issues"
 X_PROFILE = "https://x.com/PandapiDev"
@@ -39,9 +39,9 @@ PAGES = [
         short="Privacy",
         title="Privacy policy · Pandapi Tools",
         h1="Privacy policy",
-        meta="What Pandapi collects (almost nothing), what the free tools do with your files (nothing leaves your device) and how our paid APIs on Apify handle your data.",
+        meta="What Pandapi collects (very little), what the free tools do with your files (nothing leaves your device), how bid alert emails work and how our APIs on Apify handle your data.",
         body=f"""
-<div class="card"><p><b>The short version.</b> The free tools on this site run in your browser, so your files and text never leave your device. We use no cookies, no analytics and no ads. Our paid APIs run inside your own Apify account, and Apify does not give us your inputs or results. We don't sell or share personal data, and we don't send marketing emails.</p></div>
+<div class="card"><p><b>The short version.</b> The free tools on this site run in your browser, so your files and text never leave your device. We use no cookies, no analytics and no ads. Our paid APIs run inside your own Apify account, and Apify does not give us your inputs or results. If you sign up for free bid alerts, we keep your email address and your choices only to send those alerts, and you can unsubscribe in one click. We don't sell or share personal data, and we don't send other marketing emails.</p></div>
 
 <h2>Who we are</h2>
 <p>Pandapi is a small independent developer brand. We make the free tools on this site and a set of paid data APIs published on Apify under {a(APIFY_PROFILE, "apify.com/blueberry_rainstorm")}. In this policy "we" and "us" means Pandapi. See {a("../contact/", "Contact and about")} for how to reach us.</p>
@@ -49,7 +49,7 @@ PAGES = [
 <h2>The free tools on this website</h2>
 <ul>
 <li>Every tool (HTML to Markdown, PDF to Markdown, JSON to Excel and the rest) does its work with code running <b>in your browser</b>. The text you paste and the files you drop are processed on your device. They are never uploaded to us or to anyone else.</li>
-<li>We don't ask for an account, a name or an email address.</li>
+<li>The tools don't ask for an account, a name or an email address. The only place on this site that asks for an email address is the bid alerts sign-up form (see below).</li>
 <li>The pages load no analytics, no ads, no tracking pixels and no third-party scripts. The site's security rules block pages from sending data to other servers.</li>
 <li>The Shopify tools ask the store you type for its public product and store files, straight from your browser. The Shopify theme detector also reads the store's home page through Jina Reader (r.jina.ai), a free page-reading service, because browsers can't read another website's page directly. Only the store's address is sent, nothing about you.</li>
 <li>We don't set cookies or save anything in your browser's storage. See the {a("../cookies/", "cookie notice")}.</li>
@@ -79,11 +79,22 @@ PAGES = [
 <h2>Report emails</h2>
 <p>Two of our APIs can email you a short report after each run. Those emails are sent by Apify, inside your account, only to your own Apify account address. We don't receive or store your email address. See {a("../report-emails/", "Report emails")} for how they work and how to stop them.</p>
 
+<h2>Bid alerts emails</h2>
+<p>The bid alerts pages ({a("../bid-alerts/", "Bid alerts")} and the French {a("../alertes-appels-d-offres/", "Alertes d'appels d'offres")}) have a form to get public bids by email. When you use it:</p>
+<ul>
+<li><b>What we keep:</b> your email address, the trades and areas you picked, any keywords, the page you signed up from, the dates you signed up, confirmed and were last emailed, how many alerts we sent, and whether you clicked to ask about daily alerts. Nothing else: no name, no phone, no payment details.</li>
+<li><b>Where it is kept:</b> in a private Google Sheet in Pandapi's Google account, run by a Google Apps Script program. The emails are sent from Pandapi's Gmail. Google stores this data for us under the {a("https://policies.google.com/privacy", "Google privacy policy")}. Only Pandapi can open the sheet.</li>
+<li><b>Double opt-in:</b> nothing is sent until you click the link in the confirmation email. If you never click it, you get no other email.</li>
+<li><b>What we send:</b> only the bid alerts you asked for (weekly on the free plan), and, if you click the daily alerts link, one email when daily alerts open. We never sell, rent or share your address, and we never add you to other lists.</li>
+<li><b>Unsubscribe:</b> every alert has an unsubscribe link that works in one click.</li>
+<li><b>Delete your data:</b> every alert, and the unsubscribe page, has a <b>Delete my data</b> link that removes your row from the sheet at once. We also delete sign-ups that were never confirmed after 30 days, and people who unsubscribed after 90 days, keeping no copy.</li>
+</ul>
+
 <h2>Children</h2>
 <p>This site and our APIs are made for adults at work. They are not aimed at children under 16.</p>
 
 <h2>Your choices and rights</h2>
-<p>We hold almost no personal data about you. If you want to know what we have, or want it deleted, {a("../contact/", "contact us")} and we'll answer. For data in your Apify account (your profile, runs, results and invoices), Apify is the right place to ask, and you can delete runs and results yourself in Apify Console.</p>
+<p>We hold almost no personal data about you. If you signed up for bid alerts, we hold the details listed above. If you want to know what we have, or want it deleted, {a("../contact/", "contact us")} and we'll answer. For data in your Apify account (your profile, runs, results and invoices), Apify is the right place to ask, and you can delete runs and results yourself in Apify Console.</p>
 
 <h2>Changes to this policy</h2>
 <p>If we change how we handle data, we'll update this page and the date at the top.</p>
