@@ -1,6 +1,6 @@
 {
  "_doc": "Bid alerts settings. execUrl = the Pandapi Bid Alerts Apps Script web app (/exec). pro* keys are copied to bids/offer.json, which the Apps Script reads (keeps price text out of the script).",
- "execUrl": "",
+ "execUrl": "https://script.google.com/macros/s/AKfycbzibG5j38kYmjZcTjtnsdCgolhJFSW6swejg_mhp5f_2rQlfOlRsGqMPuimqFphXhEWkQ/exec",
  "proPrice": "US$9 a month",
  "proLinkText": "Switch to daily alerts (founding price)",
  "proPitch": "Daily alerts, every trade and area you want, deadline reminders. Month to month, cancel in one click.",
