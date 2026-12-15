@@ -47,6 +47,7 @@ META = {
     "wappalyzer-alternative": "Wappalyzer is great for one site. To check a list of Shopify stores weekly and hear when one adds or drops an app, a report costs cents.",
     "adbeat-alternative": "AdBeat starts at $249 a month for display and native ad research. To see a competitor's Google ads and get an email when new ones start, pay cents.",
     "find-government-cleaning-contracts": "Where government cleaning and janitorial contracts are posted, the free saved search on each portal, and one morning email for all of them.",
+    "find-tenders-uk": "Where UK public sector tenders are published, how to get free email alerts from Find a Tender and Contracts Finder, and a free weekly bid email.",
     "minderest-alternative": "Minderest is an enterprise pricing platform sold by demo. For Shopify or WooCommerce competitors, daily price, stock and new-product alerts cost cents.",
     "free-price-monitoring-software": "Free plans of Visualping, Distill.io, Pricefy and others compared for competitor prices, plus a Shopify store monitor for cents a month.",
     "reply-to-app-reviews": "Where to reply to Google Play, App Store and Shopify app reviews, what to write, and a free daily reminder for bad reviews with no reply yet.",

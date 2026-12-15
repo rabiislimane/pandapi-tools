@@ -2645,3 +2645,75 @@ page(
     related=["prisync-alternative", "price2spy-alternative", "free-price-monitoring-software"],
     free_tools=["shopify-store-analyzer"],
 )
+
+# Tutorial (Mon 2026-12-14): find government tenders in the UK for free. Run tCI0CK1zETMrYcKM0 (dataset vJk7GuZdk3TFQDKkH) ---
+S = "find-tenders-uk"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-14", updated_text="14 December 2026",
+    title="How to Find Government Tenders in the UK for Free (2026)",
+    h1="How to find government tenders in the UK for free",
+    description="Where UK public sector tenders are published (Find a Tender and Contracts Finder), how to get free email alerts from both, and a free weekly email of new bids for your trade.",
+    lede="UK public sector contracts are published on two free government websites: <b>Find a Tender</b> for larger contracts and <b>Contracts Finder</b> for smaller ones. Search both for your keywords, save the searches so they email you, and add the portals your local councils use. Or get one free weekly email that already combines them for your trade.",
+    body=f"""
+<h2>Where UK tenders are published</h2>
+{table(["Website", "What's on it", "Free email alerts"], [
+    ['<a href="https://www.find-tender.service.gov.uk/">Find a Tender</a>', "Contracts above the UK procurement thresholds, from central government, councils, the NHS, schools and housing associations", "Yes: sign in and save a search"],
+    ['<a href="https://www.contractsfinder.service.gov.uk/">Contracts Finder</a>', "Lower-value contracts from central government and the wider public sector", "Yes: sign in and save a search"],
+    ["Council and NHS e-tendering portals", "Where you download the documents and submit your bid; some smaller contracts only appear here", "Usually, after you register as a supplier"],
+])}
+<p>Most bids you'll win as a small business start on one of the first two websites, then send you to the buyer's own portal to bid.</p>
+
+<h2>The free manual way</h2>
+{steps([
+    "Create a free account on Find a Tender and on Contracts Finder.",
+    "Search each for the words buyers use for your work. Try several: <code>cleaning</code>, <code>janitorial</code>, <code>window cleaning</code>, <code>facilities management</code>. Narrow by region if you only work locally.",
+    "Save each search so new matches arrive by email, and check the email every morning.",
+])}
+<p><b>Where it breaks:</b> two sites with two sets of saved searches, so the same tender can arrive twice, or not at all if a buyer used a word you didn't think of. Deadlines are inside each notice, so it's easy to open one with four days left. And UK-only alerts miss Irish, EU, US and Canadian work if you can deliver there too.</p>
+
+<h2>A real example: one week of UK cleaning tenders</h2>
+<p>A tender alert on cleaning keywords for <b>25 November to 1 December 2026</b> found <b>7 new UK notices</b> on Find a Tender (38 across all countries). A few of them:</p>
+{table(["Tender", "Buyer", "Deadline", "Value"], [
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/111897-2026">Cleaning Services for Milton Keynes City Council</a>', "Milton Keynes City Council", "15 Dec 2026", "about $5.9 million"],
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/113850-2026">Raddlebarn Primary Cleaning Tender</a>', "Raddlebarn Primary School", "see notice", "about $359,000"],
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/113664-2026">STAR Housing: Cleaning Services</a>', "Shropshire Towns and Rural Housing", "see notice", "not published"],
+    ['<a href="https://www.find-tender.service.gov.uk/Notice/112895-2026">Provision of Window Cleaning Services</a>', "Fife Council", "see notice", "not published"],
+])}
+<p>A primary school and a housing association sit next to a city council: small buyers publish here too, and their contracts suit small firms.</p>
+<p class="sources">Source: Apify run tCI0CK1zETMrYcKM0, dataset vJk7GuZdk3TFQDKkH, notices published 25 November to 1 December 2026. Values are converted to US dollars by the feed; the notice gives the original amount in pounds.</p>
+
+<h2>The free way with one email: bid alerts for your trade</h2>
+<p>Our <a href="../bid-alerts/">free bid alerts</a> read the official sites every morning. Pick your trade and <b>United Kingdom</b>, enter your email, and every Monday you get the new bids that fit, with the deadline and the link to the official notice. Free, no card, unsubscribe in one click. See what's open today on the <a href="../bids/cleaning/united-kingdom/">UK cleaning bids page</a>.</p>
+
+<h2>Daily, on your own keywords: tender alerts</h2>
+<p>If a week is too slow, or your work doesn't fit one trade, a daily alert on your own keywords covers Find a Tender, Contracts Finder, the EU (TED), SAM.gov, CanadaBuys and the World Bank in one email.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Type your keywords, pick United Kingdom (and any other countries you bid in), and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each morning's email has only tenders you haven't seen, and a reminder 3 days before a deadline.",
+])}
+<p><b>What it costs:</b> $2 per 1,000 tenders returned. About 10 new tenders a day is about $0.60 a month, inside Apify's free $5 monthly credit. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a> with your keywords.</p>
+
+<h2>Free and paid options compared</h2>
+{table(["", "Price", "Covers", "Best for"], [
+    ["Find a Tender + Contracts Finder saved searches", "Free", "UK", "One trade, a few keywords"],
+    ["Pandapi bid alerts", "Free, weekly", "UK, US, Canada, by trade", "Small contractors who want one email"],
+    ["Pandapi tender alerts", "About $0.60 a month, daily", "UK, EU, US, Canada, World Bank, your keywords", "Bidding across countries"],
+    ["Stotles", "Free plan; Basic £99 a month billed yearly + VAT", "Every UK and Irish tender, buyer intelligence", "Teams tracking renewals and buyers"],
+    ["Tracker, Tenders Direct and similar", "Quote", "UK and international, with researched notices", "Bid teams that want a managed service"],
+])}
+
+<div class="card"><p><b>For developers:</b> both UK services have free APIs; see our <a href="../contracts-finder-api/">Contracts Finder API guide</a>, or use the combined feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}) with <code>sources: ["uk-cf", "uk-fts"]</code>.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("Find a Tender", "https://www.find-tender.service.gov.uk/"), ("Contracts Finder", "https://www.contractsfinder.service.gov.uk/"), ("Stotles pricing", "https://www.stotles.com/pricing"), ("Apify pricing", "https://apify.com/pricing"), checked="14 December 2026")}
+""",
+    faq=[
+        ("Where are UK government tenders published?", "On Find a Tender (contracts above the UK thresholds) and Contracts Finder (lower-value contracts). Both are free to search. Many councils and NHS bodies then take bids through their own e-tendering portals."),
+        ("How do I get UK tender alerts for free?", "Create free accounts on Find a Tender and Contracts Finder and save your searches, or sign up for our free weekly bid alerts and pick your trade and United Kingdom."),
+        ("Do I have to pay to bid on UK public contracts?", "No. Finding and bidding on public contracts is free; paid services only save time on finding and qualifying them."),
+        ("How do small businesses find local council contracts?", "Search Find a Tender and Contracts Finder by region and your trade's words, and register as a supplier on the portals your local councils use, which send their own notifications."),
+    ],
+    related=["contracts-finder-api", "find-government-cleaning-contracts", "govspend-alternative"],
+    free_tools=[],
+)

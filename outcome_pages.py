@@ -264,6 +264,7 @@ PAGES = [
             ("../sam-gov-api-alternative/", "SAM.gov alternatives compared"),
             ("../ted-tenders-api/", "TED tenders: the free way and the daily feed"),
             ("../contracts-finder-api/", "UK Contracts Finder: the free way and the daily feed"),
+            ("../find-tenders-uk/", "Tutorial: how to find government tenders in the UK for free"),
             ("../government-it-tenders/", "Free weekly list: government IT tenders this week"),
             ("../find-government-cleaning-contracts/", "Tutorial: how to find government cleaning contracts to bid on, for free"),
         ],
