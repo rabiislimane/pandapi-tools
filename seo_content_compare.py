@@ -2717,3 +2717,533 @@ page(
     related=["contracts-finder-api", "find-government-cleaning-contracts", "govspend-alternative"],
     free_tools=[],
 )
+
+# MERX alternative (Daily distribution 2026-12-15; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-13) ---
+S = "merx-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-15", updated_text="15 December 2026",
+    title="MERX Alternative: Free Canadian Bid Alerts (CanadaBuys, Quebec, Toronto) 2026",
+    h1="MERX alternative: free alerts for Canadian government bids",
+    description="MERX Premium starts at $50 a month billed yearly for one province. Federal, Quebec and City of Toronto bids are free to read; get the new ones by email, free, for your trade.",
+    lede="MERX is Canada's best-known tender service: thousands of public and private opportunities, document downloads and electronic bid submission. Its free Basic account only shows buyers who pay for your access, and Premium starts at $50 a month billed yearly for one province. Many Canadian bids are also published for free on official sites: CanadaBuys for federal work, SEAO for Quebec and the City of Toronto's own portal. We read those every morning and email you the new ones for your trade, free.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You bid on provincial, municipal and private work across Canada</b> and want documents and e-bidding in one place: MERX (or Biddingo, bids&amp;tenders) is worth comparing, and the buyer may require it to submit.</li>
+<li><b>You want to know about new federal, Quebec or Toronto bids in your trade</b>: our <a href="../bid-alerts/">free bid alerts</a> send them every Monday. Pick your trade and province. Free, no card.</li>
+<li><b>You want them daily, on your own keywords, with US, UK and EU tenders too</b>: a daily tender alert costs about $0.60 a month. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "MERX", "Pandapi bid alerts (free)", "Pandapi tender alerts"], [
+    ["Price", "Basic free (only participating buyers); Premium Local $50, Regional $100, National $167 a month billed yearly (CAD, plus tax); month to month listed at $199, $299, $499", "Free", "About $0.60 a month (USD), inside Apify's free $5 monthly credit"],
+    ["Canadian sources", "Public and private tenders across Canada", "CanadaBuys (federal), SEAO (Quebec), City of Toronto", "CanadaBuys"],
+    ["Other countries", "U.S. tenders (separate offering)", "US (SAM.gov, cities, E-Rate) and UK", "US, UK, EU, World Bank"],
+    ["How often", "Daily notification (Premium)", "Weekly email, Mondays", "Daily email, only new tenders"],
+    ["Documents and e-bidding", "Yes, unlimited on Premium", "No: links to the official notice", "No: links to the official notice"],
+])}
+
+<h2>What's open in Canada right now</h2>
+<p>Our free feed had <b>655 open Canadian bids</b> on 13 December 2026: 412 from SEAO (Quebec), 227 from CanadaBuys and 16 from the City of Toronto, 95 of them in Ontario. A few published that week:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-443-77206704">Elevator Maintenance Services Contract, Geological Survey of Canada, Calgary</a>', "Natural Resources Canada", "14 Jan 2027"],
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-499-43756210">Office Furniture Delivery and Installation</a>', "Defence Research and Development Canada", "29 Dec 2026"],
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-285-68877349">Ablutions Building: Electrical Systems</a>', "Correctional Service of Canada", "8 Jan 2027"],
+    ["RFP: Professional Engineering Services for Protection of At-Risk Toronto Water Infrastructure", "City of Toronto", "5 Feb 2027"],
+])}
+<p>Browse them by trade and province: <a href="../bids/construction/ontario/">construction in Ontario</a>, <a href="../bids/it-services/ontario/">IT in Ontario</a>, <a href="../bids/construction/quebec/">construction in Quebec</a>, or <a href="../bids/">all trades</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 13 December 2026 from CanadaBuys, SEAO and the City of Toronto bids portal (official open data).</p>
+
+<h2>Get the new ones by email, free</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick your trade (cleaning, construction, IT, snow removal and 18 more) and your province.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being bought, who is buying, where, the deadline and the link to the official notice. Unsubscribe in one click.",
+])}
+<p>Need it daily or on your own keywords? <a href="{_TASK}">Open the ready-made tender alert</a>, pick Canada and any other countries, type your keywords and email, and schedule it daily: about $0.60 a month. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Where MERX is the better choice</h2>
+<ul><li>Your buyers are municipalities, hospitals, universities or utilities that publish only on MERX, or the bid must be submitted there.</li><li>You bid on private construction projects and follow them from planning to award.</li><li>You want every document downloaded in one account.</li></ul>
+<p>Free ways to start: <a href="https://canadabuys.canada.ca/en/tender-opportunities">CanadaBuys</a> lets you save searches and get email notifications, and SEAO and the City of Toronto publish their bids for free. MERX Basic is free too, for its participating buyers.</p>
+
+<div class="card"><p><b>For developers:</b> CanadaBuys tenders are in the same daily feed as SAM.gov, TED and the UK portals ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with keyword, CPV and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("MERX pricing", "https://www.merx.com/public/pricing"), ("CanadaBuys tender opportunities", "https://canadabuys.canada.ca/en/tender-opportunities"), ("Apify pricing", "https://apify.com/pricing"), checked="15 December 2026")}
+""",
+    faq=[
+        ("Is there a free alternative to MERX?", "For federal, Quebec and City of Toronto bids, yes: they are published free on CanadaBuys, SEAO and the City's portal, and our free bid alerts email you the new ones for your trade every Monday. Buyers that publish only on MERX still need MERX."),
+        ("How much does MERX cost?", "MERX Basic is free for participating buyers. Premium is listed at $50 (one province), $100 (one region) and $167 (all of Canada) a month billed yearly, in Canadian dollars before tax, with higher month-to-month prices (merx.com/public/pricing, checked 15 December 2026)."),
+        ("Where do I find Canadian government contracts for free?", "Federal contracts are on CanadaBuys, Quebec public bodies publish on SEAO, and many cities have their own bid portals. Our free bid alerts combine CanadaBuys, SEAO and the City of Toronto."),
+        ("Can I submit bids through Pandapi?", "No. We only find the bids and link to the official notice; you bid where the buyer says."),
+    ],
+    related=["govspend-alternative", "find-tenders-uk", "govwin-alternative"],
+    free_tools=[],
+)
+
+# BidNet Direct alternative (Daily distribution 2026-12-16; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-16) ---
+S = "bidnet-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-16", updated_text="16 December 2026",
+    title="BidNet Direct Alternative: Free Government Bid Alerts for Contractors (2026)",
+    h1="BidNet Direct alternative: free alerts for government bids",
+    description="BidNet Direct Premium costs $599 to $1,999 a year. Federal bids and many city bids are free to read: get the new ones for your trade by email, free.",
+    lede="BidNet Direct is one of the biggest bid networks in the US: hundreds of state and local agencies post their bids there, and you can download documents and submit bids online. Its free Basic account covers the bids of its member agencies, and Premium, which adds bids gathered from other state and local sites, costs $599 a year for one state and up to $1,999 for the whole country. Federal bids (SAM.gov) and many city bids are published for free on official sites. We read those every morning and email you the new ones for your trade, free.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You bid on state, county and city work in many places</b> and want documents and online submission in one account: BidNet Direct (or a similar network) is worth comparing, and some buyers require it to submit.</li>
+<li><b>You want to hear about new federal and big-city bids in your trade</b>: our <a href="../bid-alerts/">free bid alerts</a> send them every Monday. Pick your trade and state. Free, no card.</li>
+<li><b>You want them daily, on your own keywords, with Canada, the UK and the EU too</b>: a daily tender alert costs about $0.60 a month. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "BidNet Direct", "Pandapi bid alerts (free)", "Pandapi tender alerts"], [
+    ["Price", "Basic free (member agency bids only); Premium Local $599, Regional $1,199, National $1,999 a year (USD, before tax); federal bids add-on $149 a year", "Free", "About $0.60 a month, inside Apify's free $5 monthly credit"],
+    ["US sources", "Its member agencies, plus state and local bids gathered from other sites on Premium", "SAM.gov (federal), New York City, Los Angeles, Delaware, Montgomery County MD, Baton Rouge, E-Rate", "SAM.gov"],
+    ["Other countries", "No", "Canada and the UK", "Canada, UK, EU, World Bank"],
+    ["How often", "Real-time matches (Basic), daily summary (Premium)", "Weekly email, Mondays", "Daily email, only new tenders"],
+    ["Documents and online bidding", "Yes, for member agencies", "No: links to the official notice", "No: links to the official notice"],
+])}
+
+<h2>What's open right now</h2>
+<p>Our free feed had <b>714 open US bids</b> outside E-Rate on 16 December 2026, 335 of them in construction and renovation: 312 from SAM.gov and 23 from city, county and state portals. California (33), Virginia (32), New York (26) and Texas (19) had the most. A few published this week:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://sam.gov/opp/d58868fce16442ab8cc0f5f4702937bc/view">General Construction Services for Elevator Modernization at the Thurgood Marshall U.S. Courthouse</a>', "GSA Public Buildings Service, New York", "27 Jan 2027"],
+    ['<a href="https://sam.gov/opp/8b1ce02a847b4d25a1c53d11be70a967/view">General Construction IDIQ MACC</a>', "NIWC Pacific (Navy), California", "5 Jan 2027"],
+    ['<a href="https://sam.gov/opp/87c465dbd5d3449e9dfc04849006f12b/view">Construct Inpatient Tower 7th Floor, Cincinnati</a>', "Department of Veterans Affairs", "28 Dec 2026"],
+    ['<a href="https://sam.gov/opp/3241a28178624b0d83bbdce4cf7e0196/view">Kenai National Wildlife Refuge asphalt repair, Alaska</a>', "U.S. Fish and Wildlife Service", "29 Dec 2026"],
+])}
+<p>Browse them by trade and state: <a href="../bids/construction/california/">construction in California</a>, <a href="../bids/construction/virginia/">construction in Virginia</a>, <a href="../bids/construction/new-york/">construction in New York</a>, <a href="../bids/construction/texas/">construction in Texas</a>, or <a href="../bids/">all trades</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 16 December 2026 from SAM.gov and city and state open data portals.</p>
+
+<h2>Get the new ones by email, free</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick your trade (construction, cleaning, HVAC, IT and 18 more) and your state.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being bought, who is buying, where, the deadline and the link to the official notice. Unsubscribe in one click.",
+])}
+<p>Need it daily or on your own keywords? <a href="{_TASK}">Open the ready-made tender alert</a>, pick the US and any other countries, type your keywords and email, and schedule it daily: about $0.60 a month. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Where BidNet Direct is the better choice</h2>
+<ul><li>Your buyers are counties, cities, school districts or utilities that post on BidNet Direct, or the bid must be submitted there.</li><li>You need state and local bids from many states in one place; our free feed covers federal bids and a handful of cities, not every county.</li><li>You want every document downloaded in one account.</li></ul>
+<p>Free ways to start: <a href="https://sam.gov/">SAM.gov</a> lets you save a search and get email notifications for federal bids, and BidNet Direct's Basic account is free for its member agencies.</p>
+
+<div class="card"><p><b>For developers:</b> SAM.gov notices are in the same daily feed as TED, the UK portals and CanadaBuys ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("BidNet Direct plans", "https://www.bidnetdirect.com/vendor-solutions"), ("SAM.gov", "https://sam.gov/"), ("Apify pricing", "https://apify.com/pricing"), checked="16 December 2026")}
+""",
+    faq=[
+        ("Is BidNet Direct free?", "The Basic account is free and shows the bids of BidNet Direct's member agencies, with bid matches by email. Premium, which adds state and local bids gathered from other sites, is listed at $599 (one state), $1,199 (three states) and $1,999 (nationwide) a year, in US dollars before tax (bidnetdirect.com/vendor-solutions, checked 16 December 2026)."),
+        ("Is BidNet Direct worth it?", "It depends on your buyers. If the agencies you sell to post on BidNet Direct, the free Basic account may be all you need. If you mostly want federal work, SAM.gov is free, and our free bid alerts send you the new federal bids for your trade every Monday."),
+        ("Is there a free alternative to BidNet Direct?", "For federal bids and some big cities, yes: SAM.gov and the cities' own portals are free, and our free bid alerts combine them by trade and state. State and county bids that are only on BidNet Direct still need BidNet Direct."),
+        ("Can I submit bids through Pandapi?", "No. We only find the bids and link to the official notice; you bid where the buyer says."),
+    ],
+    related=["merx-alternative", "govspend-alternative", "govwin-alternative"],
+    free_tools=[],
+)
+
+# Tutorial (Wed 2026-12-16): find construction bids in your area for free. Data: free bids feed generated 2026-12-16 (official open data) ---
+S = "find-construction-bids"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-16", updated_text="16 December 2026",
+    title="How to Find Construction Bids in Your Area for Free (2026)",
+    h1="How to find construction bids in your area for free",
+    description="Where public construction bids are posted (federal, state, city), how to get free email alerts from each, and one free weekly email of new construction bids for your state or province.",
+    lede="Public construction work is posted for free on government websites: <b>SAM.gov</b> for federal jobs, your <b>state's procurement portal</b>, and your <b>city and county</b> bid pages (in Canada, CanadaBuys and the provincial portals). Search each for your trade, save the searches so they email you, and check them every week. Or get one free weekly email that already combines them for your area.",
+    body=f"""
+<h2>Where public construction bids are posted</h2>
+{table(["Where", "What's on it", "Free email alerts"], [
+    ['<a href="https://sam.gov/">SAM.gov</a>', "Federal construction: military bases, VA hospitals, courthouses, national parks, dams and roads", "Yes: sign in with Login.gov and save a search"],
+    ["Your state's procurement portal", "State agencies, the department of transportation, state universities", "Usually, after you register as a vendor"],
+    ["City, county and school district bid pages", "Most small jobs: parks, schools, water, roads, building repairs", "Varies; some only post a list on their website"],
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities">CanadaBuys</a>, <a href="https://www.seao.gouv.qc.ca/">SEAO</a> (Quebec)', "Canadian federal and Quebec public bodies", "Yes, with a free account"],
+])}
+<p>Private construction (a developer building apartments, a general contractor looking for subs) isn't on these sites. It comes through general contractors' plan rooms and paid lead services. This guide is about public work.</p>
+
+<h2>The free manual way</h2>
+{steps([
+    "Create free accounts on SAM.gov and on your state's procurement portal, and bookmark the bid pages of your city, county and nearby school districts.",
+    "Search each for the words buyers use for your work: <code>construction</code>, <code>renovation</code>, <code>repair</code>, <code>paving</code>, <code>roofing</code>, <code>HVAC</code>. On SAM.gov, add your NAICS code (for example 236220 for commercial building) and your state.",
+    "Save every search that allows it, and put a weekly reminder in your calendar to check the pages that don't.",
+])}
+<p><b>Where it breaks:</b> five or ten websites, each with its own login and its own words. City pages often have no alerts at all, so you only see a job if you remember to look. And deadlines are short: most of the bids above close two to four weeks after they were posted, so a bid found late is a bid you can't price properly.</p>
+
+<h2>A real example: what's open this week</h2>
+<p>Our free feed had <b>736 open public construction bids</b> on 16 December 2026: 335 in the US (312 federal from SAM.gov, the rest from Delaware, New York City, Los Angeles and other local portals), 395 in Canada (321 in Quebec) and 6 in the UK. In the US, California (33), Virginia (32), New York (26) and Texas (19) had the most. A few of them:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://sam.gov/opp/3241a28178624b0d83bbdce4cf7e0196/view">Kenai National Wildlife Refuge asphalt repair, Alaska</a>', "U.S. Fish and Wildlife Service", "29 Dec 2026"],
+    ['<a href="https://mmp.delaware.gov/Bids/Details/9432">Milford US 113 Pathway, Phase 1</a>', "State of Delaware, Department of Transportation", "5 Jan 2027"],
+    ['<a href="https://sam.gov/opp/87c465dbd5d3449e9dfc04849006f12b/view">Construct Inpatient Tower 7th Floor, Cincinnati</a>', "Department of Veterans Affairs", "28 Dec 2026"],
+    ['<a href="https://canadabuys.canada.ca/en/tender-opportunities?search_filter=cb-922-72205136">Blocking Wharf Repairs, Eastern Passage, Nova Scotia</a>', "Fisheries and Oceans Canada", "8 Jan 2027"],
+    ['<a href="https://www.contractsfinder.service.gov.uk/Notice/f844047c-74ba-4a0b-85d9-f0f8492aa54c">Castle Dene Play Area Refurbishment</a>', "Northumberland County Council", "14 Jan 2027"],
+])}
+<p>A wildlife refuge parking lot and a play area sit next to a hospital tower: small jobs that suit small firms are posted in the same places as the big ones.</p>
+<p>See what's open in your area today: <a href="../bids/construction/california/">California</a>, <a href="../bids/construction/virginia/">Virginia</a>, <a href="../bids/construction/new-york/">New York</a>, <a href="../bids/construction/texas/">Texas</a>, <a href="../bids/construction/ontario/">Ontario</a>, <a href="../bids/construction/quebec/">Quebec</a>, or <a href="../bids/construction/">every state and province</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 16 December 2026 from SAM.gov, CanadaBuys, SEAO, UK Contracts Finder and city and state open data portals. Counts are open bids with a future deadline, outside E-Rate.</p>
+
+<h2>The free way with one email: bid alerts for your trade</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick <b>Construction and renovation</b> (or roofing, paving, HVAC, electrical, plumbing, painting) and your state or province.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being built, who is buying, where, the deadline and the link to the official notice. Free, no card, unsubscribe in one click.",
+])}
+
+<h2>Daily, on your own keywords: tender alerts</h2>
+<p>If a week is too slow, a daily alert on your own words (for example <code>roof replacement</code>, <code>chiller</code>, <code>asphalt</code>) checks SAM.gov, CanadaBuys, the UK and the EU every morning.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Type your keywords, pick your countries, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each email has only bids you haven't seen, and a reminder 3 days before a deadline.",
+])}
+<p><b>What it costs:</b> $2 per 1,000 bids returned. About 10 new bids a day is about $0.60 a month, inside Apify's free $5 monthly credit. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a> with your keywords.</p>
+
+<h2>Free and paid options compared</h2>
+{table(["", "Price", "Covers", "Best for"], [
+    ["SAM.gov and state portal saved searches", "Free", "One site each", "One trade in one state"],
+    ["Pandapi bid alerts", "Free, weekly", "US federal + some cities, Canada, UK, by trade and area", "Small contractors who want one email"],
+    ["Pandapi tender alerts", "About $0.60 a month, daily", "US, Canada, UK, EU, World Bank, your keywords", "Firms that want it daily"],
+    ['<a href="../bidnet-alternative/">BidNet Direct</a>', "Basic free; Premium $599 to $1,999 a year", "Its member agencies, plus state and local bids on Premium", "Bidding with many counties and cities"],
+    ["ConstructConnect, Dodge", "Quote", "Public and private projects, plans and specs", "Firms that also chase private work"],
+])}
+
+<div class="card"><p><b>For developers:</b> the same notices are in one daily feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}) with keyword, NAICS, CPV and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("SAM.gov", "https://sam.gov/"), ("BidNet Direct plans", "https://www.bidnetdirect.com/vendor-solutions"), ("Apify pricing", "https://apify.com/pricing"), checked="16 December 2026")}
+""",
+    faq=[
+        ("Where can I find construction bids for free?", "Federal jobs are on SAM.gov, state jobs on your state's procurement portal, and local jobs on your city, county and school district bid pages; in Canada, CanadaBuys and the provincial portals. All are free. Our free bid alerts send the new ones for your trade and area every Monday."),
+        ("How do I find construction bids in my area?", "Search SAM.gov with your state and NAICS code, register on your state's vendor portal, and check your city and county bid pages. Or pick your trade and state on our free bid alerts and get them in one weekly email."),
+        ("Do I need to register to bid on government construction jobs?", "To bid on federal work you need an active SAM.gov registration (free). States and cities usually ask you to register as a vendor on their own portal, also free. You don't need to register anywhere just to find the bids."),
+        ("Does this cover private construction projects?", "No. Private projects come through general contractors and paid lead services. Our alerts cover public bids only."),
+    ],
+    related=["bidnet-alternative", "find-government-cleaning-contracts", "find-tenders-uk"],
+    free_tools=[],
+)
+
+# ConstructConnect alternative (Daily distribution 2026-12-17; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-17) ---
+S = "constructconnect-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-17", updated_text="17 December 2026",
+    title="ConstructConnect Alternative: Free Public Construction Bid Alerts (2026)",
+    h1="ConstructConnect alternative: free alerts for public construction bids",
+    description="ConstructConnect starts at $117 to $129 a month per market. Public construction bids are free to read: get the new ones for your trade and state by email, free.",
+    lede="ConstructConnect is a big construction lead service: public and private commercial projects, plans and specs, plan holder lists and contacts, from planning to bidding. Its Starter plan costs $129 a month per market and per seat (or $117 a month billed yearly), and Professional starts at $199 a month billed yearly. If what you need is public work (federal, state and city bids), those are published for free on official sites. We read them every morning and email you the new ones for your trade, free.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You chase private commercial projects</b>, need plans, specs and plan holder lists, or want to follow a project from planning to award: ConstructConnect (or Dodge) is worth comparing. A free tool won't replace that.</li>
+<li><b>You only want public bids in your trade and area</b>: our <a href="../bid-alerts/">free bid alerts</a> send the new federal, city and provincial bids every Monday. Pick your trade and state. Free, no card.</li>
+<li><b>You want them daily, on your own keywords</b>: a daily tender alert costs about $0.60 a month. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "ConstructConnect", "Pandapi bid alerts (free)", "Pandapi tender alerts"], [
+    ["Price", "Starter $129 a month (month to month) or $117 billed yearly, per market and per seat; Professional from $199 a month billed yearly; Premium from $10,000 a year", "Free", "About $0.60 a month, inside Apify's free $5 monthly credit"],
+    ["What's covered", "Public and private commercial projects, from planning to bidding", "Public bids only: SAM.gov, New York City, Los Angeles, Delaware and other local portals, CanadaBuys, Quebec (SEAO), UK", "Public tenders: SAM.gov, CanadaBuys, UK, EU, World Bank"],
+    ["Plans, specs and contacts", "Yes (documents on Professional)", "No: links to the official notice", "No: links to the official notice"],
+    ["How often", "In the app, with saved searches", "Weekly email, Mondays", "Daily email, only new tenders"],
+])}
+
+<h2>What's open right now</h2>
+<p>Our free feed had <b>755 open public construction bids</b> on 17 December 2026: 358 in the US (333 federal from SAM.gov, the rest from New York City, Los Angeles, Delaware and other local portals), 391 in Canada and 6 in the UK. A few published this week:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://sam.gov/opp/d21c538f8263420e9daa01ea58e278c2/view">Small Arms Range Construction, Pease Air National Guard Base</a>', "New Hampshire National Guard", "7 Jan 2027"],
+    ['<a href="https://sam.gov/opp/bd1b4c0d690e4b438fa4ece94f59db3f/view">Littcarr Campground paving, Carr Creek Lake, Kentucky</a>', "U.S. Army Corps of Engineers, Louisville", "14 Jan 2027"],
+    ['<a href="https://sam.gov/opp/88b8ee24e8644e50bf5ab8826a37f6bc/view">Replace radiant heating system and exhaust fan, Dam Neck Annex, Virginia Beach</a>', "Navy (NAVFAC Mid-Atlantic)", "12 Jan 2027"],
+    ['<a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261202002">CUNY Central Office renovation</a>', "City University of New York", "30 Dec 2026"],
+])}
+<p>Browse them by trade and state: <a href="../bids/construction/">construction bids by state and province</a>, <a href="../bids/paving/">paving</a>, <a href="../bids/hvac/">HVAC</a>, <a href="../bids/roofing/">roofing</a>. New to public bids? Read <a href="../find-construction-bids/">how to find construction bids in your area for free</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 17 December 2026 from SAM.gov, CanadaBuys, SEAO, UK Contracts Finder and city and state open data portals. Counts are open bids with a future deadline.</p>
+
+<h2>Get the new ones by email, free</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick your trade (construction, roofing, paving, HVAC, electrical, plumbing and more) and your state or province.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being built, who is buying, where, the deadline and the link to the official notice. Unsubscribe in one click.",
+])}
+<p>Need it daily or on your own keywords? <a href="{_TASK}">Open the ready-made tender alert</a>, pick your countries, type your keywords and email, and schedule it daily: about $0.60 a month. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Where ConstructConnect is the better choice</h2>
+<ul><li>Most of your work is private: developers, general contractors and owners who never post on a government site.</li><li>You need plans and specs, plan holder lists and contacts to find who's bidding.</li><li>You want projects early, while they're still being planned, not only once they're out for bid.</li></ul>
+<p>Free ways to start: <a href="https://sam.gov/">SAM.gov</a> saved searches for federal work, and your state and city bid pages. Our <a href="../bidnet-alternative/">BidNet Direct comparison</a> covers state and local bid networks.</p>
+
+<div class="card"><p><b>For developers:</b> SAM.gov, CanadaBuys and UK notices are in one daily feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("ConstructConnect pricing", "https://www.constructconnect.com/pricing"), ("SAM.gov", "https://sam.gov/"), ("Apify pricing", "https://apify.com/pricing"), checked="17 December 2026")}
+""",
+    faq=[
+        ("How much does ConstructConnect cost?", "ConstructConnect Project Intelligence Starter is $129 a month month to month, or $117 a month billed yearly, per market and per seat. Professional starts at $199 a month billed yearly, and Premium starts at $10,000 a year (constructconnect.com/pricing, checked 17 December 2026)."),
+        ("Is there a free alternative to ConstructConnect?", "For public bids, yes: federal, state and city bids are published free on official sites, and our free bid alerts send the new ones for your trade and area every Monday. For private projects, plans and plan holder lists there is no real free alternative."),
+        ("Does ConstructConnect have a free trial?", "Its pricing page offers a guided proof of value for Professional and a self-serve Starter plan that is month to month, so you can cancel after a month."),
+        ("Can I submit bids through Pandapi?", "No. We only find the bids and link to the official notice; you bid where the buyer says."),
+    ],
+    related=["bidnet-alternative", "find-construction-bids", "merx-alternative"],
+    free_tools=[],
+)
+
+# GovTribe alternative (Daily distribution 2026-12-18; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-18) ---
+S = "govtribe-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-18", updated_text="18 December 2026",
+    title="GovTribe Alternative: Free Federal Bid Alerts for Small Businesses (2026)",
+    h1="GovTribe alternative: free alerts for new federal bids",
+    description="GovTribe costs $1,900 a year per seat. SAM.gov bids are free to read: get the new ones for your trade and state by email, free, or daily on your keywords.",
+    lede="GovTribe is a government contracting research platform: federal, state and local opportunities, award history, competitors, buyer contacts and AI tools. It costs $1,900 a year for one seat ($2,100 for Pro), after a 7-day free trial. If what you need is to hear about new federal bids in your trade, those are published for free on SAM.gov. We read SAM.gov every morning and email you the new ones for your trade, free.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You need market research</b>: who won past contracts, which agencies spend in your area, competitors' contract vehicles, buyer contacts. GovTribe (or GovWin, GovSpend) is built for that. A free tool won't replace it.</li>
+<li><b>You only want new bids in your trade and state</b>: our <a href="../bid-alerts/">free bid alerts</a> send the new SAM.gov and city bids every Monday. Free, no card.</li>
+<li><b>You want them daily, on your own keywords or NAICS codes</b>: a daily tender alert costs about $0.60 a month. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "GovTribe", "Pandapi bid alerts (free)", "Pandapi tender alerts"], [
+    ["Price", "$1,900 a year per seat; Pro $2,100 (less per seat for teams); 7-day free trial", "Free", "About $0.60 a month, inside Apify's free $5 monthly credit"],
+    ["Bids covered", "Federal, state and local opportunities", "SAM.gov (federal), New York City, Los Angeles, Delaware and other local portals, Canada, UK", "SAM.gov, CanadaBuys, UK, EU, World Bank"],
+    ["Awards, competitors, contacts", "Yes", "No", "No"],
+    ["How often", "Saved searches with alerts", "Weekly email, Mondays", "Daily email, only new bids, with a deadline reminder"],
+])}
+
+<h2>What's open on SAM.gov right now</h2>
+<p>Our free feed had <b>749 open SAM.gov bids</b> in the trades we track on 18 December 2026, 373 of them published in the last 7 days. Construction (357), IT (132) and HVAC (88) had the most. A few from this week:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://sam.gov/opp/cd23ec57f77e42bba298ac508417e1ab/view">Recreation Area Janitorial Services, Townshend Lake, Vermont</a>', "U.S. Army Corps of Engineers, New England", "28 Dec 2026"],
+    ['<a href="https://sam.gov/opp/88a277ca847c4607a4b3e888595a3137/view">Bowling alley lane resurfacing, Seymour Johnson AFB, North Carolina</a>', "U.S. Air Force", "28 Dec 2026"],
+    ['<a href="https://sam.gov/opp/243db00ea7b24da99aa86de7c28721f0/view">Heat exchanger repair, Colorado</a>', "Department of Veterans Affairs", "28 Dec 2026"],
+    ['<a href="https://sam.gov/opp/6270df36dd4846bd9c50f54ec78100b5/view">Gardening and landscaping services, U.S. Consulate General Curaçao</a>', "Department of State", "6 Jan 2027"],
+])}
+<p>Small jobs with short deadlines: three of these four close within 11 days of being posted, which is why a weekly or daily email matters more than a monthly search. Browse by trade: <a href="../bids/cleaning/">cleaning</a>, <a href="../bids/construction/">construction</a>, <a href="../bids/hvac/">HVAC</a>, <a href="../bids/it-services/">IT</a>, <a href="../bids/landscaping/">landscaping</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 18 December 2026 from SAM.gov Contract Opportunities (official open data). Counts are open bids with a future deadline in our 22 trades.</p>
+
+<h2>Get the new ones by email, free</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick your trade (cleaning, construction, IT, HVAC, landscaping, security guards and more) and your state.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being bought, who is buying, where, the deadline and the link to the SAM.gov notice. Unsubscribe in one click.",
+])}
+<p>Need it daily or on your own keywords? <a href="{_TASK}">Open the ready-made tender alert</a>, pick the US, type your keywords and email, and schedule it daily: about $0.60 a month. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Where GovTribe is the better choice</h2>
+<ul><li>You plan pursuits months ahead with forecasts, recompetes and award history.</li><li>You need to know who your competitors are, which vehicles they hold and who the buyers are.</li><li>A team shares pipelines and exports.</li></ul>
+<p>Free ways to start: <a href="https://sam.gov/">SAM.gov</a> saved searches email you new federal bids, and USAspending shows past awards for free. See also our <a href="../govwin-alternative/">GovWin</a> and <a href="../govspend-alternative/">GovSpend</a> comparisons.</p>
+
+<div class="card"><p><b>For developers:</b> SAM.gov notices are in one daily feed with TED, the UK portals and CanadaBuys ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("GovTribe pricing", "https://govtribe.com/pricing"), ("SAM.gov", "https://sam.gov/"), ("Apify pricing", "https://apify.com/pricing"), checked="18 December 2026")}
+""",
+    faq=[
+        ("How much does GovTribe cost?", "GovTribe is $1,900 a year for one seat and GovTribe Pro is $2,100, billed yearly, with lower per-seat prices for teams (from $1,200 at 6+ seats) and a 7-day free trial (govtribe.com/pricing, checked 18 December 2026)."),
+        ("Is GovTribe free?", "No. It has a 7-day free trial with no card, then a yearly subscription. SAM.gov itself is free, and our free bid alerts send the new SAM.gov bids for your trade every Monday."),
+        ("Is there a free alternative to GovTribe?", "For finding new federal bids, yes: SAM.gov saved searches and our free bid alerts. For award history, competitors and contacts, the free option is USAspending, which takes more digging."),
+        ("Can I submit bids through Pandapi?", "No. We only find the bids and link to the official notice; you bid where the buyer says."),
+    ],
+    related=["govwin-alternative", "govspend-alternative", "bidnet-alternative"],
+    free_tools=[],
+)
+
+# Tutorial (Fri 2026-12-18): how to get snow removal contracts (government bids, free). Data: free bids feed generated 2026-12-18 (official open data) ---
+S = "snow-removal-contracts"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-18", updated_text="18 December 2026",
+    title="How to Get Snow Removal Contracts from the Government, Free (2026)",
+    h1="How to get snow removal contracts from the government (free)",
+    description="Where public snow removal and plowing contracts are posted, when in the year to look, and how to get an email when a new one opens in your area, free.",
+    lede="Towns, school boards, federal buildings and military sites all pay for snow plowing, salting and roof snow removal, and they post those contracts for free on government bid sites: <b>SAM.gov</b> for federal sites, your <b>city, county and state</b> bid pages, and in Canada <b>CanadaBuys</b> and <b>SEAO</b> (Quebec). The trick is timing: most seasonal contracts are awarded between spring and fall, and the ones posted in winter often close within a week.",
+    body=f"""
+<h2>When snow removal contracts are posted</h2>
+<ul>
+<li><b>Spring to fall:</b> most towns and agencies tender the next winter (often 1 to 3 seasons, sometimes with option years). This is when the big, multi-year contracts open.</li>
+<li><b>Winter:</b> short-notice bids for sites that lost a contractor or were missed. They're real work, but the deadlines are days, not weeks.</li>
+</ul>
+<p>So the best time to start watching is now, and the best way is an alert, not a monthly look.</p>
+
+<h2>A real example: what was open on 18 December 2026</h2>
+<p>Our free feed had <b>11 open public snow removal bids</b> that day: 8 federal bids on SAM.gov and 3 in Canada (CanadaBuys and Quebec's SEAO). Some of them:</p>
+{table(["Bid", "Buyer", "Posted", "Closes"], [
+    ['<a href="https://sam.gov/opp/7fa132ef87db4e4da0c91468d0f2f12b/view">Snow removal and landscaping at FAA facilities, Nashua, NH</a>', "Federal Aviation Administration", "15 Dec", "22 Dec"],
+    ['<a href="https://sam.gov/opp/7a673e0cc49d4125a70d5ad66c13ce69/view">Snow and ice removal, Bullville, NY</a>', "U.S. Army (Army Reserve site)", "16 Dec", "23 Dec"],
+    ['<a href="https://sam.gov/opp/f733d2a642054fb28447d72c0758362e/view">Grounds maintenance and snow removal, VA Oklahoma City</a>', "Department of Veterans Affairs", "16 Dec", "21 Dec"],
+    ['<a href="https://sam.gov/opp/b8ed27b4faa8424f95a86460291dc75a/view">Snow and ice removal, Bedford, VA</a>', "U.S. Army (Army Reserve site)", "7 Dec", "28 Dec"],
+    ['<a href="https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c3c5c497-cacb-4cee-938b-dd74ec1475b5">Snow removal and winter road maintenance 2027-2030</a>', "Municipalité de Sainte-Christine, Quebec", "2 Dec", "11 Jan"],
+])}
+<p>Three of these federal bids gave contractors 5 to 7 days to answer. The Quebec town is already tendering three winters ahead. Both are typical: watch all year, and answer fast in winter.</p>
+<p>See what's open today: <a href="../bids/snow-removal/">snow removal bids</a>. In French: <a href="../alertes-appels-d-offres/">alertes d'appels d'offres gratuites</a> (déneigement).</p>
+<p class="sources">Source: Pandapi bids feed generated 18 December 2026 from SAM.gov, CanadaBuys and SEAO (official open data). Counts are open bids with a future deadline; we left out a vehicle rental, a gas system contract and a snow truck purchase that matched the words but aren't snow removal work.</p>
+
+<h2>The free manual way</h2>
+{steps([
+    'On <a href="https://sam.gov/">SAM.gov</a>, search Contract Opportunities for <code>snow removal</code>, <code>snow and ice</code> and <code>snow plowing</code>, filter by your state, and save the search so it emails you. Some snow contracts use service code S208 (landscaping and groundskeeping), like the VA Oklahoma City bid above.',
+    "Bookmark the bid pages of your town, county, school board and state transportation department. In Canada, save a search on CanadaBuys and, in Quebec, on SEAO (<code>déneigement</code>).",
+    "Put a reminder in your calendar for April and September to check every page for next winter's tenders.",
+])}
+<p><b>Where it breaks:</b> town pages rarely send alerts, and a winter bid posted on Monday can close on Friday. If you look once a week, you'll miss some.</p>
+
+<h2>The free way with one email: bid alerts for snow removal</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick <b>Snow removal</b> and your state or province.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new snow removal bids that fit, with the deadline and the link to the official notice. Free, no card, unsubscribe in one click. French emails for Quebec.",
+])}
+
+<h2>Daily, for winter's short deadlines: tender alerts</h2>
+<p>Because winter bids close in days, a daily email is safer. A daily alert on <code>snow removal</code>, <code>snow plowing</code>, <code>de-icing</code> and <code>déneigement</code> checks SAM.gov, CanadaBuys and the UK and EU portals every morning.</p>
+{steps([
+    f'<a href="{_TASK}">Open the ready-made task</a> and create a free Apify account (Google sign-in works, no card).',
+    "Type your keywords, pick your countries, and type your email in <b>Email me the report at</b>. Click <b>Save &amp; Start</b>.",
+    "Click <b>Schedules</b>, then <b>Create new</b>, choose <b>Daily</b> and add your task. Each email has only bids you haven't seen, and a reminder 3 days before a deadline.",
+])}
+<p><b>What it costs:</b> $2 per 1,000 bids returned, so a handful of snow bids a day costs a few cents a month, inside Apify's free $5 monthly credit. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Free and paid options compared</h2>
+{table(["", "Price", "Covers", "Best for"], [
+    ["SAM.gov, CanadaBuys and SEAO saved searches", "Free", "One site each", "One area, one site at a time"],
+    ["Pandapi bid alerts", "Free, weekly", "US federal + some cities, Canada, UK, by trade and area", "Small snow and landscaping firms"],
+    ["Pandapi tender alerts", "A few cents a month, daily", "US, Canada, UK, EU, your keywords", "Winter, when deadlines are days"],
+    ['<a href="../bidnet-alternative/">BidNet Direct</a>', "Basic free; Premium $599 to $1,999 a year", "Its member agencies, plus state and local bids on Premium", "Bidding with many towns and counties"],
+    ['<a href="../merx-alternative/">MERX</a>', "Basic free; Premium from $50 a month billed yearly (CAD)", "Canadian public and private tenders", "Canadian towns that post only on MERX"],
+])}
+
+<div class="card"><p><b>For developers:</b> the same notices are in one daily feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}) with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("SAM.gov", "https://sam.gov/"), ("CanadaBuys tender opportunities", "https://canadabuys.canada.ca/en/tender-opportunities"), ("SEAO", "https://www.seao.gouv.qc.ca/"), ("Apify pricing", "https://apify.com/pricing"), checked="18 December 2026")}
+""",
+    faq=[
+        ("How do I get snow removal contracts?", "Public ones are posted on SAM.gov (federal sites), your city, county and state bid pages, and in Canada on CanadaBuys and SEAO. Register as a vendor where you want to bid, watch those pages all year, and answer quickly: winter bids often close within a week. Our free bid alerts send the new ones for your area every Monday."),
+        ("When do towns put snow removal out to bid?", "Most seasonal contracts are tendered between spring and fall for the coming winter, often for one to three seasons. Short-notice bids still appear in winter."),
+        ("Do I need to register to bid on federal snow removal contracts?", "Yes: to bid on federal work you need an active SAM.gov registration, which is free. You don't need to register just to find the bids."),
+        ("Does this cover commercial snow removal for private properties?", "No. Private properties (malls, offices, condos) hire through property managers. Our alerts cover public bids only."),
+    ],
+    related=["find-construction-bids", "find-government-cleaning-contracts", "merx-alternative"],
+    free_tools=[],
+)
+
+# FindRFP alternative (Daily distribution 2026-12-19; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-19) ---
+S = "findrfp-alternative"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-19", updated_text="19 December 2026",
+    title="FindRFP Alternative: Free Government Bid Alerts by Email (2026)",
+    h1="FindRFP alternative: free government bid alerts by email",
+    description="FindRFP costs $19.95 a month for four states or $29.95 nationwide. Federal and many city bids are free to read: get the new ones for your trade by email, free.",
+    lede="FindRFP is a bid alert service: a database of government bids and RFPs with daily email notifications. It costs $19.95 a month for up to four states or $29.95 a month nationwide ($199.50 or $299.50 a year). That's cheap next to most bid services. Still, federal bids (SAM.gov) and many city bids are published for free on official sites, and we email the new ones for your trade every week, free.",
+    body=f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>You want state, county and city bids from many places in one daily email</b> and $20 to $30 a month is fine: FindRFP is a fair, cheap option to try.</li>
+<li><b>You want new federal bids and big-city bids in your trade, free</b>: our <a href="../bid-alerts/">free bid alerts</a> send them every Monday. Pick your trade and state. Free, no card.</li>
+<li><b>You want them daily, on your own keywords, with Canada, the UK and the EU too</b>: a daily tender alert costs about $0.60 a month. <a href="../government-tender-alerts/">See how it works</a>.</li>
+</ul>
+
+<h2>Side by side</h2>
+{table(["", "FindRFP", "Pandapi bid alerts (free)", "Pandapi tender alerts"], [
+    ["Price", "Regional (up to 4 states) $19.95 a month or $199.50 a year; National $29.95 a month or $299.50 a year", "Free", "About $0.60 a month, inside Apify's free $5 monthly credit"],
+    ["US sources", "Its database of federal, state and local bids", "SAM.gov (federal), New York City, Los Angeles, Delaware, Montgomery County MD, Baton Rouge", "SAM.gov"],
+    ["Other countries", "No", "Canada and the UK", "Canada, UK, EU, World Bank"],
+    ["How often", "Daily email", "Weekly email, Mondays", "Daily email, only new bids, with a deadline reminder"],
+    ["Matching", "Your categories and states", "Your trade (22 trades) and state", "Your own keywords"],
+])}
+
+<h2>What's open right now</h2>
+<p>Our free feed had <b>789 open US bids</b> outside E-Rate on 19 December 2026: 718 federal from SAM.gov and 71 from New York City, Los Angeles, Delaware, Montgomery County and Baton Rouge. 365 of them were published in the last 7 days. A few local ones:</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261208017">Elevator modernization, 615 W 150 St, Manhattan</a>', "NYC Housing Preservation and Development", "11 Jan 2027"],
+    ['<a href="https://www.centralauctionhouse.com/rfpc10656-city-of-baton-rouge.html">Janitorial services for BR Metro facilities</a>', "City of Baton Rouge", "14 Jan 2027"],
+    ['<a href="https://mmp.delaware.gov/Bids/Details/9440">Pavement and rehabilitation, North III</a>', "State of Delaware, Department of Transportation", "5 Jan 2027"],
+    ['<a href="https://www.rampla.org/s/opportunity-details?id=006Ql00000oOFVmIAO">IT professional services for the LAPD</a>', "City of Los Angeles, Police Department", "25 Feb 2027"],
+])}
+<p>Browse them by trade: <a href="../bids/construction/">construction</a>, <a href="../bids/cleaning/">cleaning</a>, <a href="../bids/it-services/">IT</a>, <a href="../bids/">all trades</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 19 December 2026 from SAM.gov and city and state open data portals. Counts are open bids with a future deadline.</p>
+
+<h2>Get the new ones by email, free</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick your trade (cleaning, construction, IT, HVAC, landscaping and 17 more) and your state.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new bids that fit: what's being bought, who is buying, where, the deadline and the link to the official notice. Unsubscribe in one click.",
+])}
+<p>Need it daily or on your own keywords? <a href="{_TASK}">Open the ready-made tender alert</a>, pick the US and any other countries, type your keywords and email, and schedule it daily: about $0.60 a month. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Where FindRFP is the better choice</h2>
+<ul><li>You sell to counties, school districts and small towns across several states; our free feed covers federal bids and a handful of cities, not every county.</li><li>You want one daily email for all of it at a fixed, low price.</li></ul>
+<p>Free ways to start: <a href="https://sam.gov/">SAM.gov</a> saved searches for federal bids, and your state's vendor portal. See also our <a href="../bidnet-alternative/">BidNet Direct</a> and <a href="../govtribe-alternative/">GovTribe</a> comparisons.</p>
+
+<div class="card"><p><b>For developers:</b> SAM.gov, CanadaBuys and UK notices are in one daily feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}), with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("FindRFP subscription plans", "https://www.findrfp.com/service/subscription.aspx"), ("SAM.gov", "https://sam.gov/"), ("Apify pricing", "https://apify.com/pricing"), checked="19 December 2026")}
+""",
+    faq=[
+        ("Is FindRFP legit?", "FindRFP is a paid bid notification service with its prices published on its website: $19.95 a month for up to four states and $29.95 a month nationwide, or $199.50 and $299.50 a year (findrfp.com, checked 19 December 2026). As with any bid service, check that it covers the agencies you sell to before you pay."),
+        ("How much does FindRFP cost?", "Regional (up to four states) is $19.95 a month or $199.50 a year; National is $29.95 a month or $299.50 a year. Group plans for associations are quoted."),
+        ("Is there a free alternative to FindRFP?", "For federal bids and some big cities, yes: SAM.gov and the cities' portals are free, and our free bid alerts send the new ones for your trade every Monday. Bids from smaller counties and towns may still need a paid service or their own websites."),
+        ("Can I submit bids through Pandapi?", "No. We only find the bids and link to the official notice; you bid where the buyer says."),
+    ],
+    related=["bidnet-alternative", "govtribe-alternative", "find-construction-bids"],
+    free_tools=[],
+)
+
+# Landscaping contracts (Daily distribution 2026-12-20; engines: free bid alerts + public-tenders-feed; data: free bids feed generated 2026-12-20) ---
+S = "landscaping-contracts"
+_TASK = "https://console.apify.com/create-task-from-example/hdv8OVr0yH8q0Oqhg"
+page(
+    slug=S, tool="public-tenders-feed", published="2026-12-20", updated_text="20 December 2026",
+    title="How to Get Landscaping Contracts from the Government, Free (2026)",
+    h1="How to get landscaping and lawn care contracts from the government (free)",
+    description="Where public landscaping, mowing and grounds contracts are posted, why winter is when next season's work is tendered, and how to get new bids by email, free.",
+    lede="Federal sites, highways, parks, schools and towns pay for mowing, grounds maintenance, tree work and weed control, and they post those contracts for free on government bid sites: <b>SAM.gov</b> for federal work, your <b>city, county and state</b> bid pages, and in Canada <b>CanadaBuys</b> and <b>SEAO</b> (Quebec). A lot of next summer's work is tendered in winter, so winter is a good time to start looking.",
+    body=f"""
+<h2>Winter is when grounds contracts are tendered</h2>
+<p>Our free feed had <b>60 open public landscaping and grounds bids</b> on 20 December 2026, in the middle of winter: 32 federal bids on SAM.gov, 24 in Canada (21 from Quebec) and 4 in the UK. Agencies want the contract signed before the grass grows, so the mowing, tree and weed bids for 2027 are out now.</p>
+{table(["Bid", "Buyer", "Closes"], [
+    ['<a href="https://sam.gov/opp/67ce7c43fef942f4879e727a062942e6/view">Mowing and landscaping, Ray Roberts Lake office, Pilot Point, Texas</a>', "U.S. Army Corps of Engineers, Fort Worth", "18 Jan 2027"],
+    ['<a href="https://sam.gov/opp/914c5e9cfd5542c09efa26114ea9776a/view">Landscaping, Wilmington VA Medical Center, Delaware</a>', "Department of Veterans Affairs", "30 Dec 2026"],
+    ['<a href="https://sam.gov/opp/f6559ca35ad54965ab4b6aca7981f524/view">Landscape maintenance for USDA-ARS, Corvallis, Oregon</a>', "U.S. Department of Agriculture", "8 Jan 2027"],
+    ['<a href="https://sam.gov/opp/b88f6949018547a3b7f20edd5c141a8a/view">Grounds maintenance, Oswego, New York</a>', "U.S. Army (Army Reserve site)", "13 Jan 2027"],
+    ['<a href="https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=66a67787-92ed-4411-a9bf-8b19ceca377f">Mowing of highways 20 and 55, rural sector (Mauricie)</a>', "Quebec Ministry of Transport", "22 Jan 2027"],
+])}
+<p>Many are small, local jobs (one lake office, one medical center, one reserve site) that suit a small crew. See what's open today: <a href="../bids/landscaping/">landscaping bids</a>.</p>
+<p class="sources">Source: Pandapi bids feed generated 20 December 2026 from SAM.gov, CanadaBuys, SEAO and UK Contracts Finder (official open data). Counts are open bids with a future deadline in the landscaping and grounds trade.</p>
+
+<h2>The free manual way</h2>
+{steps([
+    'On <a href="https://sam.gov/">SAM.gov</a>, search Contract Opportunities for <code>grounds maintenance</code>, <code>mowing</code>, <code>landscaping</code>, <code>tree removal</code> and <code>vegetation</code>, filter by your state, and save the search so it emails you. Some federal grounds contracts use service code S208.',
+    "Bookmark the bid pages of your town, county, school district and state transportation and parks departments. In Canada, save searches on CanadaBuys and, in Quebec, on SEAO (<code>tonte</code>, <code>entretien paysager</code>).",
+    "Check them every week from December to April, when many of the season's contracts come out.",
+])}
+<p><b>Where it breaks:</b> buyers use different words (grounds, mowing, vegetation, turf, brush), so one saved search misses bids. Town pages rarely send alerts, and some federal bids close a week after they're posted.</p>
+
+<h2>The free way with one email: bid alerts for landscaping</h2>
+{steps([
+    'Open <a href="../bid-alerts/">bid alerts</a>, pick <b>Landscaping and grounds</b> and your state or province.',
+    "Type your email and click <b>Send me free bid alerts</b>, then confirm with one click in the email we send.",
+    "Every Monday you get the new landscaping, mowing and tree bids that fit, with the deadline and the link to the official notice. Free, no card, unsubscribe in one click. French emails for Quebec.",
+])}
+<p>Want it daily, on your own words? <a href="{_TASK}">Open the ready-made tender alert</a>, type keywords like <code>mowing</code>, <code>grounds maintenance</code> and <code>tree removal</code>, pick your countries and add your email, then schedule it daily. A handful of bids a day costs a few cents a month, inside Apify's free $5 monthly credit. Want to see your list first? <a href="https://github.com/rabroubx-coder/pandapi-examples/issues/new?title=Free%20sample%20report%3A%20Tender%20alerts&amp;labels=sample-report">Ask for a free sample report</a>.</p>
+
+<h2>Free and paid options compared</h2>
+{table(["", "Price", "Covers", "Best for"], [
+    ["SAM.gov, CanadaBuys and SEAO saved searches", "Free", "One site each", "One area, one site at a time"],
+    ["Pandapi bid alerts", "Free, weekly", "US federal + some cities, Canada, UK, by trade and area", "Small landscaping and lawn care firms"],
+    ["Pandapi tender alerts", "A few cents a month, daily", "US, Canada, UK, EU, your keywords", "Firms that want it daily"],
+    ['<a href="../findrfp-alternative/">FindRFP</a>', "$19.95 a month (4 states) or $29.95 (national)", "Federal, state and local bids", "Selling to many towns and counties"],
+    ['<a href="../bidnet-alternative/">BidNet Direct</a>', "Basic free; Premium $599 to $1,999 a year", "Its member agencies, plus state and local bids on Premium", "Bidding where agencies use BidNet"],
+])}
+
+<div class="card"><p><b>For developers:</b> the same notices are in one daily feed ({a('public-tenders-feed', S, 'Government Tenders Feed')}) with keyword, NAICS and value filters and webhooks.</p></div>
+<p>Disclosure: we make this at Pandapi.</p>
+{sources(("SAM.gov", "https://sam.gov/"), ("CanadaBuys tender opportunities", "https://canadabuys.canada.ca/en/tender-opportunities"), ("SEAO", "https://www.seao.gouv.qc.ca/"), ("Apify pricing", "https://apify.com/pricing"), checked="20 December 2026")}
+""",
+    faq=[
+        ("How do I find landscaping contracts?", "Public ones are posted on SAM.gov (federal sites), your city, county and state bid pages, and in Canada on CanadaBuys and SEAO. Search with several words (grounds maintenance, mowing, tree removal, vegetation) and save the searches. Our free bid alerts send the new ones for your area every Monday."),
+        ("When are landscaping contracts bid out?", "Many are bid in winter and early spring, so the contract starts before the growing season. On 20 December 2026 our feed already had 60 open landscaping and grounds bids, many for the 2027 season."),
+        ("How do I get lawn care contracts with the government?", "Register for free on SAM.gov to bid on federal work, register as a vendor with your state and town, and answer the small local bids first: one lake office or one medical center is a realistic start for a small crew."),
+        ("Does this cover commercial lawn care for private properties?", "No. Private properties (offices, HOAs, retail) hire through property managers. Our alerts cover public bids only."),
+    ],
+    related=["snow-removal-contracts", "find-construction-bids", "find-government-cleaning-contracts"],
+    free_tools=[],
+)
